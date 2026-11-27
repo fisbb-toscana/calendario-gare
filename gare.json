@@ -79,17 +79,20 @@
     "id": 1786454942574,
     "title": "3^ Prova NBC - National Billiard Challenge - Sanremo (IM)",
     "className": "nbc",
-    "start": "2027-01-09",
-    "end_date": "2027-01-18",
+    "stato": "ufficiale",
     "sede": "PALAFIORI Sanremo (IM)",
     "premio": "€ 5.000",
     "iscrizione": "€ 40",
+    "entro": "2026-12-21",
+    "start": "2027-01-09",
+    "end_date": "2027-01-18",
     "specialita": "Italiana a 60 punti (3 set su 5)",
     "categorie": "Nazionale / Naz. Pro, Master, Prima, Seconda, Terza",
     "separate": "NO",
     "handicap": "NO",
     "arbitri": "SI",
-    "locandina": "locandina_non_disponibile"
+    "vincitore": "",
+    "locandina": "https://trello.com/1/cards/6b09c39adc529cbb7dfc74d0/attachments/6b09c3a2646a57e3b2ec7360/download/Sanremo.jpeg"
   },
   {
     "id": 1786454942575,
