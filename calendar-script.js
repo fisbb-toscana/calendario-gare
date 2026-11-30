@@ -14,6 +14,11 @@ let currentGridMonth = currentRealMonth;
 let rawEvents = [];
 let currentActiveEvents = [];
 
+let clubs = [];
+let players = [];
+let clubsById = new Map();
+let playersById = new Map();
+
 // --- VARIABILI GLOBALI E COSTRUTTI PER L'AMMINISTRAZIONE ---
 let isAdminAuthenticated = false;
 let githubConfig = { token: "", username: "", repo: "", sha: "" };
@@ -255,9 +260,26 @@ function clearFilterGroup(selector) {
 }
 
 // CARICAMENTO DATI DAL FILE JSON
+
+async function loadJson(url) {
+	const response = await fetch(
+		url,
+		{ cache: "no-store" }
+	);
+	if (!response.ok) {
+		throw new Error(
+			`${url}: HTTP ${response.status}`
+		);
+	}
+	return response.json();
+}
+
 async function loadEvents() {
 	const titleLabel = document.getElementById('calendarTitle');
 	titleLabel.innerText = "Caricamento in corso...";
+
+	// Carica subito i dati di riferimento (club, giocatori, ecc.) prima del form admin
+	await loadCalendarReferenceData();
 
 	// Essendo nello stesso spazio web di GitHub, basta chiamare direttamente il nome del file!
 	const url = "gare.json";
@@ -343,6 +365,399 @@ async function loadEvents() {
 		titleLabel.innerText = "Calendario (Anteprima Offline)";
 	}
 	checkAdminSession();
+}
+
+async function loadCalendarReferenceData() {
+	try {
+		clubs = await loadJson(
+			"csb.json"
+		);
+	} catch (error) {
+		console.error(
+			"Errore caricamento csb.json:",
+			error
+		);
+		clubs = [];
+	}
+
+	try {
+		players = await loadJson(
+			"giocatori.json"
+		);
+	} catch (error) {
+		console.error(
+			"Errore caricamento giocatori.json:",
+			error
+		);
+		players = [];
+	}
+
+	clubsById = new Map(
+		clubs.map(club => [
+			String(club.id),
+			club
+		])
+	);
+
+	playersById = new Map(
+		players.map(player => [
+			String(player.id),
+			player
+		])
+	);
+
+	populateCalendarClubList();
+	populateCalendarPlayerList();
+}
+
+function getCalendarPlayerById(playerId) {
+  return playerId ? playersById.get(String(playerId)) || null : null;
+}
+
+function getCalendarClubById(clubId) {
+	return clubId ? clubsById.get(String(clubId)) || null : null;
+}
+
+function getCalendarPlayerName(player) {
+	return getPlayerDisplayNameShared(player);
+}
+
+function getCalendarClubName(clubId) {
+	return getClubNameShared(clubsById,	clubId);
+}
+
+function getCalendarEventSeason(evt) {
+	return getEventSeasonShared(evt);
+}
+
+function populateCalendarClubList() {
+	const list = document.getElementById(
+		"calendarClubsDataList"
+	);
+
+	if (!list) {
+		return;
+	}
+
+	list.innerHTML = "";
+
+	clubs
+		.filter(club => 
+			club.attivo !== false
+		)
+		.sort((a, b) => 
+			String(a.denominazione || "")
+				.localeCompare(
+					String(b.denominazione || ""),
+					"it",
+					{ sensitivity: "base" }
+				)
+		)
+		.forEach(club => {
+			const option = document.createElement("option");
+			option.value = club.denominazione || "";
+			option.label = club.codice_affiliazione || club.id;
+			list.appendChild(option);
+		});
+}
+
+function populateCalendarPlayerList() {
+	const list = document.getElementById(
+		"calendarPlayersDataList"
+	);
+
+	if (!list) {
+		return;
+	}
+
+	list.innerHTML = "";
+
+	players
+		.filter(player => player.attivo !== false)
+		.sort((a, b) => {
+			const surname =	String(a.cognome || "")
+				.localeCompare(
+					String(b.cognome || ""),
+					"it",
+					{ sensitivity: "base" }
+				);
+
+			if (surname !== 0) {
+				return surname;
+			}
+
+			return String(a.nome || "")
+				.localeCompare(
+					String(b.nome || ""),
+					"it",
+					{ sensitivity: "base" }
+				);
+		})
+		.forEach(player => {
+			const option = document.createElement("option");
+			const name = getCalendarPlayerName(player);
+			const category = getCurrentPlayerCategoryShared(player);
+			const club = getCalendarClubName(player.csb_id);
+			option.value = name;
+			option.label = [
+				category,
+				club,
+				player.codice_tessera || player.id
+			]
+				.filter(Boolean)
+				.join(" · ");
+
+			list.appendChild(option);
+		});
+}
+
+function getEditedEventSeason() {
+	const finalDate =	document.getElementById("editEndDate")?.value;
+	const startDate =	document.getElementById("editStart")?.value;
+
+	return getSeasonFromDateShared(
+		finalDate || startDate
+	);
+}
+
+function loadWinnerEditor(evt) {
+	const container =	document.getElementById("winnerGroups");
+
+	container.innerHTML = "";
+
+	const eventSeason = evt ? getCalendarEventSeason(evt)	: getEditedEventSeason();
+
+	if (Array.isArray(evt?.vincitori) && evt.vincitori.length > 0) {
+		evt.vincitori.forEach(group => addWinnerGroup(
+			group,
+			eventSeason
+		));
+
+		syncWinnerText();
+		return;
+	}
+
+	if (evt?.vincitore?.trim()) {
+		addWinnerGroup(
+			{
+				titolo: "",
+				giocatori: [
+					{
+						giocatore_id: null,
+						nome: evt.vincitore.trim(),
+						categoria: null
+					}
+				]
+			},
+			eventSeason
+		);
+	} else {
+		addWinnerGroup(
+			null,
+			eventSeason
+		);
+	}
+
+	syncWinnerText();
+}
+
+function getWinnerDisplayText(evt) {
+	if (Array.isArray(evt?.vincitori) && evt.vincitori.length > 0) {
+		return buildWinnerTextShared(evt.vincitori);
+	}
+	return evt?.vincitore || "";
+}
+
+function findCalendarClubByName(value) {
+	const normalized = normalizeSharedSearch(value);
+	if (!normalized) {
+		return null;
+	}
+	return clubs.find(club =>
+		normalizeSharedSearch(
+			club.denominazione
+		) === normalized) || null;
+}
+
+function findCalendarPlayerByName(value) {
+	const normalized = normalizeSharedSearch(value);
+	if (!normalized) {
+		return null;
+	}
+	return players.find(player =>
+		normalizeSharedSearch(
+			getCalendarPlayerName(player)
+		) === normalized) || null;
+}
+
+function updateVenueSourceFields() {
+	const useClub = document.getElementById("venueSourceClub")?.checked;
+	const clubFields = document.getElementById( "clubVenueFields");
+	const freeFields = document.getElementById("freeVenueFields");
+	if (clubFields) {
+		clubFields.hidden = !useClub;
+	}
+	if (freeFields) {
+		freeFields.hidden = useClub;
+	}
+}
+
+function handleClubVenueSelection() {
+	const input = document.getElementById("editClubVenue");
+	const idInput = document.getElementById("editClubVenueId");
+	const club = findCalendarClubByName(input?.value);
+	if (!club) {
+		idInput.value = "";
+		return;
+	}
+	input.value = club.denominazione;
+	idInput.value = club.id;
+}
+
+function addWinnerPlayerRow(
+	playersContainer,
+	playerData = null,
+	eventSeason = null
+) {
+	const row =	document.createElement("div");
+
+	row.className =	"winner-player-row";
+
+	const linkedPlayer = playerData?.giocatore_id ? getCalendarPlayerById(playerData.giocatore_id) : null;
+	const playerName = linkedPlayer	? getCalendarPlayerName(linkedPlayer) : playerData?.nome || "";
+	const playerId = linkedPlayer?.id || playerData?.giocatore_id || "";
+	const historicalCategory = playerData?.categoria ||	(linkedPlayer ? getPlayerCategoryForSeasonShared(linkedPlayer, eventSeason)	: "");
+
+	row.innerHTML = `
+		<input class="winner-player-id"	type="hidden" value="${escapeSharedHtml(playerId)}">
+		<input class="winner-player-category" type="hidden"	value="${escapeSharedHtml(historicalCategory)}">
+		<label>
+			Giocatore
+			<input class="winner-player-input form-control"	type="text"	list="calendarPlayersDataList" value="${escapeSharedHtml(playerName)}" placeholder="Cerca nome o cognome" autocomplete="off">
+		</label>
+		<button	class="remove-winner-player" type="button">
+			X
+		</button>
+		`;
+
+	const nameInput = row.querySelector(".winner-player-input");
+	const idInput = row.querySelector(".winner-player-id");
+	const categoryInput = row.querySelector(".winner-player-category");
+
+	nameInput.addEventListener("change", () => {
+		const player = findCalendarPlayerByName(nameInput.value);
+		if (player) {
+			nameInput.value = getCalendarPlayerName(player);
+			idInput.value = player.id;
+			categoryInput.value =
+			getPlayerCategoryForSeasonShared(player, eventSeason);
+		} else {
+			idInput.value = "";
+			categoryInput.value = "";
+		}
+		syncWinnerText();
+	});
+
+	nameInput.addEventListener("input", () => {
+		const linked = getCalendarPlayerById(idInput.value);
+		if (linked && normalizeSharedSearch(nameInput.value) !== normalizeSharedSearch(getCalendarPlayerName(linked))) {
+			idInput.value = "";
+			categoryInput.value = "";
+		}
+		syncWinnerText();
+	});
+
+	row.querySelector(".remove-winner-player").addEventListener("click", () => {
+		row.remove(); 
+		syncWinnerText();
+	});
+
+	playersContainer.appendChild(row);
+}
+
+function addWinnerGroup(
+	groupData = null,
+	eventSeason = null
+) {
+
+	const container = document.getElementById("winnerGroups");
+	const group = document.createElement("div");
+	group.className = "winner-group";
+
+	group.innerHTML = `
+		<div class="winner-group-top">
+			<label>
+				Titolo / categoria
+				<input class="winner-title-input form-control" type="text" value="${escapeSharedHtml(groupData?.titolo || "")}" placeholder="Es. 1° cat, Master, Coppie di Base">
+			</label>
+			<button	class="remove-winner-group"	type="button">Elimina risultato</button>
+		</div>
+		<div class="winner-players"></div>
+		<div class="winner-group-actions">
+			<button	class="add-winner-player btn btn-small btn-secondary" type="button">+ Aggiungi giocatore</button>
+		</div>
+	`;
+
+	const playersContainer = group.querySelector(".winner-players");
+	const existingPlayers =	Array.isArray(groupData?.giocatori)	? groupData.giocatori : [];
+	if (existingPlayers.length > 0) {
+		existingPlayers.forEach(player => addWinnerPlayerRow(playersContainer, player, eventSeason));
+	} else {
+		addWinnerPlayerRow(playersContainer, null, eventSeason);
+	}
+
+	group.querySelector(".add-winner-player").addEventListener("click",	() => {
+		addWinnerPlayerRow(playersContainer, null, eventSeason);
+	});
+
+	group.querySelector(".remove-winner-group").addEventListener("click", () => {
+		group.remove();
+		syncWinnerText();
+	});
+
+	group.querySelector(".winner-title-input").addEventListener("input", syncWinnerText);
+
+	container.appendChild(group);
+	syncWinnerText();
+}
+
+function collectWinnerGroups() {
+	return [
+		...document.querySelectorAll(
+			".winner-group"
+		)
+	]
+		.map(group => {
+			const title = group.querySelector(".winner-title-input")?.value.trim() || "";
+			const winnerPlayers = [
+				...group.querySelectorAll(
+					".winner-player-row"
+				)
+			]
+			.map(row => {
+				const id = row.querySelector(".winner-player-id")?.value.trim() || "";
+				const name = row.querySelector(".winner-player-input")?.value.trim() || "";
+				const category = row.querySelector(".winner-player-category")?.value.trim() || "";
+				if (!name) {
+					return null;
+				}
+				return {
+					giocatore_id: id || null,
+					nome: name,
+					categoria: category || null
+				};
+			})
+			.filter(Boolean);
+
+			if (!title && winnerPlayers.length === 0) {
+				return null;
+			}
+			return {
+				titolo: title,
+				giocatori: winnerPlayers
+			};
+		})
+		.filter(Boolean);
 }
 
 function switchView(viewType) {
@@ -587,59 +1002,91 @@ function renderListCalendar(eventsToDisplay) {
 }
 
 function openDialog(evt) {
+
+	// DATI GENERALI - VISUALIZZAZIONE PUBBLICA
 	document.getElementById('modalTitle').innerText = evt.title;
 	document.getElementById('modalSede').innerText = evt.sede || '-';
+
+	// SEDE - CAMPI AMMINISTRATIVI
+	const linkedClub = evt.csb_id ? getCalendarClubById(evt.csb_id) : null;
+	const useClub = Boolean(linkedClub);
+
+	document.getElementById('venueSourceClub').checked = useClub;
+	document.getElementById('venueSourceFree').checked = !useClub;
+	document.getElementById('editClubVenue').value = linkedClub?.denominazione || '';
+	document.getElementById('editClubVenueId').value = linkedClub?.id || '';
+	document.getElementById('editSede').value =	evt.sede || '';
+
+	updateVenueSourceFields();
+
+	// ALTRI DATI DELLA GARA
 	document.getElementById('modalPremio').innerText = evt.premio || '-';
 	document.getElementById('modalIscrizione').innerText = evt.iscrizione || 'Non specificata';
 	document.getElementById('editStato').value = evt.stato || 'ufficiale';
-	document.getElementById('editVincitore').value = evt.vincitore || '';		
+	loadWinnerEditor(evt);
 
-	// Scrive la specialità nella nuova scatola protetta
+	// SPECIALITÀ
 	document.getElementById('modalSpecialita').innerText = evt.specialita || '-';
 
+	// DATE
 	const pEntro = parseDateSafe(evt.entro);
-	document.getElementById('modalEntro').innerText = pEntro ? `${pEntro.day} ${monthNamesLong[pEntro.month]} ${pEntro.year}` : evt.entro;
-	const pStart = parseDateSafe(evt.start);
-	document.getElementById('modalInizio').innerText = pStart ? `${pStart.day} ${monthNamesLong[pStart.month]} ${pStart.year}` : evt.start;
-	const pEnd = parseDateSafe(evt.end_date);
-	document.getElementById('modalFinale').innerText = pEnd ? `${pEnd.day} ${monthNamesLong[pEnd.month]} ${pEnd.year}` : 'Stesso giorno';
 
+	document.getElementById('modalEntro').innerText = pEntro ? `${pEntro.day} ${monthNamesLong[pEntro.month]} ${pEntro.year}` : evt.entro;
+
+	const pStart = parseDateSafe(evt.start);
+
+	document.getElementById('modalInizio').innerText = pStart ? `${pStart.day} ${monthNamesLong[pStart.month]} ${pStart.year}` : evt.start;
+
+	const pEnd = parseDateSafe(evt.end_date);
+
+	document.getElementById('modalFinale').innerText = pEnd	? `${pEnd.day} ${monthNamesLong[pEnd.month]} ${pEnd.year}` : 'Stesso giorno';
+
+	// TIPOLOGIA
 	const typeBadge = document.getElementById('modalTipologia');
-	typeBadge.innerText = evt.className ? evt.className.replace('-', ' ') : 'Torneo';
+
+	typeBadge.innerText = evt.className	? evt.className.replace('-', ' ') : 'Torneo';
 	typeBadge.style.backgroundColor = typeColors[evt.className] || '#64748b';
 
-	// Disegna i quadratini delle categorie ammesse con il bordino grigio scuro uniformato
+	// CATEGORIE AMMESSE
 	const catContainer = document.getElementById('modalCategorie');
+
 	catContainer.innerHTML = '';
 	if (evt.categorie) {
-		evt.categorie.split(',').forEach(cat => {
-			const span = document.createElement('span');
-			span.className = "category-tag";
-			span.innerText = cat.trim();
-			catContainer.appendChild(span);
-		});
+		evt.categorie
+			.split(',')
+			.forEach(cat => {
+				const span =
+				document.createElement('span');
+				span.className = 'category-tag';
+				span.innerText = cat.trim();
+				catContainer.appendChild(span);
+			});
 	}
 
+	// DATI TECNICI
 	setTechLabel('badgeSeparate', evt.separate);
 	setTechLabel('badgeHandicap', evt.handicap);
 	setTechLabel('badgeArbitri', evt.arbitri);
 
-	// Caricamento locandina: si adatterà da sola al quadrato fisso a sinistra
+	// LOCANDINA
 	const imgEl = document.getElementById('modalLocandina');
-	imgEl.src = (evt.locandina && evt.locandina.trim() !== "") ? evt.locandina : "locandina_non_disponibile.png";
 
+	imgEl.src =	(evt.locandina && evt.locandina.trim() !== '') ? evt.locandina : 'locandina_non_disponibile.png';
+
+	// VINCITORE
 	const winnerBox = document.getElementById('winnerBox');
-
 	const winnerText = document.getElementById('modalVincitore');
+	const winnerDisplayText = getWinnerDisplayText(evt);
 
-	if (evt.vincitore && evt.vincitore.trim()) {
-		winnerText.innerText = evt.vincitore.trim();
+	if (winnerDisplayText.trim()) {
+		winnerText.textContent = winnerDisplayText;
 		winnerBox.style.display = 'block';
 	} else {
-		winnerText.innerText = '';
+		winnerText.textContent = '';
 		winnerBox.style.display = 'none';
 	}
 
+	// APERTURA DIALOG
 	document.getElementById('eventDialog').showModal();
 }
 
@@ -731,6 +1178,17 @@ function filterAndRenderEvents() {
 document.querySelectorAll('.filter-checkbox, .filter-cat-checkbox, .filter-handicap-checkbox').forEach(cb => {
 	cb.addEventListener('change', filterAndRenderEvents);
 });
+
+document.querySelectorAll('input[name="venueSource"]').forEach(radio => {
+	radio.addEventListener("change", updateVenueSourceFields);
+});
+
+document.getElementById("editClubVenue") ?.addEventListener("change",handleClubVenueSelection);
+
+document.getElementById("addWinnerGroupBtn") ?.addEventListener("click", () => {
+	addWinnerGroup(null, getEditedEventSeason());
+});
+
 // Avvio e configurazione iniziale automatica da file JSON localizzato
 loadEvents();
 
@@ -762,7 +1220,9 @@ function createNewEventForm(defaultDate = "") {
 	document.getElementById('editPremio').value = "€ ";
 	document.getElementById('editIscrizione').value = "€ ";
 	document.getElementById('editStato').value = 'pianificata';
-	document.getElementById('editVincitore').value = '';
+	loadWinnerEditor({
+		vincitore: "", vincitori: []
+	});
 
 	const todayISO = defaultDate || new Date().toISOString().split('T')[0];
 	document.getElementById('editEntro').value = todayISO;
@@ -792,12 +1252,31 @@ function saveEventData() {
 	const title = document.getElementById('editTitle').value.trim();
 	if (!title) { alert("Il titolo del torneo è obbligatorio!"); return; }
 
+	const useClubVenue = document.getElementById("venueSourceClub")?.checked;
+	let selectedClubId = null;
+	let venueText =	document.getElementById("editSede")?.value.trim() || "";
+
+	if (useClubVenue) {
+		handleClubVenueSelection();
+		selectedClubId = document.getElementById("editClubVenueId")?.value || null;
+		const selectedClub = selectedClubId	? getCalendarClubById(selectedClubId) : null;
+		if (!selectedClub) {
+			alert("Seleziona un CSB valido dall'elenco.");
+			return;
+		}
+		venueText =	selectedClub.denominazione;
+	}
+
+	const structuredWinners = collectWinnerGroups();
+	const winnerText = buildWinnerTextShared(structuredWinners);
+
 	const updatedEvent = {
 		"id": id.startsWith("NEW_") ? Date.now() : parseInt(id, 10), // Assegna o conserva l'id univoco
 		"title": title,
 		"className": document.getElementById('editClassName').value,
 		"stato": document.getElementById('editStato').value,
-		"sede": document.getElementById('editSede').value.trim(),
+		"sede": venueText,
+		"csb_id": selectedClubId,
 		"premio": document.getElementById('editPremio').value.trim(),
 		"iscrizione": document.getElementById('editIscrizione').value.trim(),
 		"entro": document.getElementById('editEntro').value,
@@ -808,7 +1287,8 @@ function saveEventData() {
 		"separate": document.getElementById('editSeparate').value,
 		"handicap": document.getElementById('editHandicap').value,
 		"arbitri": document.getElementById('editArbitri').value,
-		"vincitore": document.getElementById('editVincitore').value.trim(),
+		"vincitore": winnerText,
+		"vincitori": structuredWinners,
 		"locandina": document.getElementById('editLocandina').value.trim()
 	};
 
