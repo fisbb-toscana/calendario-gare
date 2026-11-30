@@ -642,79 +642,65 @@ function populateNewPlayerClubSelect(
 }
 
 function populatePlayersDataList() {
-  const dataList =
-	document.getElementById("playersDataList");
+	const dataList = document.getElementById("playersDataList");
 
-  if (!dataList) {
-	console.error(
-	  "Elemento non trovato: playersDataList"
-	);
+	if (!dataList) {
+		console.error("Elemento non trovato: playersDataList");
+		return;
+	}
 
-	return;
-  }
+	dataList.innerHTML = "";
 
-  dataList.innerHTML = "";
+	players
+		.filter(player => player.attivo !== false)
+		.sort((playerA, playerB) => {
+			const surnameComparison = String(playerA.cognome || "")
+				.localeCompare(
+					String(playerB.cognome || ""),
+					"it",
+					{ sensitivity: "base" }
+				);
 
-  players
-	.filter(player => player.attivo !== false)
-	.sort((playerA, playerB) => {
-	  const surnameComparison =
-		String(playerA.cognome || "")
-		  .localeCompare(
-			String(playerB.cognome || ""),
-			"it",
-			{ sensitivity: "base" }
-		  );
+			if (surnameComparison !== 0) {
+				return surnameComparison;
+			}
 
-	  if (surnameComparison !== 0) {
-		return surnameComparison;
-	  }
+			return String(playerA.nome || "")
+				.localeCompare(
+					String(playerB.nome || ""),
+					"it",
+					{ sensitivity: "base" }
+				);
+		})
+		.forEach(player => {
+			const option = document.createElement("option");
+			const displayName = getPlayerDisplayName(player);
+			const clubName = getClubName(player.csb_id);
 
-	  return String(playerA.nome || "")
-		.localeCompare(
-		  String(playerB.nome || ""),
-		  "it",
-		  { sensitivity: "base" }
-		);
-	})
-	.forEach(player => {
-	  const option =
-		document.createElement("option");
+			option.value = displayName;
 
-	  const displayName =
-		getPlayerDisplayName(player);
+			const playerCategory = getPlayerCategoryForSeasonShared(player, currentSeason);
 
-	  const clubName =
-		getClubName(player.csb_id);
+			option.label = [
+				playerCategory || "Categoria non indicata",
+				clubName || "CSB non indicato",
+				player.codice_tessera || player.id
+			].join(" · ");
 
-	  option.value = displayName;
+			option.dataset.playerId = player.id;
+			option.dataset.searchText = [
+				displayName,
+				player.nome,
+				player.cognome,
+				player.codice_tessera,
+				clubName
+			]
+				.filter(Boolean)
+				.join(" ")
+				.toLowerCase();
 
-const playerCategory =
-  getPlayerCategoryForSeasonShared(
-    player,
-    currentSeason
-  );
-
-option.label = [
-  playerCategory || "Categoria non indicata",
-  clubName || "CSB non indicato",
-  player.codice_tessera || player.id
-].join(" · ");
-
-	  option.dataset.playerId = player.id;
-	  option.dataset.searchText = [
-		displayName,
-		player.nome,
-		player.cognome,
-		player.codice_tessera,
-		clubName
-	  ]
-		.filter(Boolean)
-		.join(" ")
-		.toLowerCase();
-
-	  dataList.appendChild(option);
-	});
+			dataList.appendChild(option);
+		});
 }
 
 function populateLoginUsers() {
