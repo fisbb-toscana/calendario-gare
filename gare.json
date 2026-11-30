@@ -1583,15 +1583,15 @@
     "separate": "NO",
     "handicap": "SI",
     "arbitri": "NO",
-    "vincitore": "2°: Antonio Lunardi",
+    "vincitore": "Antonio Lunardi (2)",
     "vincitori": [
       {
-        "titolo": "2°",
+        "titolo": "",
         "giocatori": [
           {
-            "giocatore_id": "FB72A795",
-            "nome": "Antonio Lunardi",
-            "categoria": "[object Object]"
+            "giocatore_id": null,
+            "nome": "Antonio Lunardi (2)",
+            "categoria": null
           }
         ]
       }
