@@ -542,6 +542,93 @@ body {
 	white-space: pre-line;
 }
 
+.winners-editor {
+	width: 100%;
+	margin-top: 10px;
+}
+
+.winners-editor-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+#modalVincitore {
+  white-space: pre-line;
+}
+
+#winnerGroups {
+	display: grid;
+	gap: 10px;
+}
+
+.winner-group {
+	padding: 10px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 9px;
+}
+
+.winner-group-top {
+	display: grid;
+	grid-template-columns:
+	minmax(140px, 1fr) auto;
+	gap: 8px;
+	align-items: end;
+}
+
+.winner-players {
+	display: grid;
+	gap: 7px;
+	margin-top: 8px;
+}
+
+.winner-player-row {
+	display: grid;
+	grid-template-columns:
+	minmax(180px, 1fr) auto;
+	gap: 8px;
+	align-items: end;
+}
+
+.winner-group label,
+.winner-player-row label {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+	color: #64748b;
+	font-size: 0.68rem;
+	font-weight: 800;
+}
+
+.winner-group-actions {
+	display: flex;
+	gap: 6px;
+	margin-top: 8px;
+	flex-wrap: wrap;
+}
+
+.remove-winner-group,
+.remove-winner-player {
+	border: 0;
+	border-radius: 7px;
+	background: #fee2e2;
+	color: #b91c1c;
+	cursor: pointer;
+	min-height: 34px;
+	padding: 6px 10px;
+	font-weight: 800;
+}
+
+@media (max-width: 767px) {
+	.winner-group-top,
+	.winner-player-row {
+		grid-template-columns: 1fr;
+	}
+}
+
 /* Vista Elenco */
 .list-grid {
 	display: none; 
