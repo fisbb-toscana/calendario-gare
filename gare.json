@@ -1583,7 +1583,7 @@
     "separate": "NO",
     "handicap": "SI",
     "arbitri": "NO",
-    "vincitore": "Antonio Lunardi (2) - Roberto Alfieri",
+    "vincitore": "Antonio Lunardi (2)",
     "vincitori": [
       {
         "titolo": "",
@@ -1592,11 +1592,6 @@
             "giocatore_id": null,
             "nome": "Antonio Lunardi (2)",
             "categoria": null
-          },
-          {
-            "giocatore_id": "FB23A583",
-            "nome": "Roberto Alfieri",
-            "categoria": "[object Object]"
           }
         ]
       }
