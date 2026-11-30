@@ -689,11 +689,17 @@ function populatePlayersDataList() {
 
 	  option.value = displayName;
 
-	  option.label = [
-		player.categoria || "Categoria non indicata",
-		clubName || "CSB non indicato",
-		player.codice_tessera || player.id
-	  ].join(" · ");
+const playerCategory =
+  getPlayerCategoryForSeasonShared(
+    player,
+    currentSeason
+  );
+
+option.label = [
+  playerCategory || "Categoria non indicata",
+  clubName || "CSB non indicato",
+  player.codice_tessera || player.id
+].join(" · ");
 
 	  option.dataset.playerId = player.id;
 	  option.dataset.searchText = [
@@ -771,6 +777,7 @@ function bindEvents() {
 		 currentSeason = event.target.value;
 
 		 populateEventSelect();
+		 populatePlayersDataList();
 		 renderUserCard();
 		 renderAll();
 	  });
