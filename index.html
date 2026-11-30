@@ -234,12 +234,57 @@
 					</div>
 				</div>
 
+				<div class="venue-source-selector admin-only">
+				  <label>
+					<input
+					  type="radio"
+					  name="venueSource"
+					  id="venueSourceClub"
+					  value="club">
+					CSB censito
+				  </label>
+
+				  <label>
+					<input
+					  type="radio"
+					  name="venueSource"
+					  id="venueSourceFree"
+					  value="free"
+					  checked>
+					Sede libera
+				  </label>
+				</div>
+
+				<div
+				  id="clubVenueFields"
+				  class="admin-only"
+				  hidden>
+
+				  <label class="detail-label">
+					CSB
+				  </label>
+
+				  <input
+					id="editClubVenue"
+					class="form-control"
+					type="text"
+					list="calendarClubsDataList"
+					placeholder="Cerca il CSB"
+					autocomplete="off">
+
+				  <input
+					id="editClubVenueId"
+					type="hidden">
+				</div>
+
 				<!-- Griglia informazioni principali -->
 				<div class="grid-info">
 					<div class="info-block">
 						<span>Sede</span>
 						<strong id="modalSede" class="visitor-text"></strong>
-						<input type="text" id="editSede" class="admin-only">
+						<div id="freeVenueFields">
+							<input type="text" id="editSede" class="admin-only">
+						</div>
 					</div>
 					<div class="info-block">
 						<span>1° Premio</span>
@@ -311,9 +356,13 @@
 					</div>
 				</div>
 
-				<div class="detail-section admin-only">
-					<span class="detail-label">Vincitore</span>
-					<textarea id="editVincitore" rows="4" placeholder="Nome del vincitore"></textarea>
+				<div class="winners-editor admin-only">
+					<div class="winners-editor-heading">
+						<span class="detail-label">Vincitori</span>
+						<button	id="addWinnerGroupBtn" class="btn btn-small btn-secondary" type="button">+ Aggiungi risultato</button>
+					</div>
+					<div id="winnerGroups"></div>
+					<textarea id="editVincitore" hidden></textarea>
 				</div>
 
 				<!-- Pulsanti Salva / Elimina visibili SOLO all'amministratore autenticato -->
@@ -369,7 +418,11 @@
 		</div>
 	</dialog>
 
-	<script type="text/javascript" src="calendar-script.js"></script>
+	<datalist id="calendarClubsDataList"></datalist>
+	<datalist id="calendarPlayersDataList"></datalist>
+
+	<script src="shared-data.js?v=1"></script>
+	<script src="calendar-script.js?v=2"></script>
 
 </body>
 </html>
