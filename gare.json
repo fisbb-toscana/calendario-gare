@@ -1666,10 +1666,10 @@
     "separate": "SI",
     "handicap": "SI",
     "arbitri": "NO",
-    "vincitore": "2° cat.: Filippo Morina",
+    "vincitore": "2° cat: Filippo Morina",
     "vincitori": [
       {
-        "titolo": "2° cat.",
+        "titolo": "2° cat",
         "giocatori": [
           {
             "giocatore_id": "FB83A686",
