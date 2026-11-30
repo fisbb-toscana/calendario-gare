@@ -167,41 +167,41 @@ function buildPhaseOptions(selectedPhase = "1° turno") {
 
 function getNextMatchPhase() {
   const rows = [
-    ...document.querySelectorAll(
-      ".match-editor-row"
-    )
+	...document.querySelectorAll(
+	  ".match-editor-row"
+	)
   ];
 
   if (rows.length === 0) {
-    return MATCH_PHASES[0];
+	return MATCH_PHASES[0];
   }
 
   const lastRow = rows[rows.length - 1];
 
   const lastPhaseSelect =
-    lastRow.querySelector(
-      ".match-phase-input"
-    );
+	lastRow.querySelector(
+	  ".match-phase-input"
+	);
 
   const lastPhase =
-    lastPhaseSelect?.value || "";
+	lastPhaseSelect?.value || "";
 
   const currentIndex =
-    MATCH_PHASES.indexOf(lastPhase);
+	MATCH_PHASES.indexOf(lastPhase);
 
   /*
-    Se l'ultimo valore non appartiene alla sequenza standard,
-    proponiamo il primo turno.
+	Se l'ultimo valore non appartiene alla sequenza standard,
+	proponiamo il primo turno.
   */
   if (currentIndex < 0) {
-    return MATCH_PHASES[0];
+	return MATCH_PHASES[0];
   }
 
   /*
-    Se l'ultimo incontro e gia la Finale, manteniamo Finale.
+	Se l'ultimo incontro e gia la Finale, manteniamo Finale.
   */
   if (currentIndex >= MATCH_PHASES.length - 1) {
-    return MATCH_PHASES[MATCH_PHASES.length - 1];
+	return MATCH_PHASES[MATCH_PHASES.length - 1];
   }
   
   /*
@@ -216,82 +216,82 @@ function getNextMatchPhase() {
 
 function buildPlayerIndexes() {
   playersById = new Map(
-    players.map(player => [
-      String(player.id),
-      player
-    ])
+	players.map(player => [
+	  String(player.id),
+	  player
+	])
   );
 
   clubsById = new Map(
-    clubs.map(club => [
-      String(club.id),
-      club
-    ])
+	clubs.map(club => [
+	  String(club.id),
+	  club
+	])
   );
 }
 
 function getCategoryBadge(category) {
   const normalizedCategory =
-    String(category || "")
-      .trim()
-      .toLowerCase();
+	String(category || "")
+	  .trim()
+	  .toLowerCase();
 
   const categoryMap = {
-    "nazionale pro": {
-      label: "NP",
-      className: "category-np"
-    },
+	"nazionale pro": {
+	  label: "NP",
+	  className: "category-np"
+	},
 
-    "nazionale": {
-      label: "N",
-      className: "category-n"
-    },
+	"nazionale": {
+	  label: "N",
+	  className: "category-n"
+	},
 
-    "master": {
-      label: "M",
-      className: "category-m"
-    },
+	"master": {
+	  label: "M",
+	  className: "category-m"
+	},
 
-    "prima": {
-      label: "1",
-      className: "category-1"
-    },
+	"prima": {
+	  label: "1",
+	  className: "category-1"
+	},
 
-    "seconda": {
-      label: "2",
-      className: "category-2"
-    },
+	"seconda": {
+	  label: "2",
+	  className: "category-2"
+	},
 
-    "terza": {
-      label: "3",
-      className: "category-3"
-    },
+	"terza": {
+	  label: "3",
+	  className: "category-3"
+	},
 
-    "junior": {
-      label: "J",
-      className: "category-other"
-    },
+	"junior": {
+	  label: "J",
+	  className: "category-other"
+	},
 
-    "senior": {
-      label: "S",
-      className: "category-other"
-    },
+	"senior": {
+	  label: "S",
+	  className: "category-other"
+	},
 
-    "coppia": {
-      label: "C",
-      className: "category-other"
-    }
+	"coppia": {
+	  label: "C",
+	  className: "category-other"
+	}
   };
 
   return categoryMap[normalizedCategory] || {
-    label: "?",
-    className: "category-other"
+	label: "?",
+	className: "category-other"
   };
 }
 
 function getClubById(clubId) {
   if (!clubId) {
-    return null;
+	return null;
   }
 
   return clubsById.get(String(clubId)) || null;
@@ -305,7 +305,7 @@ function getClubName(clubId) {
 
 function getPlayerById(playerId) {
   if (!playerId) {
-    return null;
+	return null;
   }
 
   return playersById.get(String(playerId)) || null;
@@ -313,14 +313,14 @@ function getPlayerById(playerId) {
 
 function getPlayerDisplayName(player) {
   if (!player) {
-    return "";
+	return "";
   }
 
   return (
-    player.nome_visualizzato ||
-    `${player.nome || ""} ${player.cognome || ""}`.trim() ||
-    player.codice_tessera ||
-    player.id
+	player.nome_visualizzato ||
+	`${player.nome || ""} ${player.cognome || ""}`.trim() ||
+	player.codice_tessera ||
+	player.id
   );
 }
 
@@ -343,16 +343,16 @@ function updateAutomaticRanking() {
 	const bonusProfile = document.getElementById("editRankingBonusProfile")?.value || "";
 	const matches = collectMatchesFromEditor();
 
-  if (matches.length === 0) {
-    rankingInput.value = "";
+	if (matches.length === 0) {
+		rankingInput.value = "";
 
-    if (detail) {
-      detail.textContent =
-        "Ranking da calcolare dopo la disputa della gara";
-    }
+		if (detail) {
+		detail.textContent =
+		"Ranking da calcolare dopo la disputa della gara";
+		}
 
-    return;
-  }
+		return;
+	}
 
 	if (!profile || matches.length === 0) {
 		rankingInput.value = "";
@@ -363,7 +363,7 @@ function updateAutomaticRanking() {
 	const calculation = calculateRankingBreakdown({
 		profile,
 		bonusProfile,
-		athleteCategory: currentUser?.categoria,
+		athleteCategory: getCurrentUserCategoryForSeason(currentSeason),
 		matches
 	});
 
@@ -372,20 +372,20 @@ function updateAutomaticRanking() {
 	console.log("Profilo:", profile);
 	console.log("Bonus:", bonusProfile);
 	console.log(
-	  "Categoria atleta:",
-	  currentUser?.categoria
+	"Categoria atleta:",
+	currentUser?.categoria
 	);
 	console.log("Incontri:", matches);
 	console.log("Calcolo:", calculation);
 
 	console.table(
-	  calculation.rows.map(item => ({
-		 fase: item.match.fase,
-		 avversario: item.match.avversario,
-		 categoria: item.match.categoria,
-		 esito: item.match.esito,
-		 punti: item.points
-	  }))
+	calculation.rows.map(item => ({
+	fase: item.match.fase,
+	avversario: item.match.avversario,
+	categoria: item.match.categoria,
+	esito: item.match.esito,
+	punti: item.points
+	}))
 	);
 	*/
 
@@ -408,6 +408,32 @@ function updateAutomaticRanking() {
 	}
 }
 
+function getCurrentUserPlayer() {
+	if (!currentUser?.giocatore_id) {
+		return null;
+	}
+
+	return getPlayerById(
+		currentUser.giocatore_id
+	);
+}
+
+function getCurrentUserCategoryForSeason(
+  season = currentSeason
+) {
+  const player = getCurrentUserPlayer();
+
+  if (player) {
+	return getPlayerCategoryForSeasonShared(
+	  player,
+	  season
+	);
+  }
+
+  /* Compatibilita temporanea */
+  return currentUser?.categoria || "";
+}
+
 function initializeApp() {
   populateLoginUsers();
   populatePlayersDataList();
@@ -420,409 +446,302 @@ function initializeApp() {
 }
 
 function openNewPlayerDialog() {
-  const activeOpponentInput =
-    document.activeElement?.classList?.contains(
-      "match-opponent-input"
-    )
-      ? document.activeElement
-      : null;
+	const activeOpponentInput =
+	document.activeElement?.classList?.contains("match-opponent-input")	? document.activeElement : null;
 
-  if (activeOpponentInput) {
-    currentMatchEditorRow =
-      activeOpponentInput.closest(
-        ".match-editor-row"
-      );
-  }
+	if (activeOpponentInput) {
+		currentMatchEditorRow =
+		activeOpponentInput.closest(
+			".match-editor-row"
+		);
+	}
 
-  const currentText =
-    currentMatchEditorRow
-      ? currentMatchEditorRow
-          .querySelector(
-            ".match-opponent-input"
-          )
-          .value
-          .trim()
-      : "";
+	const currentText =	currentMatchEditorRow ? currentMatchEditorRow.querySelector(".match-opponent-input").value.trim() : "";
 
-  document.getElementById(
-    "newPlayerForm"
-  ).reset();
+	document.getElementById("newPlayerForm").reset();
+	document.getElementById("newPlayerActive").checked = true;
+	document.getElementById("newPlayerRegion").value = "Toscana";
+	document.getElementById("newPlayerError").hidden = true;
 
-  document.getElementById(
-    "newPlayerActive"
-  ).checked = true;
+	/*
+	Se nel campo avversario è già stato scritto qualcosa,
+	proviamo a usarlo come cognome iniziale.
+	*/
+	if (currentText) {
+		document.getElementById("newPlayerLastName").value = currentText;
+	}
+	document.getElementById("newPlayerDialog").showModal();
 
-  document.getElementById(
-    "newPlayerRegion"
-  ).value = "Toscana";
-
-  document.getElementById(
-    "newPlayerError"
-  ).hidden = true;
-
-  /*
-    Se nel campo avversario è già stato scritto qualcosa,
-    proviamo a usarlo come cognome iniziale.
-  */
-  if (currentText) {
-    document.getElementById(
-      "newPlayerLastName"
-    ).value = currentText;
-  }
-
-  document
-    .getElementById("newPlayerDialog")
-    .showModal();
-
-  window.setTimeout(() => {
-    const firstNameInput =
-      document.getElementById(
-        "newPlayerFirstName"
-      );
-
-    const lastNameInput =
-      document.getElementById(
-        "newPlayerLastName"
-      );
-
-    if (currentText) {
-      firstNameInput.focus();
-    } else {
-      lastNameInput.focus();
-    }
-  }, 50);
+	window.setTimeout(() => {
+		const firstNameInput =	document.getElementById("newPlayerFirstName");
+		const lastNameInput = document.getElementById("newPlayerLastName");
+		if (currentText) {
+			firstNameInput.focus();
+		} else {
+			lastNameInput.focus();
+		}
+	}, 50);
 }
 
 function closeNewPlayerDialog() {
-  document
-    .getElementById("newPlayerDialog")
-    .close();
+	document.getElementById("newPlayerDialog").close();
 }
 
 async function saveNewPlayer(event) {
-  event.preventDefault();
+	event.preventDefault();
 
-  const firstName =
-    document
-      .getElementById("newPlayerFirstName")
-      .value
-      .trim();
+	const firstName = document.getElementById("newPlayerFirstName").value.trim();
 
-  const lastName =
-    document
-      .getElementById("newPlayerLastName")
-      .value
-      .trim();
+	const lastName = document.getElementById("newPlayerLastName").value.trim();
 
-  const cardCode =
-    document
-      .getElementById("newPlayerCardCode")
-      .value
-      .trim()
-      .toUpperCase();
+	const cardCode = document.getElementById("newPlayerCardCode").value.trim().toUpperCase();
 
-  const category =
-    document
-      .getElementById("newPlayerCategory")
-      .value;
+	const category = document.getElementById("newPlayerCategory").value;
 
-  const clubId =
-    document
-      .getElementById("newPlayerClub")
-      .value;
+	const clubId = document.getElementById("newPlayerClub").value;
 
-  const region =
-    document
-      .getElementById("newPlayerRegion")
-      .value
-      .trim();
+	const region = document.getElementById("newPlayerRegion").value.trim();
 
-  const active =
-    document
-      .getElementById("newPlayerActive")
-      .checked;
+	const active = document.getElementById("newPlayerActive").checked;
 
-  const errorElement =
-    document.getElementById("newPlayerError");
+	const errorElement = document.getElementById("newPlayerError");
 
-  if (
-    !firstName ||
-    !lastName ||
-    !cardCode ||
-    !category
-  ) {
-    errorElement.textContent =
-      "Compila nome, cognome, codice tessera e categoria.";
-
-    errorElement.hidden = false;
-    return;
-  }
-
-  const duplicateCard = players.find(player =>
-    String(player.codice_tessera || player.id)
-      .toUpperCase() === cardCode
-  );
-
-  if (duplicateCard) {
-    errorElement.textContent =
-      `Il codice tessera ${cardCode} è già associato a ` +
-      `${getPlayerDisplayName(duplicateCard)}.`;
-
-    errorElement.hidden = false;
-    return;
-  }
-
-	const githubToken =
-	  localStorage.getItem(
-		 "personal_github_token"
-	  );
-
-	if (!githubToken) {
-	  errorElement.textContent =
-		 "Configura GitHub prima di aggiungere un nuovo Giocatore.";
-
-	  errorElement.hidden = false;
-	  return;
+	if (!firstName || !lastName || !cardCode || !category) {
+		errorElement.textContent = "Compila nome, cognome, codice tessera e categoria.";
+		errorElement.hidden = false;
+		return;
 	}
 
-  const newPlayer = {
-    id: cardCode,
-    codice_tessera: cardCode,
-    nome: firstName,
-    cognome: lastName,
-    nome_visualizzato:
-      `${firstName} ${lastName}`.trim(),
-    categoria: category,
-    csb_id: clubId || null,
-    regione: region || "",
-    provenienza: "manuale",
-    attivo: active
-  };
+	const duplicateCard = players.find(player => String(player.codice_tessera || player.id).toUpperCase() === cardCode);
 
-  players.push(newPlayer);
+	if (duplicateCard) {
+		errorElement.textContent = `Il codice tessera ${cardCode} è già associato a ` +	`${getPlayerDisplayName(duplicateCard)}.`;
+		errorElement.hidden = false;
+		return;
+	}
 
-  players.sort((playerA, playerB) => {
-    const surnameComparison =
-      String(playerA.cognome || "")
-        .localeCompare(
-          String(playerB.cognome || ""),
-          "it",
-          { sensitivity: "base" }
-        );
+	const githubToken =	localStorage.getItem("personal_github_token");
 
-    if (surnameComparison !== 0) {
-      return surnameComparison;
-    }
+	if (!githubToken) {
+		errorElement.textContent =
+		"Configura GitHub prima di aggiungere un nuovo Giocatore.";
+		errorElement.hidden = false;
+		return;
+	}
 
-    return String(playerA.nome || "")
-      .localeCompare(
-        String(playerB.nome || ""),
-        "it",
-        { sensitivity: "base" }
-      );
-  });
+	const newPlayer = {
+		id: cardCode,
+		codice_tessera: cardCode,
+		nome: firstName,
+		cognome: lastName,
+		nome_visualizzato:
+		`${firstName} ${lastName}`.trim(),
+		categorie: {
+		  iniziale: category
+		},
+		csb_id: clubId || null,
+		regione: region || "",
+		provenienza: "manuale",
+		attivo: active
+	};
 
-  buildPlayerIndexes();
-  populatePlayersDataList();
+	players.push(newPlayer);
 
-  if (currentMatchEditorRow) {
-    currentMatchEditorRow
-      .querySelector(
-        ".match-opponent-input"
-      )
-      .value =
-        getPlayerDisplayName(newPlayer);
+	players.sort((playerA, playerB) => {
+		const surnameComparison = String(playerA.cognome || "").localeCompare(
+			String(playerB.cognome || ""),
+			"it",
+			{ sensitivity: "base" }
+		);
+		if (surnameComparison !== 0) {
+			return surnameComparison;
+		}
+		return String(playerA.nome || "").localeCompare(
+			String(playerB.nome || ""),	"it", { sensitivity: "base" }
+		);
+	});
 
-    currentMatchEditorRow
-      .querySelector(
-        ".match-player-id"
-      )
-      .value = newPlayer.id;
+	buildPlayerIndexes();
+	populatePlayersDataList();
 
-    currentMatchEditorRow
-      .querySelector(
-        ".match-club-id"
-      )
-      .value = newPlayer.csb_id || "";
+	if (currentMatchEditorRow) {
+		currentMatchEditorRow.querySelector(".match-opponent-input").value = getPlayerDisplayName(newPlayer);
+		currentMatchEditorRow.querySelector(".match-player-id").value = newPlayer.id;
+		currentMatchEditorRow.querySelector(".match-club-id").value = newPlayer.csb_id || "";
+		currentMatchEditorRow.querySelector(".match-category-input").value = getPlayerCategoryForSeasonShared(newPlayer, currentSeason);
+	}
 
-    currentMatchEditorRow
-      .querySelector(
-        ".match-category-input"
-      )
-      .value = newPlayer.categoria;
-  }
+	closeNewPlayerDialog();
 
-  closeNewPlayerDialog();
+	try {
+		await pushJsonToGitHub(
+			GITHUB_CONFIG.filePathPlayers,
+			players,
+			`Aggiunta giocatore ${newPlayer.nome_visualizzato}`
+		);
 
-  try {
-    await pushJsonToGitHub(
-      GITHUB_CONFIG.filePathPlayers,
-      players,
-      `Aggiunta giocatore ${newPlayer.nome_visualizzato}`
-    );
+		alert(
+			"Giocatore aggiunto e salvato su GitHub."
+		);
+	} catch (error) {
+		console.error(
+			"Errore salvataggio giocatore:",
+			error
+		);
 
-    alert(
-      "Giocatore aggiunto e salvato su GitHub."
-    );
-  } catch (error) {
-    console.error(
-      "Errore salvataggio giocatore:",
-      error
-    );
-
-    alert(
-      "Il giocatore è disponibile nella sessione corrente, " +
-      "ma il salvataggio su GitHub è fallito.\n\n" +
-      error.message
-    );
-  }
+		alert(
+			"Il giocatore è disponibile nella sessione corrente, " +
+			"ma il salvataggio su GitHub è fallito.\n\n" +
+			error.message
+		);
+	}
 }
 
 function populateNewPlayerClubSelect(
   selectedClubId = ""
 ) {
   const select =
-    document.getElementById("newPlayerClub");
+	document.getElementById("newPlayerClub");
 
   if (!select) {
-    return;
+	return;
   }
 
   select.innerHTML =
-    '<option value="">Nessun CSB / da specificare</option>';
+	'<option value="">Nessun CSB / da specificare</option>';
 
   clubs
-    .filter(club => club.attivo !== false)
-    .sort((clubA, clubB) =>
-      String(clubA.denominazione || "")
-        .localeCompare(
-          String(clubB.denominazione || ""),
-          "it",
-          { sensitivity: "base" }
-        )
-    )
-    .forEach(club => {
-      const option =
-        document.createElement("option");
+	.filter(club => club.attivo !== false)
+	.sort((clubA, clubB) =>
+	  String(clubA.denominazione || "")
+		.localeCompare(
+		  String(clubB.denominazione || ""),
+		  "it",
+		  { sensitivity: "base" }
+		)
+	)
+	.forEach(club => {
+	  const option =
+		document.createElement("option");
 
-      option.value = club.id;
+	  option.value = club.id;
 
-      option.textContent =
-        `${club.denominazione} (` +
-        `${club.codice_affiliazione || club.id})`;
+	  option.textContent =
+		`${club.denominazione} (` +
+		`${club.codice_affiliazione || club.id})`;
 
-      select.appendChild(option);
-    });
+	  select.appendChild(option);
+	});
 
   if (
-    selectedClubId &&
-    clubsById.has(String(selectedClubId))
+	selectedClubId &&
+	clubsById.has(String(selectedClubId))
   ) {
-    select.value = String(selectedClubId);
+	select.value = String(selectedClubId);
   }
 }
 
 function populatePlayersDataList() {
   const dataList =
-    document.getElementById("playersDataList");
+	document.getElementById("playersDataList");
 
   if (!dataList) {
-    console.error(
-      "Elemento non trovato: playersDataList"
-    );
+	console.error(
+	  "Elemento non trovato: playersDataList"
+	);
 
-    return;
+	return;
   }
 
   dataList.innerHTML = "";
 
   players
-    .filter(player => player.attivo !== false)
-    .sort((playerA, playerB) => {
-      const surnameComparison =
-        String(playerA.cognome || "")
-          .localeCompare(
-            String(playerB.cognome || ""),
-            "it",
-            { sensitivity: "base" }
-          );
+	.filter(player => player.attivo !== false)
+	.sort((playerA, playerB) => {
+	  const surnameComparison =
+		String(playerA.cognome || "")
+		  .localeCompare(
+			String(playerB.cognome || ""),
+			"it",
+			{ sensitivity: "base" }
+		  );
 
-      if (surnameComparison !== 0) {
-        return surnameComparison;
-      }
+	  if (surnameComparison !== 0) {
+		return surnameComparison;
+	  }
 
-      return String(playerA.nome || "")
-        .localeCompare(
-          String(playerB.nome || ""),
-          "it",
-          { sensitivity: "base" }
-        );
-    })
-    .forEach(player => {
-      const option =
-        document.createElement("option");
+	  return String(playerA.nome || "")
+		.localeCompare(
+		  String(playerB.nome || ""),
+		  "it",
+		  { sensitivity: "base" }
+		);
+	})
+	.forEach(player => {
+	  const option =
+		document.createElement("option");
 
-      const displayName =
-        getPlayerDisplayName(player);
+	  const displayName =
+		getPlayerDisplayName(player);
 
-      const clubName =
-        getClubName(player.csb_id);
+	  const clubName =
+		getClubName(player.csb_id);
 
-      option.value = displayName;
+	  option.value = displayName;
 
-      option.label = [
-        player.categoria || "Categoria non indicata",
-        clubName || "CSB non indicato",
-        player.codice_tessera || player.id
-      ].join(" · ");
+	  option.label = [
+		player.categoria || "Categoria non indicata",
+		clubName || "CSB non indicato",
+		player.codice_tessera || player.id
+	  ].join(" · ");
 
-      option.dataset.playerId = player.id;
-      option.dataset.searchText = [
-        displayName,
-        player.nome,
-        player.cognome,
-        player.codice_tessera,
-        clubName
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
+	  option.dataset.playerId = player.id;
+	  option.dataset.searchText = [
+		displayName,
+		player.nome,
+		player.cognome,
+		player.codice_tessera,
+		clubName
+	  ]
+		.filter(Boolean)
+		.join(" ")
+		.toLowerCase();
 
-      dataList.appendChild(option);
-    });
+	  dataList.appendChild(option);
+	});
 }
 
 function populateLoginUsers() {
   const select = document.getElementById("loginUser");
 
   if (!select) {
-    console.error(
-      "Elemento non trovato: loginUser"
-    );
+	console.error(
+	  "Elemento non trovato: loginUser"
+	);
 
-    return;
+	return;
   }
 
   select.innerHTML =
-    '<option value="">Seleziona un utente</option>';
+	'<option value="">Seleziona un utente</option>';
 
   users
-    .filter(user => user.attivo !== false)
-    .sort((userA, userB) =>
-      displayName(userA).localeCompare(
-        displayName(userB),
-        "it"
-      )
-    )
-    .forEach(user => {
-      const option =
-        document.createElement("option");
+	.filter(user => user.attivo !== false)
+	.sort((userA, userB) =>
+	  displayName(userA).localeCompare(
+		displayName(userB),
+		"it"
+	  )
+	)
+	.forEach(user => {
+	  const option =
+		document.createElement("option");
 
-      option.value = user.id;
-      option.textContent = displayName(user);
+	  option.value = user.id;
+	  option.textContent = displayName(user);
 
-      select.appendChild(option);
-    });
+	  select.appendChild(option);
+	});
 }
 
 function bindEvents() {
@@ -852,6 +771,7 @@ function bindEvents() {
 		 currentSeason = event.target.value;
 
 		 populateEventSelect();
+		 renderUserCard();
 		 renderAll();
 	  });
   document.getElementById("searchInput").addEventListener("input", renderList);
@@ -859,10 +779,10 @@ function bindEvents() {
   document
   .querySelectorAll('input[name="eventSource"]')
   .forEach(radio => {
-    radio.addEventListener(
-      "change",
-      updateEventSourceFields
-    );
+	radio.addEventListener(
+	  "change",
+	  updateEventSourceFields
+	);
   });
 
   document.getElementById("detailClose").addEventListener("click", () => document.getElementById("detailDialog").close());
@@ -980,7 +900,7 @@ function bindEvents() {
 	}
 	  
   ["detailDialog", "editDialog", "githubDialog", "newPlayerDialog", "newClubDialog"].forEach(id => {
-    document.getElementById(id).addEventListener("click", e => { if (e.target.id === id) e.target.close(); });
+	document.getElementById(id).addEventListener("click", e => { if (e.target.id === id) e.target.close(); });
   });
 }
 
@@ -988,8 +908,8 @@ function loginUser(user) {
   currentUser = user;
 
   localStorage.setItem(
-    "personal_user_id",
-    String(user.id)
+	"personal_user_id",
+	String(user.id)
   );
 
   renderUserCard();
@@ -998,54 +918,54 @@ function loginUser(user) {
   renderAll();
 
   const githubToken =
-    localStorage.getItem(
-      "personal_github_token"
-    );
+	localStorage.getItem(
+	  "personal_github_token"
+	);
 
   if (!githubToken && !offlineMode) {
-    setTimeout(() => {
-      openGitHubSettings();
-    }, 300);
+	setTimeout(() => {
+	  openGitHubSettings();
+	}, 300);
   }
 }
 
 function normalizeSearchText(value) {
   return String(value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, " ");
+	.normalize("NFD")
+	.replace(/[\u0300-\u036f]/g, "")
+	.trim()
+	.toLowerCase()
+	.replace(/\s+/g, " ");
 }
 
 function findPlayerFromInputValue(value) {
   const normalizedValue =
-    normalizeSearchText(value);
+	normalizeSearchText(value);
 
   if (!normalizedValue) {
-    return null;
+	return null;
   }
 
   /*
-    Prima cerchiamo il nome visualizzato esatto.
+	Prima cerchiamo il nome visualizzato esatto.
   */
   const exactNameMatch = players.find(player =>
-    normalizeSearchText(
-      getPlayerDisplayName(player)
-    ) === normalizedValue
+	normalizeSearchText(
+	  getPlayerDisplayName(player)
+	) === normalizedValue
   );
 
   if (exactNameMatch) {
-    return exactNameMatch;
+	return exactNameMatch;
   }
 
   /*
-    Poi cerchiamo il codice tessera esatto.
+	Poi cerchiamo il codice tessera esatto.
   */
   const exactCardMatch = players.find(player =>
-    normalizeSearchText(
-      player.codice_tessera || player.id
-    ) === normalizedValue
+	normalizeSearchText(
+	  player.codice_tessera || player.id
+	) === normalizedValue
   );
 
   return exactCardMatch || null;
@@ -1055,20 +975,20 @@ function displayName(user) { return user.nome_visualizzato || `${user.nome || ""
 
 function openLogin() {
   const dialog =
-    document.getElementById(
-      "loginDialog"
-    );
+	document.getElementById(
+	  "loginDialog"
+	);
 
   document.getElementById(
-    "loginPin"
+	"loginPin"
   ).value = "";
 
   document.getElementById(
-    "loginError"
+	"loginError"
   ).hidden = true;
 
   if (!dialog.open) {
-    dialog.showModal();
+	dialog.showModal();
   }
 }
 
@@ -1092,7 +1012,7 @@ function handleLogin(e) {
 function renderUserCard() {
   const name = displayName(currentUser);
   document.getElementById("userDisplayName").textContent = name;
-  document.getElementById("userCategory").textContent = currentUser.categoria || "Categoria non indicata";
+  document.getElementById("userCategory").textContent = getCurrentUserCategoryForSeason(currentSeason) || "Categoria non indicata";
   document.getElementById("userCsb").textContent = currentUser.csb || "CSB non indicato";
   document.getElementById("userInitials").textContent = name.split(/\s+/).slice(0,2).map(x => x[0]).join("").toUpperCase();
   document.getElementById("userCard").hidden = false;
@@ -1101,107 +1021,107 @@ function renderUserCard() {
 
 function populateSeasons() {
   const seasons = [
-    ...new Set(
-      events
-        .map(event => getEventSeason(event))
-        .filter(Boolean)
-    )
+	...new Set(
+	  events
+		.map(event => getEventSeason(event))
+		.filter(Boolean)
+	)
   ].sort().reverse();
 
   const currentRealSeason =
-    getSeasonFromDate(new Date());
+	getSeasonFromDate(new Date());
 
   if (
-    currentRealSeason &&
-    !seasons.includes(currentRealSeason)
+	currentRealSeason &&
+	!seasons.includes(currentRealSeason)
   ) {
-    seasons.push(currentRealSeason);
-    seasons.sort().reverse();
+	seasons.push(currentRealSeason);
+	seasons.sort().reverse();
   }
 
   const select =
-    document.getElementById("seasonSelector");
+	document.getElementById("seasonSelector");
 
   select.innerHTML = "";
 
   if (seasons.length === 0) {
-    const option =
-      document.createElement("option");
+	const option =
+	  document.createElement("option");
 
-    option.value = "";
-    option.textContent =
-      "Nessuna stagione disponibile";
+	option.value = "";
+	option.textContent =
+	  "Nessuna stagione disponibile";
 
-    select.appendChild(option);
-    currentSeason = "";
-    return;
+	select.appendChild(option);
+	currentSeason = "";
+	return;
   }
 
   seasons.forEach(season => {
-    const option =
-      document.createElement("option");
+	const option =
+	  document.createElement("option");
 
-    option.value = season;
-    option.textContent = season;
+	option.value = season;
+	option.textContent = season;
 
-    select.appendChild(option);
+	select.appendChild(option);
   });
 
   if (
-    currentSeason &&
-    seasons.includes(currentSeason)
+	currentSeason &&
+	seasons.includes(currentSeason)
   ) {
-    select.value = currentSeason;
+	select.value = currentSeason;
   } else if (
-    currentRealSeason &&
-    seasons.includes(currentRealSeason)
+	currentRealSeason &&
+	seasons.includes(currentRealSeason)
   ) {
-    currentSeason = currentRealSeason;
-    select.value = currentRealSeason;
+	currentSeason = currentRealSeason;
+	select.value = currentRealSeason;
   } else {
-    currentSeason = seasons[0];
-    select.value = currentSeason;
+	currentSeason = seasons[0];
+	select.value = currentSeason;
   }
 }
 
 function openNewClubDialog() {
   const form =
-    document.getElementById("newClubForm");
+	document.getElementById("newClubForm");
 
   const errorElement =
-    document.getElementById("newClubError");
+	document.getElementById("newClubError");
 
   form.reset();
 
   document.getElementById(
-    "newClubRegion"
+	"newClubRegion"
   ).value =
-    document.getElementById(
-      "newPlayerRegion"
-    )?.value.trim() || "Toscana";
+	document.getElementById(
+	  "newPlayerRegion"
+	)?.value.trim() || "Toscana";
 
   document.getElementById(
-    "newClubActive"
+	"newClubActive"
   ).checked = true;
 
   errorElement.textContent = "";
   errorElement.hidden = true;
 
   const playerDialog =
-    document.getElementById("newPlayerDialog");
+	document.getElementById("newPlayerDialog");
 
   if (playerDialog.open) {
-    playerDialog.close();
+	playerDialog.close();
   }
 
   document
-    .getElementById("newClubDialog")
-    .showModal();
+	.getElementById("newClubDialog")
+	.showModal();
 
   window.setTimeout(() => {
-    document.getElementById(
-      "newClubCode"
-    ).focus();
+	document.getElementById(
+	  "newClubCode"
+	).focus();
   }, 50);
 }
 
@@ -1209,48 +1129,48 @@ function closeNewClubDialog(
   reopenPlayerDialog = true
 ) {
   const clubDialog =
-    document.getElementById("newClubDialog");
+	document.getElementById("newClubDialog");
 
   if (clubDialog.open) {
-    clubDialog.close();
+	clubDialog.close();
   }
 
   if (reopenPlayerDialog) {
-    const playerDialog =
-      document.getElementById("newPlayerDialog");
+	const playerDialog =
+	  document.getElementById("newPlayerDialog");
 
-    if (!playerDialog.open) {
-      playerDialog.showModal();
-    }
+	if (!playerDialog.open) {
+	  playerDialog.showModal();
+	}
   }
 }
 
 function normalizeClubCode(value) {
   return String(value || "")
-    .trim()
-    .toUpperCase()
-    .replace(/\s+/g, "");
+	.trim()
+	.toUpperCase()
+	.replace(/\s+/g, "");
 }
 
 function normalizeClubName(value) {
   return String(value || "")
-    .trim()
-    .toUpperCase()
-    .replace(/\s+/g, " ");
+	.trim()
+	.toUpperCase()
+	.replace(/\s+/g, " ");
 }
 
 function findClubDuplicateByName(name) {
   const normalizedName =
-    normalizeSearchText(name);
+	normalizeSearchText(name);
 
   if (!normalizedName) {
-    return null;
+	return null;
   }
 
   return clubs.find(club =>
-    normalizeSearchText(
-      club.denominazione
-    ) === normalizedName
+	normalizeSearchText(
+	  club.denominazione
+	) === normalizedName
   ) || null;
 }
 
@@ -1258,73 +1178,73 @@ async function saveNewClub(event) {
   event.preventDefault();
 
   const codeInput =
-    document.getElementById("newClubCode");
+	document.getElementById("newClubCode");
 
   const nameInput =
-    document.getElementById("newClubName");
+	document.getElementById("newClubName");
 
   const regionInput =
-    document.getElementById("newClubRegion");
+	document.getElementById("newClubRegion");
 
   const activeInput =
-    document.getElementById("newClubActive");
+	document.getElementById("newClubActive");
 
   const errorElement =
-    document.getElementById("newClubError");
+	document.getElementById("newClubError");
 
   const saveButton =
-    document.getElementById("newClubSaveBtn");
+	document.getElementById("newClubSaveBtn");
 
   const clubCode =
-    normalizeClubCode(codeInput.value);
+	normalizeClubCode(codeInput.value);
 
   const clubName =
-    normalizeClubName(nameInput.value);
+	normalizeClubName(nameInput.value);
 
   const clubRegion =
-    regionInput.value.trim();
+	regionInput.value.trim();
 
   const clubActive =
-    activeInput.checked;
+	activeInput.checked;
 
   errorElement.textContent = "";
   errorElement.hidden = true;
 
   if (!clubCode || !clubName) {
-    errorElement.textContent =
-      "Inserisci il codice affiliazione e la denominazione del CSB.";
+	errorElement.textContent =
+	  "Inserisci il codice affiliazione e la denominazione del CSB.";
 
-    errorElement.hidden = false;
-    return;
+	errorElement.hidden = false;
+	return;
   }
 
   const duplicateCode =
-    clubs.find(club =>
-      normalizeClubCode(
-        club.codice_affiliazione || club.id
-      ) === clubCode
-    );
+	clubs.find(club =>
+	  normalizeClubCode(
+		club.codice_affiliazione || club.id
+	  ) === clubCode
+	);
 
   if (duplicateCode) {
-    errorElement.textContent =
-      `Il codice ${clubCode} è già associato a ` +
-      `${duplicateCode.denominazione}.`;
+	errorElement.textContent =
+	  `Il codice ${clubCode} è già associato a ` +
+	  `${duplicateCode.denominazione}.`;
 
-    errorElement.hidden = false;
-    return;
+	errorElement.hidden = false;
+	return;
   }
 
   const duplicateName =
-    findClubDuplicateByName(clubName);
+	findClubDuplicateByName(clubName);
 
   if (duplicateName) {
-    errorElement.textContent =
-      `Esiste già un CSB con la denominazione ` +
-      `"${duplicateName.denominazione}" e codice ` +
-      `${duplicateName.codice_affiliazione || duplicateName.id}.`;
+	errorElement.textContent =
+	  `Esiste già un CSB con la denominazione ` +
+	  `"${duplicateName.denominazione}" e codice ` +
+	  `${duplicateName.codice_affiliazione || duplicateName.id}.`;
 
-    errorElement.hidden = false;
-    return;
+	errorElement.hidden = false;
+	return;
   }
 
 	const githubToken =
@@ -1341,23 +1261,23 @@ async function saveNewClub(event) {
 	}
 
   const newClub = {
-    id: clubCode,
-    codice_affiliazione: clubCode,
-    denominazione: clubName,
-    regione: clubRegion || "",
-    provenienza: "manuale",
-    attivo: clubActive
+	id: clubCode,
+	codice_affiliazione: clubCode,
+	denominazione: clubName,
+	regione: clubRegion || "",
+	provenienza: "manuale",
+	attivo: clubActive
   };
 
   clubs.push(newClub);
 
   clubs.sort((clubA, clubB) =>
-    String(clubA.denominazione || "")
-      .localeCompare(
-        String(clubB.denominazione || ""),
-        "it",
-        { sensitivity: "base" }
-      )
+	String(clubA.denominazione || "")
+	  .localeCompare(
+		String(clubB.denominazione || ""),
+		"it",
+		{ sensitivity: "base" }
+	  )
   );
 
   buildPlayerIndexes();
@@ -1367,79 +1287,79 @@ async function saveNewClub(event) {
   saveButton.textContent = "Salvataggio...";
 
   try {
-    await pushJsonToGitHub(
-      GITHUB_CONFIG.filePathClubs,
-      clubs,
-      `Aggiunta CSB ${newClub.denominazione}`
-    );
+	await pushJsonToGitHub(
+	  GITHUB_CONFIG.filePathClubs,
+	  clubs,
+	  `Aggiunta CSB ${newClub.denominazione}`
+	);
 
-    closeNewClubDialog(true);
+	closeNewClubDialog(true);
 
-    alert(
-      "CSB aggiunto e salvato su GitHub. " +
-      "Il nuovo CSB è stato selezionato nel giocatore."
-    );
+	alert(
+	  "CSB aggiunto e salvato su GitHub. " +
+	  "Il nuovo CSB è stato selezionato nel giocatore."
+	);
   } catch (error) {
-    console.error(
-      "Errore salvataggio CSB:",
-      error
-    );
+	console.error(
+	  "Errore salvataggio CSB:",
+	  error
+	);
 
-    /*
-      Il CSB rimane disponibile nella sessione corrente.
-      La tendina del giocatore lo mantiene selezionato.
-    */
-    closeNewClubDialog(true);
+	/*
+	  Il CSB rimane disponibile nella sessione corrente.
+	  La tendina del giocatore lo mantiene selezionato.
+	*/
+	closeNewClubDialog(true);
 
-    alert(
-      "Il CSB è disponibile nella sessione corrente, " +
-      "ma il salvataggio su GitHub è fallito.\n\n" +
-      error.message
-    );
+	alert(
+	  "Il CSB è disponibile nella sessione corrente, " +
+	  "ma il salvataggio su GitHub è fallito.\n\n" +
+	  error.message
+	);
   } finally {
-    saveButton.disabled = false;
-    saveButton.textContent = "Salva CSB";
+	saveButton.disabled = false;
+	saveButton.textContent = "Salva CSB";
 	 closeNewClubDialog(true);
   }
 }
 
 function getSeasonFromDate(value) {
   if (!value) {
-    return null;
+	return null;
   }
 
   let year;
   let month;
 
   if (value instanceof Date) {
-    if (Number.isNaN(value.getTime())) {
-      return null;
-    }
+	if (Number.isNaN(value.getTime())) {
+	  return null;
+	}
 
-    year = value.getFullYear();
-    month = value.getMonth();
+	year = value.getFullYear();
+	month = value.getMonth();
   } else {
-    const parts = String(value).trim().split("-");
+	const parts = String(value).trim().split("-");
 
-    if (parts.length !== 3) {
-      return null;
-    }
+	if (parts.length !== 3) {
+	  return null;
+	}
 
-    year = Number(parts[0]);
-    month = Number(parts[1]) - 1;
+	year = Number(parts[0]);
+	month = Number(parts[1]) - 1;
 
-    if (
-      !Number.isInteger(year) ||
-      !Number.isInteger(month) ||
-      month < 0 ||
-      month > 11
-    ) {
-      return null;
-    }
+	if (
+	  !Number.isInteger(year) ||
+	  !Number.isInteger(month) ||
+	  month < 0 ||
+	  month > 11
+	) {
+	  return null;
+	}
   }
 
   if (month >= 8) {
-    return `${year}-${year + 1}`;
+	return `${year}-${year + 1}`;
   }
 
   return `${year - 1}-${year}`;
@@ -1447,12 +1367,12 @@ function getSeasonFromDate(value) {
 
 function getEventSeason(event) {
   if (!event) {
-    return null;
+	return null;
   }
 
   const referenceDate =
-    event.end_date ||
-    event.start;
+	event.end_date ||
+	event.start;
 
   return getSeasonFromDate(referenceDate);
 }
@@ -1461,28 +1381,28 @@ function populateEventSelect(
   selectedEventId = ""
 ) {
   const select =
-    document.getElementById("editEvent");
+	document.getElementById("editEvent");
 
   select.innerHTML =
-    '<option value="">Seleziona una gara</option>';
+	'<option value="">Seleziona una gara</option>';
 
   const seasonEvents = events
-    .filter(event =>
-      getEventSeason(event) === currentSeason
-    )
-    .sort((a, b) => {
-      const dateA =
-        a.end_date ||
-        a.start ||
-        "";
+	.filter(event =>
+	  getEventSeason(event) === currentSeason
+	)
+	.sort((a, b) => {
+	  const dateA =
+		a.end_date ||
+		a.start ||
+		"";
 
-      const dateB =
-        b.end_date ||
-        b.start ||
-        "";
+	  const dateB =
+		b.end_date ||
+		b.start ||
+		"";
 
-      return dateA.localeCompare(dateB);
-    });
+	  return dateA.localeCompare(dateB);
+	});
 
   seasonEvents.forEach(event => {
 		if (event.id === undefined || event.id === null) {
@@ -1493,87 +1413,87 @@ function populateEventSelect(
 
 		  return;
 		}
-    const option =
-      document.createElement("option");
+	const option =
+	  document.createElement("option");
 
-    option.value = event.id;
-    option.textContent =
-      `${formatDate(
-        event.end_date || event.start
-      )} - ${event.title}`;
+	option.value = event.id;
+	option.textContent =
+	  `${formatDate(
+		event.end_date || event.start
+	  )} - ${event.title}`;
 
-    select.appendChild(option);
+	select.appendChild(option);
   });
 
   if (selectedEventId) {
-    select.value = String(selectedEventId);
+	select.value = String(selectedEventId);
   }
 }
 
 function selectedPaths() {
   return paths.filter(path => {
-    if (
-      String(path.utente_id) !==
-      String(currentUser?.id)
-    ) {
-      return false;
-    }
+	if (
+	  String(path.utente_id) !==
+	  String(currentUser?.id)
+	) {
+	  return false;
+	}
 
-    const linkedEvent =
-      events.find(event =>
-        String(event.id) ===
-        String(path.gara_id)
-      );
+	const linkedEvent =
+	  events.find(event =>
+		String(event.id) ===
+		String(path.gara_id)
+	  );
 
-    if (linkedEvent) {
-      return (
-        getEventSeason(linkedEvent) ===
-        currentSeason
-      );
-    }
+	if (linkedEvent) {
+	  return (
+		getEventSeason(linkedEvent) ===
+		currentSeason
+	  );
+	}
 
-    /*
-      Compatibilità con eventuali percorsi
-      vecchi o gare non più presenti.
-    */
-    return path.stagione === currentSeason;
+	/*
+	  Compatibilità con eventuali percorsi
+	  vecchi o gare non più presenti.
+	*/
+	return path.stagione === currentSeason;
   });
 }
 
 function eventFor(path) {
   const linkedEvent = events.find(
-    event =>
-      String(event.id) ===
-      String(path.gara_id)
+	event =>
+	  String(event.id) ===
+	  String(path.gara_id)
   );
 
   if (linkedEvent) {
-    return linkedEvent;
+	return linkedEvent;
   }
 
   return {
-    id: path.gara_id,
-    title:
-      path.titolo_gara ||
-      "Gara non presente nel calendario",
+	id: path.gara_id,
+	title:
+	  path.titolo_gara ||
+	  "Gara non presente nel calendario",
 
-    className:
-      path.className ||
-      "gara-libera",
+	className:
+	  path.className ||
+	  "gara-libera",
 
-    sede:
-      path.sede ||
-      "Fuori regione",
+	sede:
+	  path.sede ||
+	  "Fuori regione",
 
-    specialita:
-      path.specialita ||
-      path.specialita_excel ||
-      "",
+	specialita:
+	  path.specialita ||
+	  path.specialita_excel ||
+	  "",
 
-    punti:
-      path.punti ||
-      path.punti_excel ||
-      ""
+	punti:
+	  path.punti ||
+	  path.punti_excel ||
+	  ""
   };
 }
 
@@ -1583,139 +1503,139 @@ function renderSummary() {
   const list = selectedPaths();
 
   const matches = list.flatMap(
-    path =>
-      Array.isArray(path.incontri)
-        ? path.incontri.filter(match =>
-            String(
-              match.avversario || ""
-            ).trim() !== ""
-          )
-        : []
+	path =>
+	  Array.isArray(path.incontri)
+		? path.incontri.filter(match =>
+			String(
+			  match.avversario || ""
+			).trim() !== ""
+		  )
+		: []
   );
 
   const playedTournaments =
-    list.filter(path => {
-      const completedMatches =
-        Array.isArray(path.incontri)
-          ? path.incontri.filter(match =>
-              String(
-                match.avversario || ""
-              ).trim() !== ""
-            )
-          : [];
+	list.filter(path => {
+	  const completedMatches =
+		Array.isArray(path.incontri)
+		  ? path.incontri.filter(match =>
+			  String(
+				match.avversario || ""
+			  ).trim() !== ""
+			)
+		  : [];
 
-      return completedMatches.length > 0;
-    }).length;
+	  return completedMatches.length > 0;
+	}).length;
 
   const pendingTournaments =
-    list.length - playedTournaments;
+	list.length - playedTournaments;
 
   const wins = matches.filter(
-    match =>
-      String(match.esito)
-        .toUpperCase() === "V"
+	match =>
+	  String(match.esito)
+		.toUpperCase() === "V"
   ).length;
 
   const losses = matches.filter(
-    match =>
-      String(match.esito)
-        .toUpperCase() === "P"
+	match =>
+	  String(match.esito)
+		.toUpperCase() === "P"
   ).length;
 
   const ranking = list.reduce(
-    (sum, path) =>
-      sum + number(path.ranking),
-    0
+	(sum, path) =>
+	  sum + number(path.ranking),
+	0
   );
   
   const rankingTotale = 2050 + ranking;
 
   const entries = list.reduce(
-    (sum, path) =>
-      sum + number(path.iscrizione),
-    0
+	(sum, path) =>
+	  sum + number(path.iscrizione),
+	0
   );
 
   const prizes = list.reduce(
-    (sum, path) =>
-      sum + number(path.premio),
-    0
+	(sum, path) =>
+	  sum + number(path.premio),
+	0
   );
 
   const balance = prizes - entries;
 
   document.getElementById(
-    "summaryTournaments"
+	"summaryTournaments"
   ).textContent = playedTournaments;
 
   document.getElementById(
-    "summaryTournamentsDetail"
+	"summaryTournamentsDetail"
   ).textContent =
-    `${pendingTournaments}  ${
-      pendingTournaments === 1
-        ? "non disputato"
-        : "non disputati"
-    }`;
+	`${pendingTournaments}  ${
+	  pendingTournaments === 1
+		? "non disputato"
+		: "non disputati"
+	}`;
 
   document.getElementById(
-    "summaryMatches"
+	"summaryMatches"
   ).textContent = matches.length;
 
   document.getElementById(
-    "summaryMatchesDetail"
+	"summaryMatchesDetail"
   ).textContent =
-    `${wins} ${
-      wins === 1
-        ? "vinta"
-        : "vinte"
-    } · ` +
-    `${losses} ${
-      losses === 1
-        ? "persa"
-        : "perse"
-    }`;
+	`${wins} ${
+	  wins === 1
+		? "vinta"
+		: "vinte"
+	} · ` +
+	`${losses} ${
+	  losses === 1
+		? "persa"
+		: "perse"
+	}`;
 
 	const rankingElement = document.getElementById("summaryRanking");
 	rankingElement.textContent = rankingTotale;
 	rankingElement.className = ranking < 0 ? "rank-negative" : "rank-positive";
 
   document.getElementById(
-    "summaryRankingDetail"
+	"summaryRankingDetail"
   ).textContent =
-    `${signed(ranking)} da inizio stagione`;
+	`${signed(ranking)} da inizio stagione`;
 	 
   const balanceElement =
-    document.getElementById(
-      "summaryBalance"
-    );
+	document.getElementById(
+	  "summaryBalance"
+	);
 
   balanceElement.textContent =
-    euro(balance);
+	euro(balance);
 
   balanceElement.className =
-    balance > 0
-      ? "rank-positive"
-      : balance < 0
-        ? "rank-negative"
-        : "rank-zero";
+	balance > 0
+	  ? "rank-positive"
+	  : balance < 0
+		? "rank-negative"
+		: "rank-zero";
 
   document.getElementById(
-    "summaryBalanceDetail"
+	"summaryBalanceDetail"
   ).textContent =
-    `${euro(prizes)} premi · ` +
-    `${euro(entries)} iscrizioni`;
+	`${euro(prizes)} premi · ` +
+	`${euro(entries)} iscrizioni`;
 }
 
 function getDisplayedTournamentResult(path) {
   const matches =
-    Array.isArray(path.incontri)
-      ? path.incontri.filter(match =>
-          String(match.avversario || "").trim() !== ""
-        )
-      : [];
+	Array.isArray(path.incontri)
+	  ? path.incontri.filter(match =>
+		  String(match.avversario || "").trim() !== ""
+		)
+	  : [];
 
   if (matches.length === 0) {
-    return "Da disputare";
+	return "Da disputare";
   }
 
   return path.risultato || "Da disputare";
@@ -1728,10 +1648,10 @@ function renderList() {
   document.getElementById("visibleCount").textContent = `${list.length} ${list.length === 1 ? "gara visualizzata" : "gare visualizzate"}`;
   if (!list.length) { body.innerHTML = '<tr><td colspan="5" class="empty-row">Nessuna partecipazione trovata</td></tr>'; mobile.innerHTML = '<p class="empty-row">Nessuna partecipazione trovata</p>'; return; }
   list.forEach(path => {
-    const evt = eventFor(path), color = TYPE_COLORS[evt.className] || "#64748b", rankClass = number(path.ranking) > 0 ? "rank-positive" : number(path.ranking) < 0 ? "rank-negative" : "rank-zero";
+	const evt = eventFor(path), color = TYPE_COLORS[evt.className] || "#64748b", rankClass = number(path.ranking) > 0 ? "rank-positive" : number(path.ranking) < 0 ? "rank-negative" : "rank-zero";
 	 const progress = getTournamentProgress(path);
 	 const displayedResult = getDisplayedTournamentResult(path);
-    const tr = document.createElement("tr");
+	const tr = document.createElement("tr");
 		tr.className = "participation-row";
 		
 		tr.innerHTML = `
@@ -1770,7 +1690,7 @@ function renderList() {
 		`;
 		
 		tr.addEventListener("click", () => openDetail(path.id)); body.appendChild(tr);
-    const card = document.createElement("article"); 
+	const card = document.createElement("article"); 
 	card.className =
 	  `mobile-card participation-progress-card ` +
 	  `progress-${progress.className}`;
@@ -1799,8 +1719,8 @@ document.getElementById(
   "detailVenue"
 ).textContent = externalEvent
   ? `Gara esterna · ${
-      evt.sede || "Sede non indicata"
-    }`
+	  evt.sede || "Sede non indicata"
+	}`
   : evt.sede || "Sede non indicata";
   document.getElementById("detailDate").textContent = formatDate(path.data_giocata); document.getElementById("detailResult").textContent = path.risultato || "-";
   document.getElementById("detailEntry").textContent = euro(path.iscrizione); document.getElementById("detailPrize").textContent = euro(path.premio); document.getElementById("detailRanking").textContent = signed(number(path.ranking)); document.getElementById("detailBattery").textContent = path.batteria_superata ? "Superata" : "Non superata";
@@ -1821,47 +1741,47 @@ const categoryBadge =
 
 row.innerHTML = `
   <span class="match-phase">
-    ${escapeHtml(m.fase || "-")}
+	${escapeHtml(m.fase || "-")}
   </span>
 
   <div class="match-player-info">
 
-    <span
-      class="opponent-category-badge
-             ${categoryBadge.className}"
-      title="${escapeAttr(
-        m.categoria ||
-        "Categoria non indicata"
-      )}">
-      ${escapeHtml(categoryBadge.label)}
-    </span>
+	<span
+	  class="opponent-category-badge
+			 ${categoryBadge.className}"
+	  title="${escapeAttr(
+		m.categoria ||
+		"Categoria non indicata"
+	  )}">
+	  ${escapeHtml(categoryBadge.label)}
+	</span>
 
-    <div class="match-player-text">
+	<div class="match-player-text">
 
-      <strong class="match-opponent">
-        ${escapeHtml(
-          m.avversario || "-"
-        )}
-      </strong>
+	  <strong class="match-opponent">
+		${escapeHtml(
+		  m.avversario || "-"
+		)}
+	  </strong>
 
-      ${
-        historicalClub
-          ? `
-            <span class="match-club-name">
-              ${escapeHtml(historicalClub)}
-            </span>
-          `
-          : ""
-      }
+	  ${
+		historicalClub
+		  ? `
+			<span class="match-club-name">
+			  ${escapeHtml(historicalClub)}
+			</span>
+		  `
+		  : ""
+	  }
 
-    </div>
+	</div>
 
   </div>
 
   <span class="match-result ${
-    win ? "win" : "loss"
+	win ? "win" : "loss"
   }">
-    ${win ? "V" : "P"}
+	${win ? "V" : "P"}
   </span>
 `;
 	box.appendChild(row); });
@@ -1873,137 +1793,137 @@ function openEdit(id = null) {
   currentPathId = id;
 
   const path = id
-    ? paths.find(item =>
-        String(item.id) === String(id)
-      )
-    : null;
+	? paths.find(item =>
+		String(item.id) === String(id)
+	  )
+	: null;
 
   if (path) {
-    const linkedEvent = events.find(event =>
-      String(event.id) ===
-      String(path.gara_id)
-    );
+	const linkedEvent = events.find(event =>
+	  String(event.id) ===
+	  String(path.gara_id)
+	);
 
-    const pathSeason = linkedEvent
-      ? getEventSeason(linkedEvent)
-      : path.stagione;
+	const pathSeason = linkedEvent
+	  ? getEventSeason(linkedEvent)
+	  : path.stagione;
 
-    if (pathSeason) {
-      currentSeason = pathSeason;
+	if (pathSeason) {
+	  currentSeason = pathSeason;
 
-      document.getElementById(
-        "seasonSelector"
-      ).value = pathSeason;
-    }
+	  document.getElementById(
+		"seasonSelector"
+	  ).value = pathSeason;
+	}
   }
 
   populateEventSelect(
-    path?.gara_id || ""
+	path?.gara_id || ""
   );
 
   document.getElementById(
-    "editDialogTitle"
+	"editDialogTitle"
   ).textContent = path
-    ? "Modifica partecipazione"
-    : "Nuova partecipazione";
+	? "Modifica partecipazione"
+	: "Nuova partecipazione";
 
   document.getElementById(
-    "editId"
+	"editId"
   ).value = path?.id || "";
 
   const externalMode =
-    isExternalParticipation(path);
+	isExternalParticipation(path);
 
   document.getElementById(
-    "eventSourceCalendar"
+	"eventSourceCalendar"
   ).checked = !externalMode;
 
   document.getElementById(
-    "eventSourceExternal"
+	"eventSourceExternal"
   ).checked = externalMode;
 
   updateEventSourceFields();
 
   document.getElementById(
-    "editEvent"
+	"editEvent"
   ).value = externalMode
-    ? ""
-    : path?.gara_id || "";
+	? ""
+	: path?.gara_id || "";
 
   document.getElementById(
-    "editExternalTitle"
+	"editExternalTitle"
   ).value = externalMode
-    ? path?.titolo_gara || ""
-    : "";
+	? path?.titolo_gara || ""
+	: "";
 
   document.getElementById(
-    "editExternalType"
+	"editExternalType"
   ).value = externalMode
-    ? path?.className || "gara-libera"
-    : "gara-libera";
+	? path?.className || "gara-libera"
+	: "gara-libera";
 
   document.getElementById(
-    "editExternalVenue"
+	"editExternalVenue"
   ).value = externalMode
-    ? path?.sede || ""
-    : "";
+	? path?.sede || ""
+	: "";
 
   document.getElementById(
-    "editExternalSpecialty"
+	"editExternalSpecialty"
   ).value = externalMode
-    ? (
-        path?.specialita ||
-        path?.specialita_excel ||
-        ""
-      )
-    : "";
+	? (
+		path?.specialita ||
+		path?.specialita_excel ||
+		""
+	  )
+	: "";
 
   document.getElementById(
-    "editExternalPoints"
+	"editExternalPoints"
   ).value = externalMode
-    ? (
-        path?.punti ||
-        path?.punti_excel ||
-        ""
-      )
-    : "";
+	? (
+		path?.punti ||
+		path?.punti_excel ||
+		""
+	  )
+	: "";
 
   document.getElementById(
-    "editDate"
+	"editDate"
   ).value =
-    path?.data_giocata ||
-    new Date().toISOString().slice(0, 10);
+	path?.data_giocata ||
+	new Date().toISOString().slice(0, 10);
 
 	document.getElementById(
 	  "editResult"
 	).value = "";
 
   document.getElementById(
-    "editEntry"
+	"editEntry"
   ).value = path?.iscrizione ?? 0;
 
   document.getElementById(
-    "editPrize"
+	"editPrize"
   ).value = path?.premio ?? 0;
 
   document.getElementById(
-    "editRanking"
+	"editRanking"
   ).value = path?.ranking ?? "";
 
   document.getElementById(
-    "editBattery"
+	"editBattery"
   ).value = String(
-    path?.batteria_superata ?? false
+	path?.batteria_superata ?? false
   );
 
   document.getElementById(
-    "editNotes"
+	"editNotes"
   ).value = path?.note || "";
 
   const editor =
-    document.getElementById(
-      "matchesEditor"
-    );
+	document.getElementById(
+	  "matchesEditor"
+	);
 
 	document.getElementById("editRankingProfile").value = path?.ranking_profile || "";
 	document.getElementById("editRankingBonusProfile").value = path?.ranking_bonus_profile || "";
@@ -2011,19 +1931,19 @@ function openEdit(id = null) {
   editor.innerHTML = "";
 
   const matches =
-    [...(path?.incontri || [])]
-      .sort(
-        (matchA, matchB) =>
-          number(matchA.ordine) -
-          number(matchB.ordine)
-      );
+	[...(path?.incontri || [])]
+	  .sort(
+		(matchA, matchB) =>
+		  number(matchA.ordine) -
+		  number(matchB.ordine)
+	  );
 
   matches.forEach(match =>
-    addMatchEditorRow(match)
+	addMatchEditorRow(match)
   );
 
   if (matches.length === 0) {
-    addMatchEditorRow();
+	addMatchEditorRow();
   }
 
 	if (!path?.ranking_profile) {
@@ -2036,8 +1956,8 @@ function openEdit(id = null) {
 	updateTournamentResult();
 
   document
-    .getElementById("editDialog")
-    .showModal();
+	.getElementById("editDialog")
+	.showModal();
 }
 
 
@@ -2045,19 +1965,19 @@ function closeEdit() { document.getElementById("editDialog").close(); }
 
 function updateEventSourceFields() {
   const externalMode =
-    document.getElementById(
-      "eventSourceExternal"
-    ).checked;
+	document.getElementById(
+	  "eventSourceExternal"
+	).checked;
 
   const calendarFields =
-    document.getElementById(
-      "calendarEventFields"
-    );
+	document.getElementById(
+	  "calendarEventFields"
+	);
 
   const externalFields =
-    document.getElementById(
-      "externalEventFields"
-    );
+	document.getElementById(
+	  "externalEventFields"
+	);
 
   calendarFields.hidden = externalMode;
   externalFields.hidden = !externalMode;
@@ -2065,12 +1985,12 @@ function updateEventSourceFields() {
 
 function isExternalParticipation(path) {
   if (!path) {
-    return false;
+	return false;
   }
 
   const linkedEvent = events.find(event =>
-    String(event.id) ===
-    String(path.gara_id)
+	String(event.id) ===
+	String(path.gara_id)
   );
 
   return !linkedEvent;
@@ -2078,119 +1998,119 @@ function isExternalParticipation(path) {
 
 function addMatchEditorRow(match = null) {
   const container =
-    document.getElementById("matchesEditor");
+	document.getElementById("matchesEditor");
 
   const row = document.createElement("div");
   row.className = "match-editor-row";
 
   /*
-    Se match non e stato passato, significa che l'utente ha
-    premuto Aggiungi incontro. In questo caso calcoliamo il
-    turno successivo.
+	Se match non e stato passato, significa che l'utente ha
+	premuto Aggiungi incontro. In questo caso calcoliamo il
+	turno successivo.
   */
   const phase = match?.fase || getNextMatchPhase();
 
   const linkedPlayer = match?.giocatore_id
-    ? getPlayerById(match.giocatore_id)
-    : null;
+	? getPlayerById(match.giocatore_id)
+	: null;
 
   const opponentName = linkedPlayer
-    ? getPlayerDisplayName(linkedPlayer)
-    : match?.avversario || "";
+	? getPlayerDisplayName(linkedPlayer)
+	: match?.avversario || "";
 
   const playerId =
-    linkedPlayer?.id ||
-    match?.giocatore_id ||
-    "";
+	linkedPlayer?.id ||
+	match?.giocatore_id ||
+	"";
 
   const category =
-    match?.categoria ||
-    linkedPlayer?.categoria ||
-    "Terza";
+	match?.categoria ||
+	linkedPlayer?.categoria ||
+	"Terza";
 
   const clubId =
-    match?.csb_id ||
-    linkedPlayer?.csb_id ||
-    "";
+	match?.csb_id ||
+	linkedPlayer?.csb_id ||
+	"";
 
   const result =
-    match?.esito || "V";
+	match?.esito || "V";
 
   row.innerHTML = `
-    <input
-      type="hidden"
-      class="match-player-id"
-      value="${escapeAttr(playerId)}">
+	<input
+	  type="hidden"
+	  class="match-player-id"
+	  value="${escapeAttr(playerId)}">
 
-    <input
-      type="hidden"
-      class="match-club-id"
-      value="${escapeAttr(clubId)}">
+	<input
+	  type="hidden"
+	  class="match-club-id"
+	  value="${escapeAttr(clubId)}">
 
-    <label class="match-field match-phase-field">
-      <span class="match-field-label">
-        Fase
-      </span>
+	<label class="match-field match-phase-field">
+	  <span class="match-field-label">
+		Fase
+	  </span>
 
-      <select
-        class="form-control match-phase-input">
-        ${buildPhaseOptions(phase)}
-      </select>
-    </label>
+	  <select
+		class="form-control match-phase-input">
+		${buildPhaseOptions(phase)}
+	  </select>
+	</label>
 
-    <label class="match-field match-opponent-field">
-      <span class="match-field-label">
-        Avversario
-      </span>
+	<label class="match-field match-opponent-field">
+	  <span class="match-field-label">
+		Avversario
+	  </span>
 
-      <input
-        class="form-control match-opponent-input"
-        type="text"
-        list="playersDataList"
-        value="${escapeAttr(opponentName)}"
-        placeholder="Cerca nome o cognome"
-        autocomplete="off">
-    </label>
+	  <input
+		class="form-control match-opponent-input"
+		type="text"
+		list="playersDataList"
+		value="${escapeAttr(opponentName)}"
+		placeholder="Cerca nome o cognome"
+		autocomplete="off">
+	</label>
 
-    <label class="match-field match-category-field">
-      <span class="match-field-label">
-        Categoria
-      </span>
+	<label class="match-field match-category-field">
+	  <span class="match-field-label">
+		Categoria
+	  </span>
 
-      <select
-        class="form-control match-category-input">
-        ${buildCategoryOptions(category)}
-      </select>
-    </label>
+	  <select
+		class="form-control match-category-input">
+		${buildCategoryOptions(category)}
+	  </select>
+	</label>
 
-    <label class="match-field match-result-field">
-      <span class="match-field-label">
-        Esito
-      </span>
+	<label class="match-field match-result-field">
+	  <span class="match-field-label">
+		Esito
+	  </span>
 
-      <select
-        class="form-control match-result-input">
-        <option
-          value="V"
-          ${result === "V" ? "selected" : ""}>
-          Vinta
-        </option>
+	  <select
+		class="form-control match-result-input">
+		<option
+		  value="V"
+		  ${result === "V" ? "selected" : ""}>
+		  Vinta
+		</option>
 
-        <option
-          value="P"
-          ${result === "P" ? "selected" : ""}>
-          Persa
-        </option>
-      </select>
-    </label>
+		<option
+		  value="P"
+		  ${result === "P" ? "selected" : ""}>
+		  Persa
+		</option>
+	  </select>
+	</label>
 
-    <button
-      class="remove-match"
-      type="button"
-      title="Elimina incontro"
-      aria-label="Elimina incontro">
-      X
-    </button>
+	<button
+	  class="remove-match"
+	  type="button"
+	  title="Elimina incontro"
+	  aria-label="Elimina incontro">
+	  X
+	</button>
   `;
 
 	const phaseSelect =
@@ -2207,75 +2127,75 @@ function addMatchEditorRow(match = null) {
 
 
   const opponentInput =
-    row.querySelector(".match-opponent-input");
+	row.querySelector(".match-opponent-input");
 
   opponentInput.addEventListener(
-    "focus",
-    () => {
-      currentMatchEditorRow = row;
-    }
+	"focus",
+	() => {
+	  currentMatchEditorRow = row;
+	}
   );
 
   opponentInput.addEventListener(
-    "change",
-    () => handleOpponentSelection(row)
+	"change",
+	() => handleOpponentSelection(row)
   );
 
 	opponentInput.addEventListener("change", updateAutomaticRanking);
 
   opponentInput.addEventListener(
-    "blur",
-    () => {
-      window.setTimeout(() => {
-        handleOpponentSelection(row);
-      }, 100);
-    }
+	"blur",
+	() => {
+	  window.setTimeout(() => {
+		handleOpponentSelection(row);
+	  }, 100);
+	}
   );
 
   opponentInput.addEventListener(
-    "input",
-    () => {
-      const hiddenPlayerId =
-        row.querySelector(".match-player-id");
+	"input",
+	() => {
+	  const hiddenPlayerId =
+		row.querySelector(".match-player-id");
 
-      const linked =
-        getPlayerById(hiddenPlayerId.value);
+	  const linked =
+		getPlayerById(hiddenPlayerId.value);
 
-      if (
-        linked &&
-        normalizeSearchText(opponentInput.value) !==
-        normalizeSearchText(
-          getPlayerDisplayName(linked)
-        )
-      ) {
-        row.querySelector(
-          ".match-player-id"
-        ).value = "";
+	  if (
+		linked &&
+		normalizeSearchText(opponentInput.value) !==
+		normalizeSearchText(
+		  getPlayerDisplayName(linked)
+		)
+	  ) {
+		row.querySelector(
+		  ".match-player-id"
+		).value = "";
 
-        row.querySelector(
-          ".match-club-id"
-        ).value = "";
-      }
+		row.querySelector(
+		  ".match-club-id"
+		).value = "";
+	  }
 
 		updateTournamentResult();
 
-    }
+	}
   );
 
   row
-    .querySelector(".remove-match")
-    .addEventListener(
-      "click",
-      () => {
-        if (currentMatchEditorRow === row) {
-          currentMatchEditorRow = null;
-        }
+	.querySelector(".remove-match")
+	.addEventListener(
+	  "click",
+	  () => {
+		if (currentMatchEditorRow === row) {
+		  currentMatchEditorRow = null;
+		}
 
-        row.remove();
+		row.remove();
 		  updateAutomaticRanking();
 		  updateTournamentResult();
-      }
-    );
+	  }
+	);
 
 	row.querySelector(".match-category-input").addEventListener("change", updateAutomaticRanking);
 
@@ -2288,45 +2208,45 @@ function addMatchEditorRow(match = null) {
 
 function calculateTournamentResult() {
   const completedRows = [
-    ...document.querySelectorAll(
-      ".match-editor-row"
-    )
+	...document.querySelectorAll(
+	  ".match-editor-row"
+	)
   ].filter(row => {
-    const opponent =
-      row
-        .querySelector(".match-opponent-input")
-        ?.value
-        .trim() || "";
+	const opponent =
+	  row
+		.querySelector(".match-opponent-input")
+		?.value
+		.trim() || "";
 
-    return opponent !== "";
+	return opponent !== "";
   });
 
   if (completedRows.length === 0) {
-    return "Da disputare";
+	return "Da disputare";
   }
 
   const lastRow =
-    completedRows[completedRows.length - 1];
+	completedRows[completedRows.length - 1];
 
   const phase =
-    lastRow
-      .querySelector(".match-phase-input")
-      ?.value
-      .trim() || "";
+	lastRow
+	  .querySelector(".match-phase-input")
+	  ?.value
+	  .trim() || "";
 
   const matchResult =
-    lastRow
-      .querySelector(".match-result-input")
-      ?.value || "";
+	lastRow
+	  .querySelector(".match-result-input")
+	  ?.value || "";
 
   if (!phase) {
-    return "Da disputare";
+	return "Da disputare";
   }
 
   if (phase === "Finale") {
-    return matchResult === "V"
-      ? "Vittoria"
-      : "Finale";
+	return matchResult === "V"
+	  ? "Vittoria"
+	  : "Finale";
   }
 
   return phase;
@@ -2335,488 +2255,495 @@ function calculateTournamentResult() {
 
 function updateTournamentResult() {
   const resultInput =
-    document.getElementById("editResult");
+	document.getElementById("editResult");
 
   if (!resultInput) {
-    return;
+	return;
   }
 
   resultInput.value =
-    calculateTournamentResult();
+	calculateTournamentResult();
 }
 
 function buildCategoryOptions(selectedCategory = "") {
   const categories = [
-    "Terza",
-    "Seconda",
-    "Prima",
-    "Master",
-    "Nazionale",
-    "Nazionale Pro",
-    "Junior",
-    "Senior",
-    "Coppia",
-    "Non indicata"
+	"Terza",
+	"Seconda",
+	"Prima",
+	"Master",
+	"Nazionale",
+	"Nazionale Pro",
+	"Junior",
+	"Senior",
+	"Coppia",
+	"Non indicata"
   ];
 
   if (
-    selectedCategory &&
-    !categories.includes(selectedCategory)
+	selectedCategory &&
+	!categories.includes(selectedCategory)
   ) {
-    categories.push(selectedCategory);
+	categories.push(selectedCategory);
   }
 
   return categories
-    .map(category => {
-      const selected =
-        category === selectedCategory
-          ? "selected"
-          : "";
+	.map(category => {
+	  const selected =
+		category === selectedCategory
+		  ? "selected"
+		  : "";
 
-      return (
-        `<option value="${escapeAttr(category)}" ` +
-        `${selected}>` +
-        `${escapeHtml(category)}` +
-        `</option>`
-      );
-    })
-    .join("");
+	  return (
+		`<option value="${escapeAttr(category)}" ` +
+		`${selected}>` +
+		`${escapeHtml(category)}` +
+		`</option>`
+	  );
+	})
+	.join("");
 }
 
 function normalizeTournamentResult(value) {
   return String(value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim()
-    .toLowerCase();
+	.normalize("NFD")
+	.replace(/[\u0300-\u036f]/g, "")
+	.trim()
+	.toLowerCase();
 }
 
 function getTournamentProgress(path) {
   const result =
-    normalizeTournamentResult(
-      getDisplayedTournamentResult(path)
-    );
+	normalizeTournamentResult(
+	  getDisplayedTournamentResult(path)
+	);
 
   const progressMap = {
-    "non disputata": {
-      percentage: 0,
-      color: "#cbd5e1",
-      className: "pending"
-    },
+	"non disputata": {
+	  percentage: 0,
+	  color: "#cbd5e1",
+	  className: "pending"
+	},
 
-    "1° turno": {
-      percentage: 10,
-      color: "#ef4444",
-      className: "early"
-    },
+	"1° turno": {
+	  percentage: 10,
+	  color: "#ef4444",
+	  className: "early"
+	},
 
-    "2° turno": {
-      percentage: 20,
-      color: "#f97316",
-      className: "early"
-    },
+	"2° turno": {
+	  percentage: 20,
+	  color: "#f97316",
+	  className: "early"
+	},
 
-    "finale di batteria": {
-      percentage: 30,
-      color: "#f59e0b",
-      className: "early"
-    },
+	"finale di batteria": {
+	  percentage: 30,
+	  color: "#f59e0b",
+	  className: "early"
+	},
 
-    "spareggio": {
-      percentage: 40,
-      color: "#c3cc16",
-      className: "final-board"
-    },
+	"spareggio": {
+	  percentage: 40,
+	  color: "#c3cc16",
+	  className: "final-board"
+	},
 
-    "512simi di finale": {
-      percentage: 40,
-      color: "#bacc16",
-      className: "final-board"
-    },
+	"512simi di finale": {
+	  percentage: 40,
+	  color: "#bacc16",
+	  className: "final-board"
+	},
 
-    "256simi di finale": {
-      percentage: 40,
-      color: "#bacc16",
-      className: "final-board"
-    },
+	"256simi di finale": {
+	  percentage: 40,
+	  color: "#bacc16",
+	  className: "final-board"
+	},
 
-    "128simi di finale": {
-      percentage: 44,
-      color: "#bacc16",
-      className: "final-board"
-    },
+	"128simi di finale": {
+	  percentage: 44,
+	  color: "#bacc16",
+	  className: "final-board"
+	},
 
-    "64simi di finale": {
-      percentage: 48,
-      color: "#b4cc16",
-      className: "final-board"
-    },
+	"64simi di finale": {
+	  percentage: 48,
+	  color: "#b4cc16",
+	  className: "final-board"
+	},
 
-    "32simi di finale": {
-      percentage: 52,
-      color: "#a5cc16",
-      className: "final-board"
-    },
+	"32simi di finale": {
+	  percentage: 52,
+	  color: "#a5cc16",
+	  className: "final-board"
+	},
 
-    "16simi di finale": {
-      percentage: 56,
-      color: "#84cc16",
-      className: "final-board"
-    },
+	"16simi di finale": {
+	  percentage: 56,
+	  color: "#84cc16",
+	  className: "final-board"
+	},
 
-    "ottavi di finale": {
-      percentage: 66,
-      color: "#22c55e",
-      className: "final-board"
-    },
+	"ottavi di finale": {
+	  percentage: 66,
+	  color: "#22c55e",
+	  className: "final-board"
+	},
 
-    "quarti di finale": {
-      percentage: 78,
-      color: "#14b8a6",
-      className: "advanced"
-    },
+	"quarti di finale": {
+	  percentage: 78,
+	  color: "#14b8a6",
+	  className: "advanced"
+	},
 
-    "semifinale": {
-      percentage: 90,
-      color: "#06b6d4",
-      className: "advanced"
-    },
+	"semifinale": {
+	  percentage: 90,
+	  color: "#06b6d4",
+	  className: "advanced"
+	},
 
-    "finale": {
-      percentage: 96,
-      color: "#0ea5e9",
-      className: "final"
-    },
+	"finale": {
+	  percentage: 96,
+	  color: "#0ea5e9",
+	  className: "final"
+	},
 
-    "vittoria": {
-      percentage: 100,
-      color: "#2563eb",
-      className: "victory"
-    }
+	"vittoria": {
+	  percentage: 100,
+	  color: "#2563eb",
+	  className: "victory"
+	}
   };
 
   if (progressMap[result]) {
-    return progressMap[result];
+	return progressMap[result];
   }
 
   /* Compatibilita con le vecchie diciture dello storico. */
   if (
-    result.includes("batteria non superata") ||
-    result.includes("primo turno")
+	result.includes("batteria non superata") ||
+	result.includes("primo turno")
   ) {
-    return {
-      percentage: 12,
-      color: "#ef4444",
-      className: "early"
-    };
+	return {
+	  percentage: 12,
+	  color: "#ef4444",
+	  className: "early"
+	};
   }
 
   if (result.includes("batteria superata")) {
-    return {
-      percentage: 38,
-      color: "#f59e0b",
-      className: "battery"
-    };
+	return {
+	  percentage: 38,
+	  color: "#f59e0b",
+	  className: "battery"
+	};
   }
 
   if (
-    result.includes("16esimi") ||
-    result.includes("sedicesimi")
+	result.includes("16esimi") ||
+	result.includes("sedicesimi")
   ) {
-    return {
-      percentage: 52,
-      color: "#84cc16",
-      className: "final-board"
-    };
+	return {
+	  percentage: 52,
+	  color: "#84cc16",
+	  className: "final-board"
+	};
   }
 
   if (result.includes("ottavi")) {
-    return {
-      percentage: 66,
-      color: "#22c55e",
-      className: "final-board"
-    };
+	return {
+	  percentage: 66,
+	  color: "#22c55e",
+	  className: "final-board"
+	};
   }
 
   if (result.includes("quarti")) {
-    return {
-      percentage: 78,
-      color: "#14b8a6",
-      className: "advanced"
-    };
+	return {
+	  percentage: 78,
+	  color: "#14b8a6",
+	  className: "advanced"
+	};
   }
 
   if (result.includes("semifinale")) {
-    return {
-      percentage: 90,
-      color: "#06b6d4",
-      className: "advanced"
-    };
+	return {
+	  percentage: 90,
+	  color: "#06b6d4",
+	  className: "advanced"
+	};
   }
 
   return {
-    percentage: 0,
-    color: "#cbd5e1",
-    className: "pending"
+	percentage: 0,
+	color: "#cbd5e1",
+	className: "pending"
   };
 }
 
 function handleOpponentSelection(row) {
-  const opponentInput =
-    row.querySelector(".match-opponent-input");
+	const opponentInput =
+	row.querySelector(".match-opponent-input");
 
-  const player =
-    findPlayerFromInputValue(
-      opponentInput.value
-    );
+	const player =
+	findPlayerFromInputValue(
+		opponentInput.value
+	);
 
-  if (!player) {
-    row.querySelector(
-      ".match-player-id"
-    ).value = "";
+	if (!player) {
+		row.querySelector(
+			".match-player-id"
+		).value = "";
 
-    row.querySelector(
-      ".match-club-id"
-    ).value = "";
+		row.querySelector(
+			".match-club-id"
+		).value = "";
 
-    return;
-  }
+		updateAutomaticRanking();
+		return;
+	}
 
-  row.querySelector(
-    ".match-player-id"
-  ).value = player.id;
+	const historicalCategory = getPlayerCategoryForSeasonShared(
+		player,
+		currentSeason
+	);
 
-  row.querySelector(
-    ".match-club-id"
-  ).value = player.csb_id || "";
+	row.querySelector(
+		".match-player-id"
+	).value = player.id;
 
-  opponentInput.value =
-    getPlayerDisplayName(player);
+	row.querySelector(
+		".match-club-id"
+	).value = player.csb_id || "";
 
-  row.querySelector(
-    ".match-category-input"
-  ).value =
-    player.categoria || "Non indicata";
+	opponentInput.value =
+	getPlayerDisplayName(player);
+
+	row.querySelector(
+		".match-category-input"
+	).value = historicalCategory || "Non indicata";
+
+	updateAutomaticRanking();  
 }
 
 async function saveEdit(event) {
   event.preventDefault();
 
   const existingId =
-    document
-      .getElementById("editId")
-      .value;
+	document
+	  .getElementById("editId")
+	  .value;
 
   const participationId =
-    existingId ||
-    `${currentUser.id}-${Date.now()}`;
+	existingId ||
+	`${currentUser.id}-${Date.now()}`;
 
   const externalMode =
-    document.getElementById(
-      "eventSourceExternal"
-    ).checked;
+	document.getElementById(
+	  "eventSourceExternal"
+	).checked;
 
   const playedDate =
-    document.getElementById(
-      "editDate"
-    ).value;
+	document.getElementById(
+	  "editDate"
+	).value;
 
   let eventId;
   let participationSeason;
   let externalData = {};
 
   if (externalMode) {
-    const externalTitle =
-      document
-        .getElementById(
-          "editExternalTitle"
-        )
-        .value
-        .trim();
+	const externalTitle =
+	  document
+		.getElementById(
+		  "editExternalTitle"
+		)
+		.value
+		.trim();
 
-    if (!externalTitle) {
-      alert(
-        "Inserisci il titolo della gara esterna."
-      );
+	if (!externalTitle) {
+	  alert(
+		"Inserisci il titolo della gara esterna."
+	  );
 
-      document
-        .getElementById(
-          "editExternalTitle"
-        )
-        .focus();
+	  document
+		.getElementById(
+		  "editExternalTitle"
+		)
+		.focus();
 
-      return;
-    }
+	  return;
+	}
 
-    const existingPath =
-      existingId
-        ? paths.find(path =>
-            String(path.id) ===
-            String(existingId)
-          )
-        : null;
+	const existingPath =
+	  existingId
+		? paths.find(path =>
+			String(path.id) ===
+			String(existingId)
+		  )
+		: null;
 
-    if (
-      existingPath &&
-      isExternalParticipation(existingPath)
-    ) {
-      eventId = existingPath.gara_id;
-    } else {
-      eventId =
-        `storico-${playedDate}-${Date.now()}`;
-    }
+	if (
+	  existingPath &&
+	  isExternalParticipation(existingPath)
+	) {
+	  eventId = existingPath.gara_id;
+	} else {
+	  eventId =
+		`storico-${playedDate}-${Date.now()}`;
+	}
 
-    participationSeason =
-      getSeasonFromDate(playedDate);
+	participationSeason =
+	  getSeasonFromDate(playedDate);
 
-    externalData = {
-      titolo_gara: externalTitle,
+	externalData = {
+	  titolo_gara: externalTitle,
 
-      className:
-        document
-          .getElementById(
-            "editExternalType"
-          )
-          .value,
+	  className:
+		document
+		  .getElementById(
+			"editExternalType"
+		  )
+		  .value,
 
-      sede:
-        document
-          .getElementById(
-            "editExternalVenue"
-          )
-          .value
-          .trim(),
+	  sede:
+		document
+		  .getElementById(
+			"editExternalVenue"
+		  )
+		  .value
+		  .trim(),
 
-      specialita:
-        document
-          .getElementById(
-            "editExternalSpecialty"
-          )
-          .value
-          .trim(),
+	  specialita:
+		document
+		  .getElementById(
+			"editExternalSpecialty"
+		  )
+		  .value
+		  .trim(),
 
-      punti:
-        document
-          .getElementById(
-            "editExternalPoints"
-          )
-          .value
-          .trim()
-    };
+	  punti:
+		document
+		  .getElementById(
+			"editExternalPoints"
+		  )
+		  .value
+		  .trim()
+	};
   } else {
-    eventId =
-      document
-        .getElementById("editEvent")
-        .value;
+	eventId =
+	  document
+		.getElementById("editEvent")
+		.value;
 
-    if (!eventId) {
-      alert(
-        "Seleziona una gara dal calendario."
-      );
+	if (!eventId) {
+	  alert(
+		"Seleziona una gara dal calendario."
+	  );
 
-      document
-        .getElementById("editEvent")
-        .focus();
+	  document
+		.getElementById("editEvent")
+		.focus();
 
-      return;
-    }
+	  return;
+	}
 
-    const selectedEvent =
-      events.find(calendarEvent =>
-        String(calendarEvent.id) ===
-        String(eventId)
-      );
+	const selectedEvent =
+	  events.find(calendarEvent =>
+		String(calendarEvent.id) ===
+		String(eventId)
+	  );
 
-    if (!selectedEvent) {
-      alert(
-        "La gara selezionata non è disponibile."
-      );
+	if (!selectedEvent) {
+	  alert(
+		"La gara selezionata non è disponibile."
+	  );
 
-      return;
-    }
+	  return;
+	}
 
-    participationSeason =
-      getEventSeason(selectedEvent);
+	participationSeason =
+	  getEventSeason(selectedEvent);
   }
 
 const matches = [
   ...document.querySelectorAll(
-    ".match-editor-row"
+	".match-editor-row"
   )
 ]
   .map((row, index) => {
-    const playerId =
-      row
-        .querySelector(".match-player-id")
-        .value
-        .trim();
+	const playerId =
+	  row
+		.querySelector(".match-player-id")
+		.value
+		.trim();
 
-    const clubId =
-      row
-        .querySelector(".match-club-id")
-        .value
-        .trim();
+	const clubId =
+	  row
+		.querySelector(".match-club-id")
+		.value
+		.trim();
 
-    const opponentName =
-      row
-        .querySelector(".match-opponent-input")
-        .value
-        .trim();
+	const opponentName =
+	  row
+		.querySelector(".match-opponent-input")
+		.value
+		.trim();
 
-    const category =
-      row
-        .querySelector(".match-category-input")
-        .value;
+	const category =
+	  row
+		.querySelector(".match-category-input")
+		.value;
 
-    const linkedPlayer =
-      playerId
-        ? getPlayerById(playerId)
-        : null;
+	const linkedPlayer =
+	  playerId
+		? getPlayerById(playerId)
+		: null;
 
-    const historicalClubName =
-      clubId
-        ? getClubName(clubId)
-        : "";
+	const historicalClubName =
+	  clubId
+		? getClubName(clubId)
+		: "";
 
-    const match = {
-      id: Date.now() + index,
-      ordine: index + 1,
+	const match = {
+	  id: Date.now() + index,
+	  ordine: index + 1,
 
-      fase:
-        row
-          .querySelector(".match-phase-input")
-          .value
-          .trim(),
+	  fase:
+		row
+		  .querySelector(".match-phase-input")
+		  .value
+		  .trim(),
 
-      avversario:
-        linkedPlayer
-          ? getPlayerDisplayName(linkedPlayer)
-          : opponentName,
+	  avversario:
+		linkedPlayer
+		  ? getPlayerDisplayName(linkedPlayer)
+		  : opponentName,
 
-      categoria: category,
+	  categoria: category,
 
-      esito:
-        row
-          .querySelector(".match-result-input")
-          .value
-    };
+	  esito:
+		row
+		  .querySelector(".match-result-input")
+		  .value
+	};
 
-    if (playerId) {
-      match.giocatore_id = playerId;
-    }
+	if (playerId) {
+	  match.giocatore_id = playerId;
+	}
 
-    if (clubId) {
-      match.csb_id = clubId;
-    }
+	if (clubId) {
+	  match.csb_id = clubId;
+	}
 
-    if (historicalClubName) {
-      match.csb = historicalClubName;
-    }
+	if (historicalClubName) {
+	  match.csb = historicalClubName;
+	}
 
-    return match;
+	return match;
   })
   .filter(match =>
-    match.avversario !== ""
+	match.avversario !== ""
   );
 
 	const isPlayed = matches.length > 0;
@@ -2859,27 +2786,27 @@ const matches = [
 	}
 
   const path = {
-    id: participationId,
-    utente_id: currentUser.id,
-    gara_id: eventId,
-    stagione:
-      participationSeason ||
-      currentSeason,
-    data_giocata: playedDate,
+	id: participationId,
+	utente_id: currentUser.id,
+	gara_id: eventId,
+	stagione:
+	  participationSeason ||
+	  currentSeason,
+	data_giocata: playedDate,
 
-    iscrizione:
-      number(
-        document.getElementById(
-          "editEntry"
-        ).value
-      ),
+	iscrizione:
+	  number(
+		document.getElementById(
+		  "editEntry"
+		).value
+	  ),
 
-    premio:
-      number(
-        document.getElementById(
-          "editPrize"
-        ).value
-      ),
+	premio:
+	  number(
+		document.getElementById(
+		  "editPrize"
+		).value
+	  ),
 
 	ranking_profile:
 	  isPlayed
@@ -2899,47 +2826,47 @@ const matches = [
 	risultato:
 	  calculatedResult,
 
-    batteria_superata:
-      document
-        .getElementById(
-          "editBattery"
-        )
-        .value === "true",
+	batteria_superata:
+	  document
+		.getElementById(
+		  "editBattery"
+		)
+		.value === "true",
 
-    note:
-      document
-        .getElementById(
-          "editNotes"
-        )
-        .value
-        .trim(),
+	note:
+	  document
+		.getElementById(
+		  "editNotes"
+		)
+		.value
+		.trim(),
 
-    incontri: matches,
+	incontri: matches,
 
-    ...externalData
+	...externalData
   };
 
   const pathIndex =
-    paths.findIndex(item =>
-      String(item.id) ===
-      String(participationId)
-    );
+	paths.findIndex(item =>
+	  String(item.id) ===
+	  String(participationId)
+	);
 
   if (pathIndex >= 0) {
-    paths[pathIndex] = path;
+	paths[pathIndex] = path;
   } else {
-    paths.push(path);
+	paths.push(path);
   }
 
   currentSeason =
-    participationSeason ||
-    currentSeason;
+	participationSeason ||
+	currentSeason;
 
   closeEdit();
   populateSeasons();
 
   document.getElementById(
-    "seasonSelector"
+	"seasonSelector"
   ).value = currentSeason;
 
   populateEventSelect();
@@ -2955,231 +2882,231 @@ async function deleteCurrentPath() {
 
 function openGitHubSettings() {
   const token =
-    localStorage.getItem(
-      "personal_github_token"
-    ) || "";
+	localStorage.getItem(
+	  "personal_github_token"
+	) || "";
 
   const tokenInput =
-    document.getElementById(
-      "githubToken"
-    );
+	document.getElementById(
+	  "githubToken"
+	);
 
   const logoutButton =
-    document.getElementById(
-      "githubLogoutBtn"
-    );
+	document.getElementById(
+	  "githubLogoutBtn"
+	);
 
   const statusMessage =
-    document.getElementById(
-      "githubStatusMessage"
-    );
+	document.getElementById(
+	  "githubStatusMessage"
+	);
 
   tokenInput.value = token;
   tokenInput.type = "password";
 
   document.getElementById(
-    "showGithubToken"
+	"showGithubToken"
   ).checked = false;
 
   if (token) {
-    statusMessage.textContent =
-      "GitHub configurato. Le modifiche saranno salvate direttamente nel repository.";
+	statusMessage.textContent =
+	  "GitHub configurato. Le modifiche saranno salvate direttamente nel repository.";
 
-    statusMessage.className =
-      "github-status-message connected";
+	statusMessage.className =
+	  "github-status-message connected";
 
-    statusMessage.hidden = false;
-    logoutButton.hidden = false;
+	statusMessage.hidden = false;
+	logoutButton.hidden = false;
   } else {
-    statusMessage.textContent =
-      "GitHub non è ancora configurato.";
+	statusMessage.textContent =
+	  "GitHub non è ancora configurato.";
 
-    statusMessage.className =
-      "github-status-message disconnected";
+	statusMessage.className =
+	  "github-status-message disconnected";
 
-    statusMessage.hidden = false;
-    logoutButton.hidden = true;
+	statusMessage.hidden = false;
+	logoutButton.hidden = true;
   }
 
   document
-    .getElementById("githubDialog")
-    .showModal();
+	.getElementById("githubDialog")
+	.showModal();
 }
 
 function saveGitHubSettings(event) {
   event.preventDefault();
 
   const token =
-    document
-      .getElementById("githubToken")
-      .value
-      .trim();
+	document
+	  .getElementById("githubToken")
+	  .value
+	  .trim();
 
   if (!token) {
-    alert(
-      "Inserisci un token GitHub valido."
-    );
+	alert(
+	  "Inserisci un token GitHub valido."
+	);
 
-    return;
+	return;
   }
 
   localStorage.setItem(
-    "personal_github_token",
-    token
+	"personal_github_token",
+	token
   );
 
   document
-    .getElementById("githubDialog")
-    .close();
+	.getElementById("githubDialog")
+	.close();
 
   updateGitHubButton();
 
   alert(
-    "Token GitHub salvato nel browser. " +
-    "Le modifiche saranno sincronizzate " +
-    "direttamente con percorsi.json."
+	"Token GitHub salvato nel browser. " +
+	"Le modifiche saranno sincronizzate " +
+	"direttamente con percorsi.json."
   );
 }
 function logoutGitHub() {
   const confirmed = confirm(
-    "Vuoi rimuovere il token GitHub " +
-    "memorizzato in questo browser?"
+	"Vuoi rimuovere il token GitHub " +
+	"memorizzato in questo browser?"
   );
 
   if (!confirmed) {
-    return;
+	return;
   }
 
   localStorage.removeItem(
-    "personal_github_token"
+	"personal_github_token"
   );
 
   document.getElementById(
-    "githubToken"
+	"githubToken"
   ).value = "";
 
   document
-    .getElementById("githubDialog")
-    .close();
+	.getElementById("githubDialog")
+	.close();
 
   updateGitHubButton();
 
   alert(
-    "Token GitHub rimosso dal browser."
+	"Token GitHub rimosso dal browser."
   );
 }
 
 function updateGitHubButton() {
   const button =
-    document.getElementById(
-      "githubSettingsBtn"
-    );
+	document.getElementById(
+	  "githubSettingsBtn"
+	);
 
   const token =
-    localStorage.getItem(
-      "personal_github_token"
-    );
+	localStorage.getItem(
+	  "personal_github_token"
+	);
 
   if (token) {
-    button.textContent =
-      "● GitHub connesso";
+	button.textContent =
+	  "● GitHub connesso";
 
-    button.classList.add(
-      "github-connected"
-    );
+	button.classList.add(
+	  "github-connected"
+	);
 
-    button.title =
-      "GitHub configurato. Clicca per " +
-      "modificare o rimuovere il token.";
+	button.title =
+	  "GitHub configurato. Clicca per " +
+	  "modificare o rimuovere il token.";
   } else {
-    button.textContent =
-      "Configura GitHub";
+	button.textContent =
+	  "Configura GitHub";
 
-    button.classList.remove(
-      "github-connected"
-    );
+	button.classList.remove(
+	  "github-connected"
+	);
 
-    button.title =
-      "Inserisci il token GitHub";
+	button.title =
+	  "Inserisci il token GitHub";
   }
 }
 
 async function trySync() {
   const token =
-    localStorage.getItem(
-      "personal_github_token"
-    );
+	localStorage.getItem(
+	  "personal_github_token"
+	);
 
   if (offlineMode) {
-    alert(
-      "In modalità offline non è possibile " +
-      "aggiornare GitHub."
-    );
+	alert(
+	  "In modalità offline non è possibile " +
+	  "aggiornare GitHub."
+	);
 
-    return;
+	return;
   }
 
   if (!token) {
-    alert(
-      "GitHub non è configurato. " +
-      "Inserisci il token per pubblicare " +
-      "la modifica."
-    );
+	alert(
+	  "GitHub non è configurato. " +
+	  "Inserisci il token per pubblicare " +
+	  "la modifica."
+	);
 
-    openGitHubSettings();
-    return;
+	openGitHubSettings();
+	return;
   }
 
   if (githubSaveInProgress) {
-    console.warn(
-      "Salvataggio GitHub già in corso."
-    );
+	console.warn(
+	  "Salvataggio GitHub già in corso."
+	);
 
-    return;
+	return;
   }
 
   githubSaveInProgress = true;
 
   const saveButton =
-    document.querySelector(
-      '#editForm button[type="submit"]'
-    );
+	document.querySelector(
+	  '#editForm button[type="submit"]'
+	);
 
   if (saveButton) {
-    saveButton.disabled = true;
-    saveButton.textContent =
-      "Salvataggio...";
+	saveButton.disabled = true;
+	saveButton.textContent =
+	  "Salvataggio...";
   }
 
   try {
-    await pushJsonToGitHub(
-      GITHUB_CONFIG.filePath,
-      paths,
-      "Aggiornamento percorsi personali"
-    );
+	await pushJsonToGitHub(
+	  GITHUB_CONFIG.filePath,
+	  paths,
+	  "Aggiornamento percorsi personali"
+	);
 
-    alert(
-      "Partecipazione salvata correttamente " +
-      "su GitHub."
-    );
+	alert(
+	  "Partecipazione salvata correttamente " +
+	  "su GitHub."
+	);
   } catch (error) {
-    console.error(
-      "Errore sincronizzazione GitHub:",
-      error
-    );
+	console.error(
+	  "Errore sincronizzazione GitHub:",
+	  error
+	);
 
-    alert(
-      "La modifica è visibile nella pagina, " +
-      "ma la sincronizzazione GitHub è fallita.\n\n" +
-      error.message
-    );
+	alert(
+	  "La modifica è visibile nella pagina, " +
+	  "ma la sincronizzazione GitHub è fallita.\n\n" +
+	  error.message
+	);
   } finally {
-    githubSaveInProgress = false;
+	githubSaveInProgress = false;
 
-    if (saveButton) {
-      saveButton.disabled = false;
-      saveButton.textContent = "Salva";
-    }
+	if (saveButton) {
+	  saveButton.disabled = false;
+	  saveButton.textContent = "Salva";
+	}
   }
 }
 
@@ -3190,14 +3117,14 @@ async function pushJsonToGitHub(
   attempt = 1
 ) {
   const token =
-    localStorage.getItem(
-      "personal_github_token"
-    );
+	localStorage.getItem(
+	  "personal_github_token"
+	);
 
   if (!token) {
-    throw new Error(
-      "Token GitHub non disponibile."
-    );
+	throw new Error(
+	  "Token GitHub non disponibile."
+	);
   }
 
   const owner = GITHUB_CONFIG.owner;
@@ -3205,124 +3132,124 @@ async function pushJsonToGitHub(
   const branch = GITHUB_CONFIG.branch;
 
   const url =
-    `https://api.github.com/repos/` +
-    `${encodeURIComponent(owner)}/` +
-    `${encodeURIComponent(repo)}/` +
-    `contents/${filePath}`;
+	`https://api.github.com/repos/` +
+	`${encodeURIComponent(owner)}/` +
+	`${encodeURIComponent(repo)}/` +
+	`contents/${filePath}`;
 
   const headers = {
-    "Authorization": `Bearer ${token}`,
-    "Accept": "application/vnd.github+json",
-    "Content-Type": "application/json"
+	"Authorization": `Bearer ${token}`,
+	"Accept": "application/vnd.github+json",
+	"Content-Type": "application/json"
   };
 
   /*
-    Aggiungo un parametro variabile per evitare
-    che il browser riutilizzi una risposta GET
-    precedentemente memorizzata.
+	Aggiungo un parametro variabile per evitare
+	che il browser riutilizzi una risposta GET
+	precedentemente memorizzata.
   */
   const shaUrl =
-    `${url}?ref=${encodeURIComponent(branch)}` +
-    `&_=${Date.now()}`;
+	`${url}?ref=${encodeURIComponent(branch)}` +
+	`&_=${Date.now()}`;
 
   const getResponse = await fetch(
-    shaUrl,
-    {
-      method: "GET",
-      headers,
-      cache: "no-store"
-    }
+	shaUrl,
+	{
+	  method: "GET",
+	  headers,
+	  cache: "no-store"
+	}
   );
 
   if (!getResponse.ok) {
-    const errorText =
-      await getResponse.text();
+	const errorText =
+	  await getResponse.text();
 
-    throw new Error(
-      `Errore nel recupero di ${filePath}: ` +
-      `${getResponse.status} ${errorText}`
-    );
+	throw new Error(
+	  `Errore nel recupero di ${filePath}: ` +
+	  `${getResponse.status} ${errorText}`
+	);
   }
 
   const currentFile =
-    await getResponse.json();
+	await getResponse.json();
 
   console.log(
-    `Tentativo ${attempt}, SHA recuperato:`,
-    currentFile.sha
+	`Tentativo ${attempt}, SHA recuperato:`,
+	currentFile.sha
   );
 
   const jsonString =
-    JSON.stringify(data, null, 2);
+	JSON.stringify(data, null, 2);
 
   const utf8Bytes =
-    new TextEncoder().encode(jsonString);
+	new TextEncoder().encode(jsonString);
 
   let binaryString = "";
 
   for (
-    let index = 0;
-    index < utf8Bytes.length;
-    index++
+	let index = 0;
+	index < utf8Bytes.length;
+	index++
   ) {
-    binaryString += String.fromCharCode(
-      utf8Bytes[index]
-    );
+	binaryString += String.fromCharCode(
+	  utf8Bytes[index]
+	);
   }
 
   const putBody = {
-    message,
-    content: btoa(binaryString),
-    sha: currentFile.sha,
-    branch
+	message,
+	content: btoa(binaryString),
+	sha: currentFile.sha,
+	branch
   };
 
   const putResponse = await fetch(
-    url,
-    {
-      method: "PUT",
-      headers,
-      body: JSON.stringify(putBody)
-    }
+	url,
+	{
+	  method: "PUT",
+	  headers,
+	  body: JSON.stringify(putBody)
+	}
   );
 
   /*
-    Lo SHA non è più corrente.
-    Attendiamo e ripetiamo l'intero ciclo,
-    compresa una nuova lettura dello SHA.
+	Lo SHA non è più corrente.
+	Attendiamo e ripetiamo l'intero ciclo,
+	compresa una nuova lettura dello SHA.
   */
   if (
-    putResponse.status === 409 &&
-    attempt < 4
+	putResponse.status === 409 &&
+	attempt < 4
   ) {
-    const waitMilliseconds =
-      attempt * 1500;
+	const waitMilliseconds =
+	  attempt * 1500;
 
-    console.warn(
-      `Conflitto GitHub 409. ` +
-      `Nuovo tentativo tra ` +
-      `${waitMilliseconds} ms.`
-    );
+	console.warn(
+	  `Conflitto GitHub 409. ` +
+	  `Nuovo tentativo tra ` +
+	  `${waitMilliseconds} ms.`
+	);
 
-    await wait(waitMilliseconds);
+	await wait(waitMilliseconds);
 
-    return pushJsonToGitHub(
-      filePath,
-      data,
-      message,
-      attempt + 1
-    );
+	return pushJsonToGitHub(
+	  filePath,
+	  data,
+	  message,
+	  attempt + 1
+	);
   }
 
   if (!putResponse.ok) {
-    const errorText =
-      await putResponse.text();
+	const errorText =
+	  await putResponse.text();
 
-    throw new Error(
-      `Errore durante la scrittura di ` +
-      `${filePath}: ` +
-      `${putResponse.status} ${errorText}`
-    );
+	throw new Error(
+	  `Errore durante la scrittura di ` +
+	  `${filePath}: ` +
+	  `${putResponse.status} ${errorText}`
+	);
   }
 
   return await putResponse.json();
@@ -3330,7 +3257,7 @@ async function pushJsonToGitHub(
 
 function wait(milliseconds) {
   return new Promise(resolve => {
-    setTimeout(resolve, milliseconds);
+	setTimeout(resolve, milliseconds);
   });
 }
 
