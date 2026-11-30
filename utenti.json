@@ -1,22 +1,12 @@
 [
-  {
-    "id": "ematerz",
-    "nome": "Emanuele",
-    "cognome": "Terzuoli",
-    "nome_visualizzato": "Emanuele Terzuoli",
-    "pin": "1234",
-    "categoria": "Master",
-	 "csb": "Bassa Marea",
-    "attivo": true
-  },
-  {
-    "id": "ghebbe",
-    "nome": "Dario",
-    "cognome": "Del Gobbo",
-    "nome_visualizzato": "Dario Del Gobbo",
-    "pin": "0000",
-    "categoria": "Prima",
-	 "csb": "Tavarnuzze Le Sfere",
-    "attivo": true
-  }
+	{
+	"id": "ematerz",
+	"giocatore_id" : "FB51A412",
+	"nome": "Emanuele",
+	"cognome": "Terzuoli",
+	"nome_visualizzato": "Emanuele Terzuoli",
+	"pin": "1234",
+	"csb": "Bassa Marea",
+	"attivo": true
+	}
 ]
