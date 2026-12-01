@@ -2520,508 +2520,267 @@ function handleOpponentSelection(row) {
 }
 
 async function saveEdit(event) {
-  event.preventDefault();
+	event.preventDefault();
 
-  const existingId =
-	document
-	  .getElementById("editId")
-	  .value;
+	const existingId = document.getElementById("editId").value;
+	const participationId = existingId ||`${currentUser.id}-${Date.now()}`;
+	const externalMode =	document.getElementById("eventSourceExternal").checked;
+	const playedDate = document.getElementById("editDate").value;
 
-  const participationId =
-	existingId ||
-	`${currentUser.id}-${Date.now()}`;
+	let eventId;
+	let participationSeason;
+	let externalData = {};
 
-  const externalMode =
-	document.getElementById(
-	  "eventSourceExternal"
-	).checked;
+	if (externalMode) {
+		const externalTitle = document.getElementById("editExternalTitle").value.trim();
 
-  const playedDate =
-	document.getElementById(
-	  "editDate"
-	).value;
+		if (!externalTitle) {
+			alert(
+			"Inserisci il titolo della gara esterna."
+			);
+			document.getElementById("editExternalTitle").focus();
+			return;
+		}
 
-  let eventId;
-  let participationSeason;
-  let externalData = {};
+		const existingPath = existingId ? paths.find(path => String(path.id) === String(existingId))	: null;
 
-  if (externalMode) {
-	const externalTitle =
-	  document
-		.getElementById(
-		  "editExternalTitle"
-		)
-		.value
-		.trim();
+		if (existingPath && isExternalParticipation(existingPath)) {
+			eventId = existingPath.gara_id;
+		} else {
+			eventId = `storico-${playedDate}-${Date.now()}`;
+		}
 
-	if (!externalTitle) {
-	  alert(
-		"Inserisci il titolo della gara esterna."
-	  );
-
-	  document
-		.getElementById(
-		  "editExternalTitle"
-		)
-		.focus();
-
-	  return;
-	}
-
-	const existingPath =
-	  existingId
-		? paths.find(path =>
-			String(path.id) ===
-			String(existingId)
-		  )
-		: null;
-
-	if (
-	  existingPath &&
-	  isExternalParticipation(existingPath)
-	) {
-	  eventId = existingPath.gara_id;
+		participationSeason = getSeasonFromDate(playedDate);
+		externalData = {
+			titolo_gara: externalTitle,
+			className: document.getElementById("editExternalType").value,
+			sede:	document.getElementById("editExternalVenue").value.trim(),
+			specialita:	document.getElementById("editExternalSpecialty").value.trim(),
+			punti: document.getElementById("editExternalPoints").value.trim()
+		};
+		
 	} else {
-	  eventId =
-		`storico-${playedDate}-${Date.now()}`;
+		eventId = document.getElementById("editEvent").value;
+
+		if (!eventId) {
+			alert(
+				"Seleziona una gara dal calendario."
+			);
+			document.getElementById("editEvent").focus();
+			return;
+		}
+
+		const selectedEvent = events.find(calendarEvent =>	String(calendarEvent.id) === String(eventId));
+
+		if (!selectedEvent) {
+			alert(
+				"La gara selezionata non è disponibile."
+			);
+		return;
+		}
+
+		participationSeason = getEventSeason(selectedEvent);
+
 	}
 
-	participationSeason =
-	  getSeasonFromDate(playedDate);
-
-	externalData = {
-	  titolo_gara: externalTitle,
-
-	  className:
-		document
-		  .getElementById(
-			"editExternalType"
-		  )
-		  .value,
-
-	  sede:
-		document
-		  .getElementById(
-			"editExternalVenue"
-		  )
-		  .value
-		  .trim(),
-
-	  specialita:
-		document
-		  .getElementById(
-			"editExternalSpecialty"
-		  )
-		  .value
-		  .trim(),
-
-	  punti:
-		document
-		  .getElementById(
-			"editExternalPoints"
-		  )
-		  .value
-		  .trim()
-	};
-  } else {
-	eventId =
-	  document
-		.getElementById("editEvent")
-		.value;
-
-	if (!eventId) {
-	  alert(
-		"Seleziona una gara dal calendario."
-	  );
-
-	  document
-		.getElementById("editEvent")
-		.focus();
-
-	  return;
-	}
-
-	const selectedEvent =
-	  events.find(calendarEvent =>
-		String(calendarEvent.id) ===
-		String(eventId)
-	  );
-
-	if (!selectedEvent) {
-	  alert(
-		"La gara selezionata non è disponibile."
-	  );
-
-	  return;
-	}
-
-	participationSeason =
-	  getEventSeason(selectedEvent);
-  }
-
-const matches = [
-  ...document.querySelectorAll(
-	".match-editor-row"
-  )
-]
-  .map((row, index) => {
-	const playerId =
-	  row
-		.querySelector(".match-player-id")
-		.value
-		.trim();
-
-	const clubId =
-	  row
-		.querySelector(".match-club-id")
-		.value
-		.trim();
-
-	const opponentName =
-	  row
-		.querySelector(".match-opponent-input")
-		.value
-		.trim();
-
-	const category =
-	  row
-		.querySelector(".match-category-input")
-		.value;
-
-	const linkedPlayer =
-	  playerId
-		? getPlayerById(playerId)
-		: null;
-
-	const historicalClubName =
-	  clubId
-		? getClubName(clubId)
-		: "";
-
-	const match = {
-	  id: Date.now() + index,
-	  ordine: index + 1,
-
-	  fase:
-		row
-		  .querySelector(".match-phase-input")
-		  .value
-		  .trim(),
-
-	  avversario:
-		linkedPlayer
-		  ? getPlayerDisplayName(linkedPlayer)
-		  : opponentName,
-
-	  categoria: category,
-
-	  esito:
-		row
-		  .querySelector(".match-result-input")
-		  .value
-	};
-
-	if (playerId) {
-	  match.giocatore_id = playerId;
-	}
-
-	if (clubId) {
-	  match.csb_id = clubId;
-	}
-
-	if (historicalClubName) {
-	  match.csb = historicalClubName;
-	}
-
-	return match;
-  })
-  .filter(match =>
-	match.avversario !== ""
-  );
+	const matches = [
+		...document.querySelectorAll(".match-editor-row")
+	]
+		.map((row, index) => {
+			const playerId = row.querySelector(".match-player-id").value.trim();
+			const clubId =	row.querySelector(".match-club-id").value.trim();
+			const opponentName =	row.querySelector(".match-opponent-input").value.trim();
+			const category = row.querySelector(".match-category-input").value;
+			const linkedPlayer =	playerId ? getPlayerById(playerId) : null;
+			const historicalClubName =	clubId ? getClubName(clubId) : "";
+			const match = {
+				id: Date.now() + index,
+				ordine: index + 1,
+				fase:	row.querySelector(".match-phase-input").value.trim(),
+				avversario:	linkedPlayer ? getPlayerDisplayName(linkedPlayer) : opponentName,
+				categoria: category,
+				esito: row.querySelector(".match-result-input").value
+			};
+			if (playerId) {
+				match.giocatore_id = playerId;
+			}
+			if (clubId) {
+				match.csb_id = clubId;
+			}
+			if (historicalClubName) {
+				match.csb = historicalClubName;
+			}
+			return match;
+		})
+		.filter(match => match.avversario !== "");
 
 	const isPlayed = matches.length > 0;
-
-	if (
-	  isPlayed &&
-	  !rankingProfile
-	) {
-	  alert(
-		 "Se hai inserito degli incontri devi " +
-		 "selezionare la regola per il calcolo " +
-		 "del ranking."
-	  );
-
-	  document.getElementById(
-		 "editRankingProfile"
-	  ).focus();
-
-	  return;
-	}
-
-	if (isPlayed && rankingProfile && rankingValue === "") {
-	  alert("Il ranking non puo essere calcolato. Controlla categoria dell'atleta, categorie degli avversari e regola ranking.");
-	  return;
-	}
-
 	const calculatedResult = isPlayed ? calculateTournamentResult() : "Da disputare";
 
 	const rankingProfile = document.getElementById("editRankingProfile").value;
 	const rankingBonusProfile = document.getElementById("editRankingBonusProfile").value;
 	const rankingValue = document.getElementById("editRanking").value;
 
-	if (matches.length > 0 && !calculatedResult) {
-	  alert(
-		 "Non e stato possibile determinare il risultato del torneo. " +
-		 "Controlla il turno dell'ultimo incontro."
-	  );
-
-	  return;
+	if (isPlayed && !rankingProfile) {
+		alert(
+			"Se hai inserito degli incontri devi " +
+			"selezionare la regola per il calcolo " +
+			"del ranking."
+		);
+		document.getElementById("editRankingProfile").focus();
+		return;
 	}
 
-  const path = {
-	id: participationId,
-	utente_id: currentUser.id,
-	gara_id: eventId,
-	stagione:
-	  participationSeason ||
-	  currentSeason,
-	data_giocata: playedDate,
+	if (isPlayed && rankingProfile && rankingValue === "") {
+		alert(
+			"Il ranking non puo essere calcolato. Controlla categoria dell'atleta, categorie degli avversari e regola ranking."
+		);
+		return;
+	}
 
-	iscrizione:
-	  number(
-		document.getElementById(
-		  "editEntry"
-		).value
-	  ),
+	if (matches.length > 0 && !calculatedResult) {
+		alert(
+			"Non e stato possibile determinare il risultato del torneo. " +
+			"Controlla il turno dell'ultimo incontro."
+		);
+		return;
+	}
 
-	premio:
-	  number(
-		document.getElementById(
-		  "editPrize"
-		).value
-	  ),
+	const path = {
+		id: participationId,
+		utente_id: currentUser.id,
+		gara_id: eventId,
+		stagione: participationSeason ||	currentSeason,
+		data_giocata: playedDate,
+		iscrizione:	number(document.getElementById("editEntry").value),
+		premio: number(document.getElementById("editPrize").value),
+		ranking_profile: isPlayed ? rankingProfile || null	: null,
+		ranking_bonus_profile: isPlayed ? rankingBonusProfile || null : null,
+		ranking:	isPlayed && rankingValue !== "" ? Number(rankingValue) : null,
+		risultato: calculatedResult,
+		batteria_superata: document.getElementById("editBattery").value === "true",
+		note:	document.getElementById("editNotes").value.trim(),
+		incontri: matches,
+		...externalData
+	};
 
-	ranking_profile:
-	  isPlayed
-		 ? rankingProfile || null
-		 : null,
+	const pathIndex =	paths.findIndex(item =>	String(item.id) === String(participationId));
 
-	ranking_bonus_profile:
-	  isPlayed
-		 ? rankingBonusProfile || null
-		 : null,
+	if (pathIndex >= 0) {
+		paths[pathIndex] = path;
+	} else {
+		paths.push(path);
+	}
 
-	ranking:
-	  isPlayed && rankingValue !== ""
-		 ? Number(rankingValue)
-		 : null,
+	currentSeason = participationSeason || currentSeason;
+	closeEdit();
+	populateSeasons();
 
-	risultato:
-	  calculatedResult,
+	document.getElementById("seasonSelector").value = currentSeason;
 
-	batteria_superata:
-	  document
-		.getElementById(
-		  "editBattery"
-		)
-		.value === "true",
+	populateEventSelect();
+	renderAll();
 
-	note:
-	  document
-		.getElementById(
-		  "editNotes"
-		)
-		.value
-		.trim(),
-
-	incontri: matches,
-
-	...externalData
-  };
-
-  const pathIndex =
-	paths.findIndex(item =>
-	  String(item.id) ===
-	  String(participationId)
-	);
-
-  if (pathIndex >= 0) {
-	paths[pathIndex] = path;
-  } else {
-	paths.push(path);
-  }
-
-  currentSeason =
-	participationSeason ||
-	currentSeason;
-
-  closeEdit();
-  populateSeasons();
-
-  document.getElementById(
-	"seasonSelector"
-  ).value = currentSeason;
-
-  populateEventSelect();
-  renderAll();
-
-  await trySync();
+	await trySync();
 }
 
 async function deleteCurrentPath() {
-  if (!confirm("Eliminare definitivamente questa partecipazione?")) return;
-  paths = paths.filter(p => String(p.id) !== String(currentPathId)); document.getElementById("detailDialog").close(); populateSeasons(); renderAll(); await trySync();
+	if (!confirm("Eliminare definitivamente questa partecipazione?")) return;
+	paths = paths.filter(p => String(p.id) !== String(currentPathId)); 
+	document.getElementById("detailDialog").close(); 
+	populateSeasons(); 
+	renderAll(); 
+	await trySync();
 }
 
 function openGitHubSettings() {
-  const token =
-	localStorage.getItem(
-	  "personal_github_token"
-	) || "";
+	const token = localStorage.getItem("personal_github_token") || "";
+	const tokenInput = document.getElementById("githubToken");
+	const logoutButton =	document.getElementById("githubLogoutBtn");
+	const statusMessage = document.getElementById("githubStatusMessage");
 
-  const tokenInput =
-	document.getElementById(
-	  "githubToken"
-	);
+	tokenInput.value = token;
+	tokenInput.type = "password";
 
-  const logoutButton =
-	document.getElementById(
-	  "githubLogoutBtn"
-	);
+	document.getElementById("showGithubToken").checked = false;
 
-  const statusMessage =
-	document.getElementById(
-	  "githubStatusMessage"
-	);
+	if (token) {
+		statusMessage.textContent = "GitHub configurato. Le modifiche saranno salvate direttamente nel repository.";
+		statusMessage.className = "github-status-message connected";
+		statusMessage.hidden = false;
+		logoutButton.hidden = false;
+	} else {
+		statusMessage.textContent = "GitHub non è ancora configurato.";
+		statusMessage.className = "github-status-message disconnected";
+		statusMessage.hidden = false;
+		logoutButton.hidden = true;
+	}
 
-  tokenInput.value = token;
-  tokenInput.type = "password";
-
-  document.getElementById(
-	"showGithubToken"
-  ).checked = false;
-
-  if (token) {
-	statusMessage.textContent =
-	  "GitHub configurato. Le modifiche saranno salvate direttamente nel repository.";
-
-	statusMessage.className =
-	  "github-status-message connected";
-
-	statusMessage.hidden = false;
-	logoutButton.hidden = false;
-  } else {
-	statusMessage.textContent =
-	  "GitHub non è ancora configurato.";
-
-	statusMessage.className =
-	  "github-status-message disconnected";
-
-	statusMessage.hidden = false;
-	logoutButton.hidden = true;
-  }
-
-  document
-	.getElementById("githubDialog")
-	.showModal();
+	document.getElementById("githubDialog").showModal();
 }
 
 function saveGitHubSettings(event) {
-  event.preventDefault();
+	event.preventDefault();
 
-  const token =
-	document
-	  .getElementById("githubToken")
-	  .value
-	  .trim();
+	const token = document.getElementById("githubToken").value.trim();
 
-  if (!token) {
+	if (!token) {
+		alert(
+			"Inserisci un token GitHub valido."
+		);
+		return;
+	}
+
+	localStorage.setItem("personal_github_token", token);
+
+	document.getElementById("githubDialog").close();
+
+	updateGitHubButton();
+
 	alert(
-	  "Inserisci un token GitHub valido."
+		"Token GitHub salvato nel browser. " +
+		"Le modifiche saranno sincronizzate " +
+		"direttamente con percorsi.json."
+	);
+}
+
+function logoutGitHub() {
+	const confirmed = confirm(
+		"Vuoi rimuovere il token GitHub " +
+		"memorizzato in questo browser?"
 	);
 
-	return;
-  }
+	if (!confirmed) {
+		return;
+	}
 
-  localStorage.setItem(
-	"personal_github_token",
-	token
-  );
+	localStorage.removeItem("personal_github_token");
 
-  document
-	.getElementById("githubDialog")
-	.close();
+	document.getElementById("githubToken").value = "";
 
-  updateGitHubButton();
+	document.getElementById("githubDialog").close();
 
-  alert(
-	"Token GitHub salvato nel browser. " +
-	"Le modifiche saranno sincronizzate " +
-	"direttamente con percorsi.json."
-  );
-}
-function logoutGitHub() {
-  const confirmed = confirm(
-	"Vuoi rimuovere il token GitHub " +
-	"memorizzato in questo browser?"
-  );
+	updateGitHubButton();
 
-  if (!confirmed) {
-	return;
-  }
-
-  localStorage.removeItem(
-	"personal_github_token"
-  );
-
-  document.getElementById(
-	"githubToken"
-  ).value = "";
-
-  document
-	.getElementById("githubDialog")
-	.close();
-
-  updateGitHubButton();
-
-  alert(
-	"Token GitHub rimosso dal browser."
-  );
+	alert(
+		"Token GitHub rimosso dal browser."
+	);
 }
 
 function updateGitHubButton() {
-  const button =
-	document.getElementById(
-	  "githubSettingsBtn"
-	);
+	const button = document.getElementById("githubSettingsBtn");
 
-  const token =
-	localStorage.getItem(
-	  "personal_github_token"
-	);
+	const token = localStorage.getItem("personal_github_token");
 
-  if (token) {
-	button.textContent =
-	  "● GitHub connesso";
-
-	button.classList.add(
-	  "github-connected"
-	);
-
-	button.title =
-	  "GitHub configurato. Clicca per " +
-	  "modificare o rimuovere il token.";
-  } else {
-	button.textContent =
-	  "Configura GitHub";
-
-	button.classList.remove(
-	  "github-connected"
-	);
-
-	button.title =
-	  "Inserisci il token GitHub";
-  }
+	if (token) {
+		button.textContent =	"● GitHub connesso";
+		button.classList.add("github-connected");
+		button.title =	"GitHub configurato. Clicca per modificare o rimuovere il token.";
+	} else {
+		button.textContent =	"Configura GitHub";
+		button.classList.remove("github-connected");
+		button.title =	"Inserisci il token GitHub";
+	}
 }
 
 async function trySync() {
