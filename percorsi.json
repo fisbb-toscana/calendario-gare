@@ -215,13 +215,15 @@
     "data_giocata": "2025-10-21",
     "iscrizione": 30,
     "premio": 136,
-    "risultato": "Quarti di finale",
+    "ranking_profile": "territoriale_senza_handicap",
+    "ranking_bonus_profile": null,
     "ranking": 10,
+    "risultato": "Quarti di finale",
     "batteria_superata": true,
     "note": "",
     "incontri": [
       {
-        "id": 1793180188025,
+        "id": 1796132384030,
         "ordine": 1,
         "fase": "1° turno",
         "avversario": "Massimo Malasoma",
@@ -232,7 +234,7 @@
         "csb": "IL BILIARDO"
       },
       {
-        "id": 1793180188026,
+        "id": 1796132384031,
         "ordine": 2,
         "fase": "2° turno",
         "avversario": "Massimiliano Ferri",
@@ -243,7 +245,7 @@
         "csb": "BIL. CLUB VAL D'ELSA"
       },
       {
-        "id": 1793180188027,
+        "id": 1796132384032,
         "ordine": 3,
         "fase": "Finale di batteria",
         "avversario": "Leonardo Galassi",
@@ -254,18 +256,18 @@
         "csb": "COIANO"
       },
       {
-        "id": 1793180188028,
+        "id": 1796132384033,
         "ordine": 4,
         "fase": "16simi di finale",
         "avversario": "Emanuele Caroppo",
-        "categoria": "Seconda",
+        "categoria": "Terza",
         "esito": "V",
         "giocatore_id": "FB10A1622",
         "csb_id": "F46B28",
         "csb": "CAIMANO A.C.S.I. CLUB"
       },
       {
-        "id": 1793180188029,
+        "id": 1796132384034,
         "ordine": 5,
         "fase": "Ottavi di finale",
         "avversario": "Stefano De Angelis",
@@ -276,7 +278,7 @@
         "csb": "IL BIRILLO"
       },
       {
-        "id": 1793180188030,
+        "id": 1796132384035,
         "ordine": 6,
         "fase": "Quarti di finale",
         "avversario": "Iuri Mezzanotte",
