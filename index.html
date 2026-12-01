@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>FISBB Toscana - Calendario Gare</title>
 	<link rel="icon" type="image/jpeg" href="avatar_fisbbtoscana.jpeg"></link>
-	<link rel="stylesheet" href="calendar-style.css">  
+	<link rel="stylesheet" href="calendar-style.css?v=2">  
 	<!-- Caricatore CSV integrato -->
 	<script src="https://cloudflare.com"></script> 
 </head>
@@ -40,8 +40,8 @@
 				<div class="filter-title filter-title-row">
 					<span>Filtra per Tipologia</span>
 					<div class="filter-title-actions">
-						<button class="filter-action-btn filter-check-btn" onclick="checkFilterGroup('.filter-checkbox')" title="Seleziona tutte le tipologie">✅</button>
-						<button class="filter-action-btn filter-clear-btn" onclick="clearFilterGroup('.filter-checkbox')" title="Deseleziona tutte le tipologie">⛔</button>
+						<button class="filter-action-btn filter-check-btn" onclick="checkFilterGroup('.filter-checkbox')" title="Seleziona tutte le tipologie">✔️</button>
+						<button class="filter-action-btn filter-clear-btn" onclick="clearFilterGroup('.filter-checkbox')" title="Deseleziona tutte le tipologie">❌</button>
 					</div>
 				</div>
 				<div class="filter-group">
@@ -77,8 +77,8 @@
 				<div class="filter-title filter-title-row">
 					<span>Filtra per Categoria</span>
 					<div class="filter-title-actions">
-						<button class="filter-action-btn filter-check-btn" onclick="checkFilterGroup('.filter-cat-checkbox')" title="Seleziona tutte le tipologie">✅</button>
-						<button class="filter-action-btn filter-clear-btn" onclick="clearFilterGroup('.filter-cat-checkbox')" title="Deseleziona tutte le tipologie">⛔</button>
+						<button class="filter-action-btn filter-check-btn" onclick="checkFilterGroup('.filter-cat-checkbox')" title="Seleziona tutte le tipologie">✔️</button>
+						<button class="filter-action-btn filter-clear-btn" onclick="clearFilterGroup('.filter-cat-checkbox')" title="Deseleziona tutte le tipologie">❌</button>
 					</div>
 				</div>
 				<div class="filter-group">
@@ -95,8 +95,8 @@
 				<div class="filter-title filter-title-row">
 					<span>Filtra per Handicap</span>
 					<div class="filter-title-actions">
-						<button class="filter-action-btn filter-check-btn" onclick="checkFilterGroup('.filter-handicap-checkbox')" title="Seleziona tutte le tipologie">✅</button>
-						<button class="filter-action-btn filter-clear-btn" onclick="clearFilterGroup('.filter-handicap-checkbox')" title="Deseleziona tutte le tipologie">⛔</button>
+						<button class="filter-action-btn filter-check-btn" onclick="checkFilterGroup('.filter-handicap-checkbox')" title="Seleziona tutte le tipologie">✔️</button>
+						<button class="filter-action-btn filter-clear-btn" onclick="clearFilterGroup('.filter-handicap-checkbox')" title="Deseleziona tutte le tipologie">❌</button>
 					</div>
 				</div>
 				<div class="filter-group">
@@ -234,58 +234,45 @@
 					</div>
 				</div>
 
-				<div class="venue-source-selector admin-only">
-				  <label>
-					<input
-					  type="radio"
-					  name="venueSource"
-					  id="venueSourceClub"
-					  value="club">
-					CSB censito
-				  </label>
+				<div class="admin-form-section venue-editor">
 
-				  <label>
-					<input
-					  type="radio"
-					  name="venueSource"
-					  id="venueSourceFree"
-					  value="free"
-					  checked>
-					Sede libera
-				  </label>
-				</div>
+					<div class="venue-choice">
+						<span class="admin-field-title">
+							SEDE DELLA GARA
+						</span>
 
-				<div
-				  id="clubVenueFields"
-				  class="admin-only"
-				  hidden>
+						<div class="venue-choice-options">
+							<label class="choice-pill">
+								<input type="radio" name="venueSource"	id="venueSourceClub"	value="club">
+								<span>CSB censito</span>
+							</label>
+							<label class="choice-pill">
+							<input type="radio" name="venueSource"	id="venueSourceFree"	value="free" checked>
+							<span>Sede libera</span>
+							</label>
+						</div>
 
-				  <label class="detail-label">
-					CSB
-				  </label>
+					</div>
 
-				  <input
-					id="editClubVenue"
-					class="form-control"
-					type="text"
-					list="calendarClubsDataList"
-					placeholder="Cerca il CSB"
-					autocomplete="off">
+					<div id="clubVenueFields" class="venue-input-block" hidden>
+						<label for="editClubVenue">
+							CSB
+						</label>
+						<input id="editClubVenue" class="form-control" type="text" list="calendarClubsDataList" placeholder="Cerca il CSB..." autocomplete="off">
+						<input id="editClubVenueId" type="hidden">
+					</div>
 
-				  <input
-					id="editClubVenueId"
-					type="hidden">
+					<div id="freeVenueFields" class="venue-input-block">
+						<label for="editSede">
+							SEDE
+						</label>
+						<input id="editSede" class="form-control"	type="text"	placeholder="Inserisci la sede">
+					</div>
+
 				</div>
 
 				<!-- Griglia informazioni principali -->
 				<div class="grid-info">
-					<div class="info-block">
-						<span>Sede</span>
-						<strong id="modalSede" class="visitor-text"></strong>
-						<div id="freeVenueFields">
-							<input type="text" id="editSede" class="admin-only">
-						</div>
-					</div>
 					<div class="info-block">
 						<span>1° Premio</span>
 						<strong id="modalPremio" class="visitor-text" style="color: #16a34a;"></strong>
@@ -359,7 +346,7 @@
 				<div class="winners-editor admin-only">
 					<div class="winners-editor-heading">
 						<span class="detail-label">Vincitori</span>
-						<button	id="addWinnerGroupBtn" class="btn btn-small btn-secondary" type="button">+ Aggiungi risultato</button>
+						<button	id="addWinnerGroupBtn" class="winner-add-button" type="button">+ Aggiungi risultato</button>
 					</div>
 					<div id="winnerGroups"></div>
 					<textarea id="editVincitore" hidden></textarea>
@@ -421,7 +408,7 @@
 	<datalist id="calendarClubsDataList"></datalist>
 	<datalist id="calendarPlayersDataList"></datalist>
 
-	<script src="shared-data.js?v=1"></script>
+	<script src="shared-data.js?v=2"></script>
 	<script src="calendar-script.js?v=2"></script>
 
 </body>
