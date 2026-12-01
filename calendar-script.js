@@ -521,43 +521,60 @@ function getEditedEventSeason() {
 }
 
 function loadWinnerEditor(evt) {
-	const container =	document.getElementById("winnerGroups");
+	const container = document.getElementById("winnerGroups");
 
+	if (!container) {
+		return;
+	}
+
+	/*
+	Pulizia completa dello stato precedente.
+	*/
 	container.innerHTML = "";
+
+	const hiddenTextarea = document.getElementById("editVincitore");
+
+	if (hiddenTextarea) {
+		hiddenTextarea.value = "";
+	}
 
 	const eventSeason = evt ? getCalendarEventSeason(evt)	: getEditedEventSeason();
 
+	/*
+	Nuovo modello strutturato.
+	*/
 	if (Array.isArray(evt?.vincitori) && evt.vincitori.length > 0) {
-		evt.vincitori.forEach(group => addWinnerGroup(
-			group,
-			eventSeason
-		));
-
+		evt.vincitori.forEach(group => addWinnerGroup(group, eventSeason));
 		syncWinnerText();
 		return;
 	}
 
-	if (evt?.vincitore?.trim()) {
+	/*
+	Vecchia gara che possiede soltanto vincitore testuale.
+	*/
+	if (evt?.vincitore && String(evt.vincitore).trim()) {
 		addWinnerGroup(
 			{
 				titolo: "",
 				giocatori: [
 					{
 						giocatore_id: null,
-						nome: evt.vincitore.trim(),
+						nome:	String(evt.vincitore).trim(),
 						categoria: null
 					}
 				]
 			},
 			eventSeason
 		);
-	} else {
-		addWinnerGroup(
-			null,
-			eventSeason
-		);
+
+		syncWinnerText();
+		return;
 	}
 
+	/*
+	Nuova gara: un gruppo vuoto con giocatore vuoto.
+	*/
+	addWinnerGroup(null, eventSeason);
 	syncWinnerText();
 }
 
@@ -591,8 +608,8 @@ function findCalendarPlayerByName(value) {
 }
 
 function updateVenueSourceFields() {
-	const useClub = document.getElementById("venueSourceClub")?.checked;
-	const clubFields = document.getElementById( "clubVenueFields");
+	const useClub = document.getElementById("venueSourceClub")?.checked === true;
+	const clubFields = document.getElementById("clubVenueFields");
 	const freeFields = document.getElementById("freeVenueFields");
 	if (clubFields) {
 		clubFields.hidden = !useClub;
@@ -635,11 +652,11 @@ function addWinnerPlayerRow(
 			Giocatore
 			<input class="winner-player-input form-control"	type="text"	list="calendarPlayersDataList" value="${escapeSharedHtml(playerName)}" placeholder="Cerca nome o cognome" autocomplete="off">
 		</label>
-		<button	class="remove-winner-player" type="button">
+		<button	class="remove-winner-player" type="button" title="Rimuovi giocatore">
 			X
 		</button>
 		`;
-
+	
 	const nameInput = row.querySelector(".winner-player-input");
 	const idInput = row.querySelector(".winner-player-id");
 	const categoryInput = row.querySelector(".winner-player-category");
@@ -649,8 +666,7 @@ function addWinnerPlayerRow(
 		if (player) {
 			nameInput.value = getCalendarPlayerName(player);
 			idInput.value = player.id;
-			categoryInput.value =
-			getPlayerCategoryForSeasonShared(player, eventSeason);
+			categoryInput.value = getPlayerCategoryForSeasonShared(player, eventSeason);
 		} else {
 			idInput.value = "";
 			categoryInput.value = "";
@@ -687,14 +703,14 @@ function addWinnerGroup(
 	group.innerHTML = `
 		<div class="winner-group-top">
 			<label>
-				Titolo / categoria
-				<input class="winner-title-input form-control" type="text" value="${escapeSharedHtml(groupData?.titolo || "")}" placeholder="Es. 1° cat, Master, Coppie di Base">
+				Titolo
+				<input class="winner-title-input form-control" type="text" value="${escapeSharedHtml(groupData?.titolo || "")}" placeholder="Es. 1° cat, 2° cat. Est, Coppie di Base... ">
 			</label>
 			<button	class="remove-winner-group"	type="button">Elimina risultato</button>
 		</div>
 		<div class="winner-players"></div>
 		<div class="winner-group-actions">
-			<button	class="add-winner-player btn btn-small btn-secondary" type="button">+ Aggiungi giocatore</button>
+			<button	class="add-winner-player winner-add-button secondary" type="button">+ Aggiungi giocatore</button>
 		</div>
 	`;
 
@@ -1220,6 +1236,17 @@ function createNewEventForm(defaultDate = "") {
 	document.getElementById('editPremio').value = "€ ";
 	document.getElementById('editIscrizione').value = "€ ";
 	document.getElementById('editStato').value = 'pianificata';
+
+	const winnerContainer = document.getElementById("winnerGroups");
+	if (winnerContainer) {
+		winnerContainer.innerHTML = "";
+	}
+
+	const editWinner = document.getElementById("editVincitore");
+	if (editWinner) {
+		editWinner.value = "";
+	}
+
 	loadWinnerEditor({
 		vincitore: "", vincitori: []
 	});
