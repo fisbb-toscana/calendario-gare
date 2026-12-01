@@ -6,7 +6,7 @@
   <meta name="description" content="FISBB Toscana - Vista personale tornei">
   <title>FISBB Toscana - Vista Personale</title>
   <link rel="icon" type="image/jpeg" href="avatar_fisbbtoscana.jpeg">
-  <link rel="stylesheet" href="personale-style.css?v=5">
+  <link rel="stylesheet" href="personale-style.css?v=6">
 </head>
 <body>
   <div class="app-shell">
@@ -687,10 +687,56 @@
 	  </form>
 	</dialog>
 
+	<dialog id="categoryChangeDialog" class="app-dialog login-dialog">
+
+		<div class="dialog-card">
+
+			<button id="categoryChangeClose"	class="dialog-close"	type="button" aria-label="Chiudi">X</button>
+
+			<div class="dialog-heading">
+				<p class="eyebrow">Categoria giocatore</p>
+				<h2>Categoria diversa dall'anagrafica</h2>
+				<p id="categoryChangeMessage"></p>
+			</div>
+
+			<div class="category-change-summary">
+				<div>
+					<span>Giocatore</span>
+					<strong id="categoryChangePlayerName">-</strong>
+				</div>
+
+				<div>
+					<span>Stagione</span>
+					<strong id="categoryChangeSeason">-</strong>
+				</div>
+
+				<div>
+					<span>Categoria registrata</span>
+					<strong id="categoryChangeOld">-</strong>
+				</div>
+
+				<div>
+					<span>Categoria selezionata</span>
+					<strong id="categoryChangeNew">-</strong>
+				</div>
+			</div>
+
+			<p class="category-change-note">
+				Se aggiorni l'anagrafica, la nuova categoria sara valida dalla stagione indicata fino alla successiva variazione storica registrata.
+			</p>
+
+			<div class="dialog-actions category-change-actions">
+				<button id="categoryChangeCancel" class="btn btn-secondary"	type="button">Annulla</button>
+				<button id="categoryChangeMatchOnly" class="btn btn-ghost" type="button">Solo questo incontro</button>
+				<button id="categoryChangeUpdatePlayer" class="btn btn-primary" type="button">Aggiorna anche anagrafica</button>
+			</div>
+		</div>
+	</dialog>
+
 	<datalist id="playersDataList"></datalist>
 	
 	<script src="shared-data.js?v=1"></script>
 	<script src="ranking-calculator.js?v=2"></script>
-	<script src="personale-script.js?v=12"></script>
+	<script src="personale-script.js?v=13"></script>
 </body>
 </html>
