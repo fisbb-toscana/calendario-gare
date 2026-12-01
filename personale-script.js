@@ -88,6 +88,8 @@ let githubSaveInProgress = false;
 let playersById = new Map();
 let clubsById = new Map();
 let currentMatchEditorRow = null;
+let pendingCategoryChanges = new Map();
+let categoryChangeDialogResolver = null;
 
 async function loadJson(url) {
 	const response = await fetch(url, { cache: "no-store" });
@@ -703,6 +705,38 @@ function populatePlayersDataList() {
 		});
 }
 
+function resolveCategoryChangeDialog(result) {
+	const dialog = document.getElementById("categoryChangeDialog");
+
+	if (dialog?.open) {
+		dialog.close();
+	}
+
+	if (categoryChangeDialogResolver) {
+		const resolver = categoryChangeDialogResolver;
+		categoryChangeDialogResolver = null;
+		resolver(result);
+	}
+}
+
+function askCategoryChangeAction({
+	player,
+	season,
+	oldCategory,
+	newCategory
+}) {
+	return new Promise(resolve => {
+		const dialog =	document.getElementById("categoryChangeDialog");
+		categoryChangeDialogResolver = resolve;
+		document.getElementById("categoryChangePlayerName").textContent =	getPlayerDisplayName(player);
+		document.getElementById("categoryChangeSeason").textContent = season;
+		document.getElementById("categoryChangeOld").textContent = oldCategory || "Non indicata";
+		document.getElementById("categoryChangeNew").textContent = newCategory;
+		document.getElementById("categoryChangeMessage").textContent =	"La categoria selezionata e diversa da quella prevista nell'anagrafica per questa stagione.";
+		dialog.showModal();
+	});
+}
+
 function populateLoginUsers() {
   const select = document.getElementById("loginUser");
 
@@ -733,6 +767,59 @@ function populateLoginUsers() {
 	  option.textContent = displayName(user);
 
 	  select.appendChild(option);
+	});
+}
+
+function updatePlayerCategoryHistory(
+	player,
+	season,
+	newCategory
+) {
+	if (!player || !season || !newCategory) {
+		return false;
+	}
+
+	const existingCategory = getPlayerCategoryForSeasonShared(player, season);
+
+	if (existingCategory === newCategory) {
+		return false;
+	}
+
+	if (!player.categorie) {
+		const initialCategory =	player.categoria || existingCategory || newCategory;
+		player.categorie = {
+			iniziale: initialCategory
+		};
+		delete player.categoria;
+	}
+
+	player.categorie[season] = newCategory;
+
+	return true;
+}
+
+function getCategoryChangeKey(
+	playerId,
+	season
+) {
+	return `${playerId}|${season}`;
+}
+
+function queuePlayerCategoryChange({
+	player,
+	season,
+	oldCategory,
+	newCategory
+}) {
+	
+	const key = getCategoryChangeKey(player.id, season);
+
+	pendingCategoryChanges.set(key, {
+		playerId: player.id,
+		playerName: getPlayerDisplayName(player),
+		season,
+		oldCategory,
+		newCategory
 	});
 }
 
@@ -891,6 +978,23 @@ function bindEvents() {
 		 saveNewClub
 	  );
 	}
+
+	const categoryChangeClose = document.getElementById("categoryChangeClose");
+	const categoryChangeCancel = document.getElementById("categoryChangeCancel");
+	const categoryChangeMatchOnly = document.getElementById("categoryChangeMatchOnly");
+	const categoryChangeUpdatePlayer = document.getElementById("categoryChangeUpdatePlayer");
+
+	categoryChangeClose?.addEventListener("click", () => resolveCategoryChangeDialog("cancel"));
+	categoryChangeCancel?.addEventListener("click", () => resolveCategoryChangeDialog("cancel"));
+	categoryChangeMatchOnly?.addEventListener("click",	() => resolveCategoryChangeDialog("match-only"));
+	categoryChangeUpdatePlayer?.addEventListener("click",	() => resolveCategoryChangeDialog("update-player"));
+
+	const categoryChangeDialog = document.getElementById("categoryChangeDialog");
+
+	categoryChangeDialog?.addEventListener("cancel",event => {
+		event.preventDefault();
+		resolveCategoryChangeDialog("cancel");
+	});
 	  
   ["detailDialog", "editDialog", "githubDialog", "newPlayerDialog", "newClubDialog"].forEach(id => {
 	document.getElementById(id).addEventListener("click", e => { if (e.target.id === id) e.target.close(); });
@@ -1785,6 +1889,8 @@ row.innerHTML = `
 function openEdit(id = null) {
   currentPathId = id;
 
+	pendingCategoryChanges.clear();
+
   const path = id
 	? paths.find(item =>
 		String(item.id) === String(id)
@@ -1954,7 +2060,10 @@ function openEdit(id = null) {
 }
 
 
-function closeEdit() { document.getElementById("editDialog").close(); }
+function closeEdit() {
+	document.getElementById("editDialog").close(); 
+	pendingCategoryChanges.clear();
+}
 
 function updateEventSourceFields() {
   const externalMode =
@@ -1976,6 +2085,190 @@ function updateEventSourceFields() {
   externalFields.hidden = !externalMode;
 }
 
+async function handleMatchCategoryChange(row) {
+  const playerId =
+    row.querySelector(
+      ".match-player-id"
+    )?.value.trim() || "";
+
+  const categorySelect =
+    row.querySelector(
+      ".match-category-input"
+    );
+
+  const originalCategoryInput =
+    row.querySelector(
+      ".match-original-category"
+    );
+
+  const selectedCategory =
+    categorySelect?.value || "";
+
+  /*
+    Se l'incontro non e collegato a un giocatore censito,
+    la categoria resta una semplice informazione manuale.
+  */
+  if (!playerId) {
+    updateAutomaticRanking();
+    return;
+  }
+
+  const player =
+    getPlayerById(playerId);
+
+  if (!player) {
+    updateAutomaticRanking();
+    return;
+  }
+
+  const season = currentSeason;
+
+  const registeredCategory =
+    getPlayerCategoryForSeasonShared(
+      player,
+      season
+    );
+
+  if (
+    selectedCategory ===
+    registeredCategory
+  ) {
+    originalCategoryInput.value =
+      registeredCategory;
+
+    const key = getCategoryChangeKey(
+      player.id,
+      season
+    );
+
+    pendingCategoryChanges.delete(key);
+
+    updateAutomaticRanking();
+    return;
+  }
+
+  const action =
+    await askCategoryChangeAction({
+      player,
+      season,
+      oldCategory: registeredCategory,
+      newCategory: selectedCategory
+    });
+
+  if (action === "cancel") {
+    categorySelect.value =
+      originalCategoryInput.value ||
+      registeredCategory ||
+      "Non indicata";
+
+    updateAutomaticRanking();
+    return;
+  }
+
+  if (action === "match-only") {
+    /*
+      Manteniamo selectedCategory nella riga,
+      ma non tocchiamo giocatori.json.
+    */
+    const key = getCategoryChangeKey(
+      player.id,
+      season
+    );
+
+    pendingCategoryChanges.delete(key);
+
+    updateAutomaticRanking();
+    return;
+  }
+
+  if (action === "update-player") {
+    queuePlayerCategoryChange({
+      player,
+      season,
+      oldCategory: registeredCategory,
+      newCategory: selectedCategory
+    });
+
+	synchronizePlayerCategoryRows(
+	  player.id,
+	  selectedCategory
+	);
+
+    updateAutomaticRanking();
+  }
+}
+
+function buildPlayersWithPendingCategoryChanges() {
+  const updatedPlayers =
+    structuredClone(players);
+
+  const updatedPlayersById =
+    new Map(
+      updatedPlayers.map(player => [
+        String(player.id),
+        player
+      ])
+    );
+
+  let changed = false;
+
+  for (
+    const change of
+    pendingCategoryChanges.values()
+  ) {
+    const player =
+      updatedPlayersById.get(
+        String(change.playerId)
+      );
+
+    if (!player) {
+      throw new Error(
+        `Giocatore ${change.playerId} non trovato durante l'aggiornamento categoria.`
+      );
+    }
+
+    const playerChanged =
+      updatePlayerCategoryHistory(
+        player,
+        change.season,
+        change.newCategory
+      );
+
+    changed =
+      changed || playerChanged;
+  }
+
+  return {
+    updatedPlayers,
+    changed
+  };
+}
+
+function synchronizePlayerCategoryRows(
+  playerId,
+  newCategory
+) {
+  document
+    .querySelectorAll(
+      ".match-editor-row"
+    )
+    .forEach(row => {
+      const rowPlayerId =
+        row.querySelector(
+          ".match-player-id"
+        )?.value || "";
+
+      if (
+        String(rowPlayerId) ===
+        String(playerId)
+      ) {
+        row.querySelector(
+          ".match-category-input"
+        ).value = newCategory;
+      }
+    });
+}
+
 function isExternalParticipation(path) {
   if (!path) {
 	return false;
@@ -1987,6 +2280,81 @@ function isExternalParticipation(path) {
   );
 
   return !linkedEvent;
+}
+
+async function saveParticipationWithPlayerChanges({
+  path,
+  pathIndex
+}) {
+  const token =
+    localStorage.getItem(
+      "personal_github_token"
+    );
+
+  if (offlineMode) {
+    throw new Error(
+      "In modalita offline non e possibile salvare su GitHub."
+    );
+  }
+
+  if (!token) {
+    throw new Error(
+      "GitHub non e configurato."
+    );
+  }
+
+  const {
+    updatedPlayers,
+    changed: playersChanged
+  } =
+    buildPlayersWithPendingCategoryChanges();
+
+  /*
+    Prepariamo anche una copia dei percorsi,
+    senza modificare ancora l'array globale.
+  */
+  const updatedPaths =
+    structuredClone(paths);
+
+  if (pathIndex >= 0) {
+    updatedPaths[pathIndex] = path;
+  } else {
+    updatedPaths.push(path);
+  }
+
+  /*
+    1. Prima salviamo l'anagrafica giocatori.
+  */
+  if (playersChanged) {
+    await pushJsonToGitHub(
+      GITHUB_CONFIG.filePathPlayers,
+      updatedPlayers,
+      "Aggiornamento storico categorie giocatori"
+    );
+  }
+
+  /*
+    2. Soltanto dopo salviamo il percorso.
+  */
+  await pushJsonToGitHub(
+    GITHUB_CONFIG.filePath,
+    updatedPaths,
+    "Aggiornamento percorso personale"
+  );
+
+  /*
+    3. Solo dopo il successo di entrambi i salvataggi
+       aggiorniamo lo stato in memoria.
+  */
+  if (playersChanged) {
+    players = updatedPlayers;
+    buildPlayerIndexes();
+    populatePlayersDataList();
+  }
+
+  paths = updatedPaths;
+
+  pendingCategoryChanges.clear();
 }
 
 function addMatchEditorRow(match = null) {
@@ -2039,6 +2407,11 @@ function addMatchEditorRow(match = null) {
 	  type="hidden"
 	  class="match-club-id"
 	  value="${escapeAttr(clubId)}">
+
+	<input
+	  type="hidden"
+	  class="match-original-category"
+	  value="${escapeAttr(category)}">
 
 	<label class="match-field match-phase-field">
 	  <span class="match-field-label">
@@ -2191,6 +2564,15 @@ function addMatchEditorRow(match = null) {
 	);
 
 	row.querySelector(".match-category-input").addEventListener("change", updateAutomaticRanking);
+
+	const categorySelect = row.querySelector(".match-category-input");
+
+	categorySelect.addEventListener(
+	  "change",
+	  async () => {
+		 await handleMatchCategoryChange(row);
+	  }
+	);
 
   container.appendChild(row);
 
@@ -2475,48 +2857,29 @@ function getTournamentProgress(path) {
 }
 
 function handleOpponentSelection(row) {
-	const opponentInput =
-	row.querySelector(".match-opponent-input");
-
-	const player =
-	findPlayerFromInputValue(
-		opponentInput.value
-	);
+	const opponentInput = row.querySelector(".match-opponent-input");
+	const player = findPlayerFromInputValue(opponentInput.value);
 
 	if (!player) {
-		row.querySelector(
-			".match-player-id"
-		).value = "";
-
-		row.querySelector(
-			".match-club-id"
-		).value = "";
-
+		row.querySelector(".match-player-id").value = "";
+		row.querySelector(".match-club-id").value = "";
+		row.querySelector(".match-original-category").value = "";
 		updateAutomaticRanking();
 		return;
 	}
 
-	const historicalCategory = getPlayerCategoryForSeasonShared(
-		player,
-		currentSeason
-	);
+	const season = currentSeason;
+	const historicalCategory = getPlayerCategoryForSeasonShared(player, season);
 
-	row.querySelector(
-		".match-player-id"
-	).value = player.id;
+	row.querySelector(".match-player-id").value = player.id;
+	row.querySelector(".match-club-id").value = player.csb_id || "";
+	row.querySelector(".match-original-category").value = historicalCategory || "";
 
-	row.querySelector(
-		".match-club-id"
-	).value = player.csb_id || "";
+	opponentInput.value = getPlayerDisplayName(player);
 
-	opponentInput.value =
-	getPlayerDisplayName(player);
+	row.querySelector(".match-category-input").value =	historicalCategory || "Non indicata";
 
-	row.querySelector(
-		".match-category-input"
-	).value = historicalCategory || "Non indicata";
-
-	updateAutomaticRanking();  
+	updateAutomaticRanking();
 }
 
 async function saveEdit(event) {
@@ -2664,24 +3027,52 @@ async function saveEdit(event) {
 		...externalData
 	};
 
-	const pathIndex =	paths.findIndex(item =>	String(item.id) === String(participationId));
-
-	if (pathIndex >= 0) {
-		paths[pathIndex] = path;
-	} else {
-		paths.push(path);
-	}
-
 	currentSeason = participationSeason || currentSeason;
-	closeEdit();
-	populateSeasons();
-
 	document.getElementById("seasonSelector").value = currentSeason;
 
-	populateEventSelect();
-	renderAll();
+	const pathIndex =	paths.findIndex(item =>	String(item.id) === String(participationId));
 
-	await trySync();
+	const saveButton = document.querySelector('#editForm button[type="submit"]');
+
+	if (saveButton) {
+		saveButton.disabled = true;
+		saveButton.textContent = "Salvataggio...";
+	}
+
+	try {
+		await saveParticipationWithPlayerChanges({
+			path,
+			pathIndex
+		});
+
+		/*
+		La partecipazione e l'eventuale storico categoria
+		sono ora entrambi su GitHub.
+		*/
+		closeEdit();
+		populateSeasons();
+
+		document.getElementById("seasonSelector").value = currentSeason;
+
+		populateEventSelect();
+		renderAll();
+
+		alert("Partecipazione salvata correttamente.");
+	} catch (error) {
+		console.error(
+			"Errore durante il salvataggio:",
+			error
+		);
+		alert(
+			"Il salvataggio non e stato completato.\n\n" +
+			error.message
+		);
+	} finally {
+		if (saveButton) {
+			saveButton.disabled = false;
+			saveButton.textContent = "Salva";
+		}
+	}
 }
 
 async function deleteCurrentPath() {
