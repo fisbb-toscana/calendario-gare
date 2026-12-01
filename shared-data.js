@@ -185,28 +185,45 @@ function getClubNameShared(
   )?.denominazione || "";
 }
 
-function buildWinnerTextShared(winnerGroups) {
+function buildWinnerTextShared(
+  winnerGroups
+) {
   return (winnerGroups || [])
     .map(group => {
-      const names =
+      const playersText =
         (group.giocatori || [])
-          .map(player => player.nome)
+          .map(player => {
+            const name =
+              player.nome || "";
+
+            if (!name) {
+              return "";
+            }
+
+            const category =
+              getCategoryShortLabelShared(
+                player.categoria
+              );
+
+            return category
+              ? `${name} (${category})`
+              : name;
+          })
           .filter(Boolean)
           .join(" - ");
 
-      if (!names && !group.titolo) {
+      if (!playersText) {
         return "";
       }
 
-      if (group.titolo && names) {
-        return `${group.titolo}: ${names}`;
-      }
-
-      return group.titolo || names;
+      return group.titolo
+        ? `${group.titolo}: ${playersText}`
+        : playersText;
     })
     .filter(Boolean)
     .join("\n");
 }
+
 
 function escapeSharedHtml(value) {
   return String(value ?? "")
@@ -231,4 +248,26 @@ function syncWinnerText() {
     buildWinnerTextShared(
       collectWinnerGroups()
     );
+}
+
+function getCategoryShortLabelShared(
+  category
+) {
+  const value =
+    String(category || "")
+      .trim()
+      .toLowerCase();
+
+  const map = {
+    "nazionale pro": "NP",
+    "nazionale": "N",
+    "master": "M",
+    "prima": "1",
+    "seconda": "2",
+    "terza": "3",
+    "junior": "J",
+    "senior": "S"
+  };
+
+  return map[value] || category || "";
 }
