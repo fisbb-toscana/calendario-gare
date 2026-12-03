@@ -179,10 +179,15 @@ function getClubNameShared(
   clubsById,
   clubId
 ) {
-  return getClubByIdShared(
-    clubsById,
-    clubId
-  )?.denominazione || "";
+  const club =
+    getClubByIdShared(
+      clubsById,
+      clubId
+    );
+
+  return getClubDisplayNameShared(
+    club
+  );
 }
 
 function buildWinnerTextShared(
@@ -270,4 +275,29 @@ function getCategoryShortLabelShared(
   };
 
   return map[value] || category || "";
+}
+
+function getClubDisplayNameShared(club) {
+  if (!club) {
+    return "";
+  }
+
+  const name =
+    String(club.denominazione || "")
+      .trim();
+
+  const province =
+    String(club.provincia || "")
+      .trim()
+      .toUpperCase();
+
+  if (!name) {
+    return "";
+  }
+
+  if (!province) {
+    return name;
+  }
+
+  return `${name} (${province})`;
 }
