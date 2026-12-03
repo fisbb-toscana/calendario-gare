@@ -1654,7 +1654,7 @@
     "title": "2° MEMORIAL ARCANGELO PEGORIN",
     "className": "gara-libera",
     "stato": "ufficiale",
-    "sede": "CARRARESI",
+    "sede": "CARRARESI (FI)",
     "csb_id": "F07B00",
     "premio": "€ 800",
     "iscrizione": "€ 30",
@@ -1666,15 +1666,15 @@
     "separate": "SI",
     "handicap": "SI",
     "arbitri": "NO",
-    "vincitore": "2° cat: Filippo Morina ([object Object])",
+    "vincitore": "Filippo Morina (2)",
     "vincitori": [
       {
-        "titolo": "2° cat",
+        "titolo": "",
         "giocatori": [
           {
             "giocatore_id": "FB83A686",
             "nome": "Filippo Morina",
-            "categoria": "[object Object]"
+            "categoria": "Seconda"
           }
         ]
       }
