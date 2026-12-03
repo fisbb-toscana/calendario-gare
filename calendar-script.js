@@ -455,7 +455,7 @@ function populateCalendarClubList() {
 		)
 		.forEach(club => {
 			const option = document.createElement("option");
-			option.value = club.denominazione || "";
+			option.value = getClubDisplayNameShared(club);
 			option.label = club.codice_affiliazione || club.id;
 			list.appendChild(option);
 		});
@@ -587,13 +587,15 @@ function getWinnerDisplayText(evt) {
 
 function findCalendarClubByName(value) {
 	const normalized = normalizeSharedSearch(value);
+
 	if (!normalized) {
 		return null;
 	}
-	return clubs.find(club =>
-		normalizeSharedSearch(
-			club.denominazione
-		) === normalized) || null;
+
+	return clubs.find(club => {
+		const displayName = getClubDisplayNameShared(club);
+		return (normalizeSharedSearch(displayName) === normalized);
+	}) || null;
 }
 
 function findCalendarPlayerByName(value) {
@@ -627,7 +629,7 @@ function handleClubVenueSelection() {
 		idInput.value = "";
 		return;
 	}
-	input.value = club.denominazione;
+	input.value = getClubDisplayNameShared(club);
 	idInput.value = club.id;
 }
 
@@ -1029,7 +1031,7 @@ function openDialog(evt) {
 
 	document.getElementById('venueSourceClub').checked = useClub;
 	document.getElementById('venueSourceFree').checked = !useClub;
-	document.getElementById('editClubVenue').value = linkedClub?.denominazione || '';
+	document.getElementById("editClubVenue").value = linkedClub ? getClubDisplayNameShared(linkedClub) : "";
 	document.getElementById('editClubVenueId').value = linkedClub?.id || '';
 	document.getElementById('editSede').value =	evt.sede || '';
 
@@ -1291,7 +1293,7 @@ function saveEventData() {
 			alert("Seleziona un CSB valido dall'elenco.");
 			return;
 		}
-		venueText =	selectedClub.denominazione;
+		venueText =	getClubDisplayNameShared(selectedClub);
 	}
 
 	const structuredWinners = collectWinnerGroups();
