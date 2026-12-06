@@ -20697,6 +20697,20 @@
     "attivo": true
   },
   {
+    "id": "FB53A235",
+    "codice_tessera": "FB53A235",
+    "nome": "Dario",
+    "cognome": "Serra",
+    "nome_visualizzato": "Dario Serra",
+    "categorie": {
+      "iniziale": "Master"
+    },
+    "csb_id": "F42B77",
+    "regione": "Emilia Romagna",
+    "provenienza": "manuale",
+    "attivo": true
+  },
+  {
     "id": "FB12A901",
     "codice_tessera": "FB12A901",
     "nome": "Giovanni",
