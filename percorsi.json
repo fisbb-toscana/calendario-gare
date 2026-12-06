@@ -1728,11 +1728,36 @@
     "data_giocata": "2026-12-05",
     "iscrizione": 40,
     "premio": 0,
-    "risultato": "Da disputare",
-    "ranking": null,
+    "ranking_profile": "nazionale_nbc_gp",
+    "ranking_bonus_profile": null,
+    "ranking": 1,
+    "risultato": "2° turno",
     "batteria_superata": false,
     "note": "",
-    "incontri": []
+    "incontri": [
+      {
+        "id": 1796568094097,
+        "ordine": 1,
+        "fase": "1° turno",
+        "avversario": "Giovanni Capannoli",
+        "categoria": "Prima",
+        "esito": "V",
+        "giocatore_id": "FB26A575",
+        "csb_id": "F42B59",
+        "csb": "BIL. CLUB VAL D'ELSA"
+      },
+      {
+        "id": 1796568094098,
+        "ordine": 2,
+        "fase": "2° turno",
+        "avversario": "Dario Serra",
+        "categoria": "Master",
+        "esito": "P",
+        "giocatore_id": "FB53A235",
+        "csb_id": "F42B77",
+        "csb": "IL TEMPIO MAX LANDI'S"
+      }
+    ]
   },
   {
     "id": "ematerz-1793622648458",
