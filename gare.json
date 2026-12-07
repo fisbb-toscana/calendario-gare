@@ -2122,5 +2122,26 @@
     "arbitri": "SI",
     "vincitore": "",
     "locandina": "locandina_non_disponibile.png"
+  },
+  {
+    "id": 1796640528479,
+    "title": "aaaa",
+    "className": "gara-libera",
+    "stato": "pianificata",
+    "sede": "",
+    "csb_id": null,
+    "premio": "€",
+    "iscrizione": "€",
+    "entro": "2026-12-25",
+    "start": "2026-12-25",
+    "end_date": "2026-12-25",
+    "specialita": "",
+    "categorie": "Nazionale / Naz. Pro, Master, Prima, Seconda, Terza",
+    "separate": "NO",
+    "handicap": "NO",
+    "arbitri": "NO",
+    "vincitore": "",
+    "vincitori": [],
+    "locandina": "locandina_non_disponibile.png"
   }
 ]
