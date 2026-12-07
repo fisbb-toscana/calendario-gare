@@ -1888,6 +1888,7 @@
     "className": "gara-libera",
     "stato": "ufficiale",
     "sede": "U.S. FABIANO BOCCE (SP)",
+    "csb_id": null,
     "premio": "€ 1.000",
     "iscrizione": "€ 30",
     "entro": "2026-11-15",
@@ -1898,7 +1899,19 @@
     "separate": "SI",
     "handicap": "SI",
     "arbitri": "1 su 2",
-    "vincitore": "",
+    "vincitore": "David Martinelli (N)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": "FB08A506",
+            "nome": "David Martinelli",
+            "categoria": "Nazionale"
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6ae2690959ebd9770701cfcd/attachments/6ae4fa49b3f7a4faa4a13100/download/memorial_Lunati_2026.jpg"
   },
   {
