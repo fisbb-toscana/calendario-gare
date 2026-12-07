@@ -479,6 +479,12 @@ body {
 	padding: 0.5rem;
 }
 
+.legend-nuova {
+	color: #4291e3;
+	background-color: #e3eefa;
+	border-color: #8fbceb;
+}
+
 .legend-pianificata {
 	color: #9a3412;
 	font-style: italic;
