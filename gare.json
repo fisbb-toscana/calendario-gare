@@ -1687,6 +1687,7 @@
     "className": "gara-libera",
     "stato": "ufficiale",
     "sede": "BASSA MAREA (FI)",
+    "csb_id": null,
     "premio": "€ 5.000",
     "iscrizione": "€ 40",
     "entro": "2026-12-01",
@@ -1698,7 +1699,8 @@
     "handicap": "NO",
     "arbitri": "SI",
     "vincitore": "",
-    "locandina": "https://trello.com/1/cards/6a8d63689a4619f6e8c44434/attachments/6aa300c1a562f34e1af2c7a2/download/bassamarea_2026.jpg"
+    "vincitori": [],
+    "locandina": "https://trello.com/1/cards/6a8d63689a4619f6e8c44434/attachments/6ae763cf5f5c3978088bf2b1/download/bassamarea_2026.jpg"
   },
   {
     "id": 1786526354718,
