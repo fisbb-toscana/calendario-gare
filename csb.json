@@ -270,15 +270,6 @@
     "attivo": true
   },
   {
-    "id": "X00Y00",
-    "codice_affiliazione": "X00Y00",
-    "denominazione": "CSBPROVA",
-    "provincia": "MI",
-    "regione": "Lombardia",
-    "provenienza": "manuale",
-    "attivo": true
-  },
-  {
     "id": "F20B78",
     "codice_affiliazione": "F20B78",
     "denominazione": "D.L.F. IMELDE",
