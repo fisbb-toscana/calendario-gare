@@ -1321,3 +1321,57 @@ body.is-admin .grid-day-cell:hover, body.is-admin .month-box:hover {
 	font-weight:700; 
 	cursor:pointer;
 }
+
+.calendar-new-player-dialog {
+	width: min(94vw, 580px);
+	max-height: 90vh;
+	border: 0;
+	border-radius: 14px;
+	padding: 0;
+	color: #0f172a;
+	box-shadow: 0 20px 60px rgba(15,23,42,.25);
+}
+.calendar-new-player-dialog::backdrop { background: rgba(15,23,42,.55); }
+.calendar-new-player-form { padding: 22px; }
+.calendar-new-player-form h3 { margin: 0 0 6px; }
+.calendar-new-player-form p { font-size: .82rem; color: #64748b; }
+.calendar-new-player-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calendar-new-player-grid label { display: grid; gap: 5px; font-size: .75rem; font-weight: 700; }
+.calendar-new-player-grid label.full { grid-column: 1 / -1; }
+.calendar-new-player-grid input,
+.calendar-new-player-grid select {
+	box-sizing: border-box; width: 100%; min-width: 0;
+	padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+	background: #f8fafc; color: #0f172a;
+}
+.calendar-new-player-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.calendar-new-player-actions button { padding: 9px 13px; border-radius: 8px; border: 1px solid #93c5fd; cursor: pointer; }
+#calendarNewPlayerSave { background: #2563eb; color: white; }
+#calendarNewPlayerError { color: #b91c1c; background: #fef2f2; padding: 9px; border-radius: 7px; }
+.winner-player-row { grid-template-columns: minmax(160px, 1fr) auto auto; }
+.new-winner-player { white-space: nowrap; }
+@media (max-width: 650px) {
+	.calendar-new-player-grid { grid-template-columns: 1fr; }
+	.winner-player-row { grid-template-columns: 1fr auto; }
+	.winner-player-row label { grid-column: 1 / -1; }
+}
+
+#calendarAddClubBtn {
+  margin: 6px 0 10px;
+  padding: 7px 11px;
+  border: 1px solid #93c5fd;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: .75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+#calendarAddClubBtn:hover { background: #dbeafe; }
+#calendarNewClubError {
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 9px;
+  border-radius: 7px;
+}
+#calendarNewClubSave { background: #2563eb; color: #fff; }
