@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>FISBB Toscana - Calendario Gare</title>
 	<link rel="icon" type="image/jpeg" href="avatar_fisbbtoscana.jpeg"></link>
-	<link rel="stylesheet" href="calendar-style.css?v=3">  
+	<link rel="stylesheet" href="calendar-style.css?v=4">  
 	<!-- Caricatore CSV integrato -->
 	<script src="https://cloudflare.com"></script> 
 </head>
@@ -365,6 +365,71 @@
 		</div>
 	</dialog>
 
+	<dialog id="calendarNewPlayerDialog" class="calendar-new-player-dialog">
+		<form id="calendarNewPlayerForm" class="calendar-new-player-form">
+			<h3>Nuovo giocatore</h3>
+			<p>Il giocatore sara aggiunto a giocatori.json.</p>
+			<div class="calendar-new-player-grid">
+				<label>Nome
+					<input id="calendarNewPlayerFirstName" type="text" required maxlength="100">
+				</label>
+				<label>Cognome
+					<input id="calendarNewPlayerLastName" type="text" required maxlength="100">
+				</label>
+				<label>Codice tessera
+					<input id="calendarNewPlayerCard" type="text" required maxlength="30" autocomplete="off">
+				</label>
+				<label>Categoria nella stagione della gara
+					<select id="calendarNewPlayerCategory" required>
+						<option value="">Seleziona</option>
+						<option>Terza</option><option>Seconda</option><option>Prima</option>
+						<option>Master</option><option>Nazionale</option><option>Nazionale Pro</option>
+					</select>
+				</label>
+				<label class="full">CSB
+					<select id="calendarNewPlayerClub">
+						<option value="">Non indicato</option>
+					</select>
+				</label>
+				<button id="calendarAddClubBtn" type="button">+ Nuovo CSB</button>
+				<label>Regione
+					<input id="calendarNewPlayerRegion" type="text" value="Toscana">
+				</label>
+			</div>
+			<p id="calendarNewPlayerError" role="alert" hidden></p>
+			<div class="calendar-new-player-actions">
+				<button id="calendarNewPlayerCancel" type="button">Annulla</button>
+				<button id="calendarNewPlayerSave" type="submit">Salva giocatore</button>
+			</div>
+		</form>
+	</dialog>
+
+	<dialog id="calendarNewClubDialog" class="calendar-new-player-dialog">
+		<form id="calendarNewClubForm" class="calendar-new-player-form">
+			<h3>Nuovo CSB</h3>
+			<p>Il circolo verra registrato in csb.json.</p>
+			<div class="calendar-new-player-grid">
+				<label>Codice affiliazione
+					<input id="calendarNewClubCode" type="text" required maxlength="30">
+				</label>
+				<label>Provincia (sigla)
+					<input id="calendarNewClubProvince" type="text" maxlength="2" placeholder="SP">
+				</label>
+				<label class="full">Denominazione
+					<input id="calendarNewClubName" type="text" required maxlength="160">
+				</label>
+				<label>Regione
+					<input id="calendarNewClubRegion" type="text" required placeholder="Liguria">
+				</label>
+			</div>
+			<p id="calendarNewClubError" role="alert" hidden></p>
+			<div class="calendar-new-player-actions">
+				<button id="calendarNewClubCancel" type="button">Annulla</button>
+				<button id="calendarNewClubSave" type="submit">Salva CSB</button>
+			</div>
+		</form>
+	</dialog>
+
 	<dialog id="posterFullscreenDialog" class="poster-fullscreen-dialog">
 
 	  <button
@@ -412,7 +477,7 @@
 	<datalist id="calendarPlayersDataList"></datalist>
 
 	<script src="shared-data.js?v=2"></script>
-	<script src="calendar-script.js?v=2"></script>
+	<script src="calendar-script.js?v=3"></script>
 
 </body>
 </html>
