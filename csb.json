@@ -688,5 +688,14 @@
     "regione": "Toscana",
     "provenienza": "federale",
     "attivo": true
+  },
+  {
+    "id": "F13B85",
+    "codice_affiliazione": "F13B85",
+    "denominazione": "PANNO VERDE A.S.D.",
+    "provincia": "MI",
+    "regione": "Lombardia",
+    "provenienza": "manuale",
+    "attivo": true
   }
 ]
