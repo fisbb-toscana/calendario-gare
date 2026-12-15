@@ -267,22 +267,8 @@ function getCategoryBadge(category) {
 	"terza": {
 	  label: "3",
 	  className: "category-3"
-	},
-
-	"junior": {
-	  label: "J",
-	  className: "category-other"
-	},
-
-	"senior": {
-	  label: "S",
-	  className: "category-other"
-	},
-
-	"coppia": {
-	  label: "C",
-	  className: "category-other"
 	}
+
   };
 
   return categoryMap[normalizedCategory] || {
@@ -1280,6 +1266,9 @@ async function saveNewClub(event) {
   const nameInput =
 	document.getElementById("newClubName");
 
+  const provinceInput =
+	document.getElementById("newClubProvince");
+
   const regionInput =
 	document.getElementById("newClubRegion");
 
@@ -1297,6 +1286,9 @@ async function saveNewClub(event) {
 
   const clubName =
 	normalizeClubName(nameInput.value);
+
+  const clubProvince =
+	provinceInput.value.trim();
 
   const clubRegion =
 	regionInput.value.trim();
@@ -1361,6 +1353,7 @@ async function saveNewClub(event) {
 	id: clubCode,
 	codice_affiliazione: clubCode,
 	denominazione: clubName,
+	provincia: clubProvince || "",
 	regione: clubRegion || "",
 	provenienza: "manuale",
 	attivo: clubActive
@@ -1739,70 +1732,69 @@ function getDisplayedTournamentResult(path) {
 }
 
 function renderList() {
-  const term = document.getElementById("searchInput").value.trim().toLowerCase();
-  const list = selectedPaths().filter(p => eventFor(p).title.toLowerCase().includes(term)).sort((a,b) => String(b.data_giocata).localeCompare(String(a.data_giocata)));
-  const body = document.getElementById("participationsBody"), mobile = document.getElementById("mobileList"); body.innerHTML = ""; mobile.innerHTML = "";
-  document.getElementById("visibleCount").textContent = `${list.length} ${list.length === 1 ? "gara visualizzata" : "gare visualizzate"}`;
-  if (!list.length) { body.innerHTML = '<tr><td colspan="5" class="empty-row">Nessuna partecipazione trovata</td></tr>'; mobile.innerHTML = '<p class="empty-row">Nessuna partecipazione trovata</p>'; return; }
-  list.forEach(path => {
-	const evt = eventFor(path), color = TYPE_COLORS[evt.className] || "#64748b", rankClass = number(path.ranking) > 0 ? "rank-positive" : number(path.ranking) < 0 ? "rank-negative" : "rank-zero";
-	 const progress = getTournamentProgress(path);
-	 const displayedResult = getDisplayedTournamentResult(path);
-	const tr = document.createElement("tr");
+	const term = document.getElementById("searchInput").value.trim().toLowerCase();
+	const list = selectedPaths().filter(p => eventFor(p).title.toLowerCase().includes(term)).sort((a,b) => String(b.data_giocata).localeCompare(String(a.data_giocata)));
+	const body = document.getElementById("participationsBody"), mobile = document.getElementById("mobileList"); 
+	body.innerHTML = ""; 
+	mobile.innerHTML = "";
+	document.getElementById("visibleCount").textContent = `${list.length} ${list.length === 1 ? "gara visualizzata" : "gare visualizzate"}`;
+	if (!list.length) { 
+		body.innerHTML = '<tr><td colspan="5" class="empty-row">Nessuna partecipazione trovata</td></tr>'; 
+		mobile.innerHTML = '<p class="empty-row">Nessuna partecipazione trovata</p>';
+		return; 
+	}
+	list.forEach(path => {
+		const evt = eventFor(path), color = TYPE_COLORS[evt.className] || "#64748b", rankClass = number(path.ranking) > 0 ? "rank-positive" : number(path.ranking) < 0 ? "rank-negative" : "rank-zero";
+		const progress = getTournamentProgress(path);
+		const displayedResult = getDisplayedTournamentResult(path);
+		const tr = document.createElement("tr");
 		tr.className = "participation-row";
-		
+
 		tr.innerHTML = `
-		  <td>
-			 ${formatDate(path.data_giocata)}
-		  </td>
+		<td>
+			${formatDate(path.data_giocata)}
+		</td>
 
-		  <td>
-			 <span
-				class="type-badge"
-				style="background:${color}">
+		<td>
+			<span	class="type-badge" style="background:${color}">
 				${typeLabel(evt.className)}
-			 </span>
-		  </td>
+			</span>
+		</td>
 
-		  <td class="event-title">
-			 ${escapeHtml(evt.title)}
-		  </td>
+		<td class="event-title">
+			${escapeHtml(evt.title)}
+		</td>
 
-		  <td
-			 class="tournament-result-cell progress-${progress.className}"
-			 style="
-				--progress-value: ${progress.percentage}%;
-				--progress-color: ${progress.color};
-			 ">
-
-			 <span class="tournament-result-text">
+		<td class="tournament-result-cell progress-${progress.className}"	style="--progress-value: ${progress.percentage}%; --progress-color: ${progress.color};">
+			<span class="tournament-result-text">
 				${escapeHtml(displayedResult)}
-			 </span>
+			</span>
+		</td>
 
-		  </td>
-
-		  <td class="numeric ${rankClass}">
-			 ${signed(number(path.ranking))}
-		  </td>
+		<td class="numeric ${rankClass}">
+			${signed(number(path.ranking))}
+		</td>
 		`;
-		
+
 		tr.addEventListener("click", () => openDetail(path.id)); body.appendChild(tr);
-	const card = document.createElement("article"); 
-	card.className =
-	  `mobile-card participation-progress-card ` +
-	  `progress-${progress.className}`;
-
-	card.style.setProperty(
-	  "--progress-value",
-	  `${progress.percentage}%`
-	);
-
-	card.style.setProperty(
-	  "--progress-color",
-	  progress.color
-	);
-	card.innerHTML = `<div class="mobile-card-top"><span class="type-badge" style="background:${color}">${typeLabel(evt.className)}</span><strong class="mobile-card-rank ${rankClass}">${signed(number(path.ranking))}</strong></div><h4>${escapeHtml(evt.title)}</h4><p>${formatDate(path.data_giocata)} · ${escapeHtml(displayedResult)}</p>`; card.addEventListener("click", () => openDetail(path.id)); mobile.appendChild(card);
-  });
+		const card = document.createElement("article"); 
+		card.className = `mobile-card participation-progress-card progress-${progress.className}`;
+		card.style.setProperty("--progress-value",`${progress.percentage}%`);
+		card.style.setProperty("--progress-color", progress.color);
+		card.innerHTML = 
+			`<div class="mobile-card-top">
+				<span class="type-badge" style="background:${color}">
+					${typeLabel(evt.className)}
+				</span>
+				<strong class="mobile-card-rank ${rankClass}">
+					${signed(number(path.ranking))}
+				</strong>
+			</div>
+			<h4>${escapeHtml(evt.title)}</h4>
+			<p>${formatDate(path.data_giocata)} · ${escapeHtml(displayedResult)}</p>`; 
+		card.addEventListener("click", () => openDetail(path.id)); 
+		mobile.appendChild(card);
+	});
 }
 
 function openDetail(id) {
