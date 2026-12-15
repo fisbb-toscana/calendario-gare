@@ -10085,6 +10085,20 @@
     "attivo": true
   },
   {
+    "id": "FB26A418",
+    "codice_tessera": "FB26A418",
+    "nome": "John Patrick",
+    "cognome": "Gianesini",
+    "nome_visualizzato": "John Patrick Gianesini",
+    "categorie": {
+      "iniziale": "Master"
+    },
+    "csb_id": "F42B43",
+    "regione": "Veneto",
+    "provenienza": "manuale",
+    "attivo": true
+  },
+  {
     "id": "FB11A1935",
     "codice_tessera": "FB11A1935",
     "nome": "Stefano",
