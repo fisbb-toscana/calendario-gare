@@ -23607,5 +23607,19 @@
     "regione": "Toscana",
     "provenienza": "federale",
     "attivo": true
+  },
+  {
+    "id": "FB18A092",
+    "codice_tessera": "FB18A092",
+    "nome": "Vincenzo",
+    "cognome": "Consagno",
+    "nome_visualizzato": "Vincenzo Consagno",
+    "categorie": {
+      "iniziale": "Nazionale"
+    },
+    "csb_id": "F13B85",
+    "regione": "Lombardia",
+    "provenienza": "manuale",
+    "attivo": true
   }
 ]
