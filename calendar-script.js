@@ -19,6 +19,10 @@ let players = [];
 let clubsById = new Map();
 let playersById = new Map();
 
+let calendarNewPlayerTargetRow = null;
+let calendarNewPlayerSeason = null;
+let calendarNewPlayerReturnToEvent = false;
+
 // --- VARIABILI GLOBALI E COSTRUTTI PER L'AMMINISTRAZIONE ---
 let isAdminAuthenticated = false;
 let githubConfig = { token: "", username: "", repo: "", sha: "" };
@@ -187,6 +191,190 @@ async function pushToGitHub(updatedArray) {
 		alert(`❌ ERRORE DI RETE RISCONTRATO:\nNome: ${err.name}\nDettaglio: ${err.message}\n\nSe l'errore persiste, esegui il logout dai 3 tocchi sul logo e rifai l'accesso controllando le maiuscole del nome utente e del repository.`);
 	}
 }
+
+async function saveCalendarReferenceJson(fileName, data, commitMessage) {
+	if (!isAdminAuthenticated || !githubConfig.token || !githubConfig.username || !githubConfig.repo) {
+		throw new Error("Accesso GitHub amministrativo non configurato.");
+	}
+	const base = `https://api.github.com/repos/${encodeURIComponent(githubConfig.username)}/${encodeURIComponent(githubConfig.repo)}/contents/${encodeURIComponent(fileName)}`;
+	const headers = {
+		Authorization: `Bearer ${githubConfig.token}`,
+		Accept: "application/vnd.github+json",
+		"Content-Type": "application/json"
+	};
+	// Per un conflitto 409 rilegge lo SHA. Non sovrascrive silenziosamente
+	// modifiche concorrenti: interrompe e chiede di ricaricare l'anagrafica.
+	const getResponse = await fetch(`${base}?ref=main&_=${Date.now()}`, {
+		headers, 
+		cache: "no-store"
+	});
+	if (!getResponse.ok) throw new Error(`Lettura ${fileName}: HTTP ${getResponse.status}`);
+	const file = await getResponse.json();
+	const bytes = new TextEncoder().encode(JSON.stringify(data, null, 2));
+	let binary = "";
+	for (const byte of bytes) binary += String.fromCharCode(byte);
+	const putResponse = await fetch(base, {
+		method: "PUT", headers,
+		body: JSON.stringify({
+			message: commitMessage,
+			content: btoa(binary),
+			sha: file.sha,
+			branch: "main"
+		})
+	});
+	if (!putResponse.ok) {
+		const details = await putResponse.text();
+		if (putResponse.status === 409) {
+			throw new Error("Conflitto GitHub 409: aggiorna la pagina e riprova, per evitare di sovrascrivere dati di altri utenti.");
+		}
+		throw new Error(`Scrittura ${fileName}: HTTP ${putResponse.status} ${details}`);
+	}
+	return putResponse.json();
+}
+
+async function saveCalendarNewPlayer(event) {
+	event.preventDefault();
+	const errorEl = document.getElementById("calendarNewPlayerError");
+	const saveBtn = document.getElementById("calendarNewPlayerSave");
+	errorEl.hidden = true;
+	const firstName = document.getElementById("calendarNewPlayerFirstName").value.trim();
+	const lastName = document.getElementById("calendarNewPlayerLastName").value.trim();
+	const code = document.getElementById("calendarNewPlayerCard").value.trim().toUpperCase().replace(/\s+/g, "");
+	const category = document.getElementById("calendarNewPlayerCategory").value;
+	const clubId = document.getElementById("calendarNewPlayerClub").value;
+	const region = document.getElementById("calendarNewPlayerRegion").value.trim();
+	const season = calendarNewPlayerSeason || getEditedEventSeason();
+	if (!firstName || !lastName || !code || !category || !season) {
+		errorEl.textContent = "Compila i dati obbligatori e verifica le date della gara.";
+		errorEl.hidden = false; return;
+	}
+	if (!/^[A-Z0-9-]{3,30}$/.test(code)) {
+		errorEl.textContent = "Codice tessera non valido: usa lettere, numeri e trattini.";
+		errorEl.hidden = false; return;
+	}
+	if (players.some(p => String(p.codice_tessera || p.id).toUpperCase() === code)) {
+		errorEl.textContent = "Codice tessera gia presente in giocatori.json.";
+		errorEl.hidden = false; return;
+	}
+	// Il campo 'iniziale' e un dato di partenza, NON una ricostruzione
+	// verificata delle stagioni anteriori. Il record indica esplicitamente
+	// la categoria nota nella stagione dell'evento.
+	const newPlayer = {
+		id: code, codice_tessera: code,
+		nome: firstName, cognome: lastName,
+		nome_visualizzato: `${firstName} ${lastName}`,
+		categorie: { iniziale: category },
+		csb_id: clubId || null,
+		regione: region,
+		provenienza: "manuale",
+		attivo: true
+	};
+	const updatedPlayers = [...players, newPlayer];
+	saveBtn.disabled = true;
+	saveBtn.textContent = "Salvataggio...";
+	try {
+		await saveCalendarReferenceJson(
+		"giocatori.json", updatedPlayers,
+		`Aggiunta giocatore ${newPlayer.nome_visualizzato} dal calendario`
+		);
+		// Aggiornamento locale SOLO dopo il successo remoto.
+		players = updatedPlayers;
+		playersById = new Map(players.map(p => [String(p.id), p]));
+		populateCalendarPlayerList();
+		const row = calendarNewPlayerTargetRow;
+		if (row?.isConnected) {
+		row.querySelector(".winner-player-id").value = newPlayer.id;
+		row.querySelector(".winner-player-input").value = getCalendarPlayerName(newPlayer);
+		row.querySelector(".winner-player-category").value =
+		getPlayerCategoryForSeasonShared(newPlayer, season);
+		syncWinnerText();
+		}
+		closeCalendarNewPlayerDialog();
+		alert("Giocatore censito su GitHub e selezionato nel vincitore. Ricorda di salvare anche la gara.");
+	} catch (error) {
+		console.error("Errore nuovo giocatore:", error);
+		errorEl.textContent = error.message;
+		errorEl.hidden = false;
+	} finally {
+		saveBtn.disabled = false;
+		saveBtn.textContent = "Salva giocatore";
+	}
+}
+
+function openCalendarNewClubDialog() {
+	if (!isAdminAuthenticated) return;
+	document.getElementById("calendarNewClubForm").reset();
+	document.getElementById("calendarNewClubError").hidden = true;
+	document.getElementById("calendarNewClubRegion").value =	document.getElementById("calendarNewPlayerRegion").value.trim() || "";
+	const playerDialog = document.getElementById("calendarNewPlayerDialog");
+	if (playerDialog.open) playerDialog.close();
+	document.getElementById("calendarNewClubDialog").showModal();
+}
+
+function closeCalendarNewClubDialog() {
+	const clubDialog = document.getElementById("calendarNewClubDialog");
+	if (clubDialog.open) clubDialog.close();
+	const playerDialog = document.getElementById("calendarNewPlayerDialog");
+	if (!playerDialog.open) playerDialog.showModal();
+	// Non chiamare openCalendarNewPlayerDialog(): resettarebbe i dati gia inseriti.
+}
+
+async function saveCalendarNewClub(event) {
+	event.preventDefault();
+	const errorEl = document.getElementById("calendarNewClubError");
+	const saveBtn = document.getElementById("calendarNewClubSave");
+	errorEl.hidden = true;
+	const code = document.getElementById("calendarNewClubCode").value.trim().toUpperCase().replace(/\s+/g, "");
+	const name = document.getElementById("calendarNewClubName").value.trim().replace(/\s+/g, " ").toUpperCase();
+	const province = document.getElementById("calendarNewClubProvince").value.trim().toUpperCase();
+	const region = document.getElementById("calendarNewClubRegion").value.trim();
+	if (!/^[A-Z0-9-]{3,30}$/.test(code) || !name || !region || (province && !/^[A-Z]{2}$/.test(province))) {
+		errorEl.textContent = "Controlla codice affiliazione, denominazione, regione e sigla provincia.";
+		errorEl.hidden = false;
+		return;
+	}
+	const normalize = value => normalizeSharedSearch(value);
+	const duplicate = clubs.find(c =>
+		String(c.codice_affiliazione || c.id).toUpperCase() === code || normalize(c.denominazione) === normalize(name)
+	);
+	if (duplicate) {
+		errorEl.textContent = `CSB gia censito: ${duplicate.denominazione} (${duplicate.id}).`;
+		errorEl.hidden = false;
+		return;
+	}
+	const newClub = {
+		id: code,
+		codice_affiliazione: code,
+		denominazione: name,
+		provincia: province,
+		regione: region,
+		provenienza: "manuale",
+		attivo: true
+	};
+	const updatedClubs = [...clubs, newClub];
+	saveBtn.disabled = true;
+	saveBtn.textContent = "Salvataggio...";
+	try {
+		// Usa la funzione GitHub generica aggiunta nelle istruzioni precedenti.
+		await saveCalendarReferenceJson("csb.json", updatedClubs,
+		`Aggiunta CSB ${name} dal calendario`);
+		// Aggiorna la memoria soltanto dopo il successo remoto.
+		clubs = updatedClubs;
+		clubsById = new Map(clubs.map(c => [String(c.id), c]));
+		populateCalendarClubList();
+		populateCalendarNewPlayerClubs();
+		document.getElementById("calendarNewPlayerClub").value = code;
+		closeCalendarNewClubDialog();
+	} catch (error) {
+		console.error("Salvataggio nuovo CSB:", error);
+		errorEl.textContent = error.message;
+		errorEl.hidden = false;
+	} finally {
+		saveBtn.disabled = false;
+		saveBtn.textContent = "Salva CSB";
+	}
+}
+
 
 // Aggiornamento grafico dinamico del badge colore nel modale se l'admin cambia la selezione
 function updateModalBadgePreview(value) {
@@ -654,6 +842,9 @@ function addWinnerPlayerRow(
 			Giocatore
 			<input class="winner-player-input form-control"	type="text"	list="calendarPlayersDataList" value="${escapeSharedHtml(playerName)}" placeholder="Cerca nome o cognome" autocomplete="off">
 		</label>
+		<button class="new-winner-player winner-add-button secondary"
+        type="button">+ Nuovo giocatore
+		</button>
 		<button	class="remove-winner-player" type="button" title="Rimuovi giocatore">
 			X
 		</button>
@@ -662,6 +853,10 @@ function addWinnerPlayerRow(
 	const nameInput = row.querySelector(".winner-player-input");
 	const idInput = row.querySelector(".winner-player-id");
 	const categoryInput = row.querySelector(".winner-player-category");
+
+	row.querySelector(".new-winner-player").addEventListener("click", () => {
+		openCalendarNewPlayerDialog(row, eventSeason);
+	});
 
 	nameInput.addEventListener("change", () => {
 		const player = findCalendarPlayerByName(nameInput.value);
@@ -691,6 +886,46 @@ function addWinnerPlayerRow(
 	});
 
 	playersContainer.appendChild(row);
+}
+
+function populateCalendarNewPlayerClubs() {
+	const select = document.getElementById("calendarNewPlayerClub");
+	select.replaceChildren(new Option("Non indicato", ""));
+	[...clubs].filter(c => c.attivo !== false)
+		.sort((a, b) => String(a.denominazione || "").localeCompare(
+			String(b.denominazione || ""), "it"))
+		.forEach(club => {
+			select.add(new Option(getClubDisplayNameShared(club), String(club.id)));
+		});
+}
+
+function openCalendarNewPlayerDialog(row, season) {
+	if (!isAdminAuthenticated) return;
+	calendarNewPlayerTargetRow = row;
+	calendarNewPlayerSeason = season || getEditedEventSeason();
+	const form = document.getElementById("calendarNewPlayerForm");
+	form.reset();
+	document.getElementById("calendarNewPlayerRegion").value = "Toscana";
+	document.getElementById("calendarNewPlayerError").hidden = true;
+	populateCalendarNewPlayerClubs();
+
+	// Conserva i dati della gara e del vincitore; non ricostruire l'editor.
+	const eventDialog = document.getElementById("eventDialog");
+	calendarNewPlayerReturnToEvent = eventDialog.open;
+	if (eventDialog.open) eventDialog.close();
+	document.getElementById("calendarNewPlayerDialog").showModal();
+}
+
+function closeCalendarNewPlayerDialog() {
+	const dialog = document.getElementById("calendarNewPlayerDialog");
+	if (dialog.open) dialog.close();
+	if (calendarNewPlayerReturnToEvent) {
+		const eventDialog = document.getElementById("eventDialog");
+		if (!eventDialog.open) eventDialog.showModal();
+	}
+	calendarNewPlayerReturnToEvent = false;
+	calendarNewPlayerTargetRow = null;
+	calendarNewPlayerSeason = null;
 }
 
 function addWinnerGroup(
@@ -1206,6 +1441,22 @@ document.getElementById("editClubVenue") ?.addEventListener("change",handleClubV
 document.getElementById("addWinnerGroupBtn") ?.addEventListener("click", () => {
 	addWinnerGroup(null, getEditedEventSeason());
 });
+
+document.getElementById("calendarNewPlayerForm").addEventListener("submit", saveCalendarNewPlayer);
+document.getElementById("calendarNewPlayerCancel").addEventListener("click", closeCalendarNewPlayerDialog);
+document.getElementById("calendarNewPlayerDialog").addEventListener("cancel", event => {
+	event.preventDefault();
+	closeCalendarNewPlayerDialog();
+});
+
+document.getElementById("calendarAddClubBtn").addEventListener("click", openCalendarNewClubDialog);
+document.getElementById("calendarNewClubForm").addEventListener("submit", saveCalendarNewClub);
+document.getElementById("calendarNewClubCancel").addEventListener("click", closeCalendarNewClubDialog);
+document.getElementById("calendarNewClubDialog").addEventListener("cancel", event => {
+	event.preventDefault();
+	closeCalendarNewClubDialog();
+});
+
 
 // Avvio e configurazione iniziale automatica da file JSON localizzato
 loadEvents();
