@@ -13333,6 +13333,20 @@
     "attivo": true
   },
   {
+    "id": "FB03A816",
+    "codice_tessera": "FB03A816",
+    "nome": "Antonello",
+    "cognome": "Margutti",
+    "nome_visualizzato": "Antonello Margutti",
+    "categorie": {
+      "iniziale": "Prima"
+    },
+    "csb_id": "F28B15",
+    "regione": "Emilia Romagna",
+    "provenienza": "manuale",
+    "attivo": true
+  },
+  {
     "id": "FB12A493",
     "codice_tessera": "FB12A493",
     "nome": "Mario Giuseppe",
