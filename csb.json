@@ -270,6 +270,15 @@
     "attivo": true
   },
   {
+    "id": "X00Y00",
+    "codice_affiliazione": "X00Y00",
+    "denominazione": "CSBPROVA",
+    "provincia": "MI",
+    "regione": "Lombardia",
+    "provenienza": "manuale",
+    "attivo": true
+  },
+  {
     "id": "F20B78",
     "codice_affiliazione": "F20B78",
     "denominazione": "D.L.F. IMELDE",
@@ -565,6 +574,15 @@
     "attivo": true
   },
   {
+    "id": "F13B85",
+    "codice_affiliazione": "F13B85",
+    "denominazione": "PANNO VERDE A.S.D.",
+    "provincia": "MI",
+    "regione": "Lombardia",
+    "provenienza": "manuale",
+    "attivo": true
+  },
+  {
     "id": "F48B57",
     "codice_affiliazione": "F48B57",
     "denominazione": "PASSIONE BILIARDO AGNORELLI",
@@ -688,15 +706,6 @@
     "provincia": "AR",
     "regione": "Toscana",
     "provenienza": "federale",
-    "attivo": true
-  },
-  {
-    "id": "F13B85",
-    "codice_affiliazione": "F13B85",
-    "denominazione": "PANNO VERDE A.S.D.",
-    "provincia": "MI",
-    "regione": "Lombardia",
-    "provenienza": "manuale",
     "attivo": true
   }
 ]
