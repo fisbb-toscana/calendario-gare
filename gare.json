@@ -2120,5 +2120,26 @@
     "arbitri": "SI",
     "vincitore": "",
     "locandina": "locandina_non_disponibile.png"
+  },
+  {
+    "id": 1797841501347,
+    "title": "TROFEO BAR LUCIANA",
+    "className": "gara-libera",
+    "stato": "pianificata",
+    "sede": "BAR LUCIANA (LU)",
+    "csb_id": "F07B79",
+    "premio": "€",
+    "iscrizione": "€",
+    "entro": "",
+    "start": "",
+    "end_date": "2027-03-13",
+    "specialita": "",
+    "categorie": "Nazionale / Naz. Pro, Master, Prima, Seconda, Terza",
+    "separate": "NO",
+    "handicap": "NO",
+    "arbitri": "NO",
+    "vincitore": "",
+    "vincitori": [],
+    "locandina": "locandina_non_disponibile.png"
   }
 ]
