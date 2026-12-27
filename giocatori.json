@@ -1834,20 +1834,6 @@
     "attivo": true
   },
   {
-    "id": "FB10A7212",
-    "codice_tessera": "FB10A7212",
-    "nome": "Marco",
-    "cognome": "Bellucci",
-    "nome_visualizzato": "Marco Bellucci",
-    "categorie": {
-      "iniziale": "Terza"
-    },
-    "csb_id": "F15B20",
-    "regione": "Toscana",
-    "provenienza": "federale",
-    "attivo": true
-  },
-  {
     "id": "FB33A193",
     "codice_tessera": "FB33A193",
     "nome": "Marco",
@@ -1857,6 +1843,20 @@
       "iniziale": "Master"
     },
     "csb_id": "F07B00",
+    "regione": "Toscana",
+    "provenienza": "federale",
+    "attivo": true
+  },
+  {
+    "id": "FB10A7212",
+    "codice_tessera": "FB10A7212",
+    "nome": "Marco",
+    "cognome": "Bellucci",
+    "nome_visualizzato": "Marco Bellucci",
+    "categorie": {
+      "iniziale": "Terza"
+    },
+    "csb_id": "F15B20",
     "regione": "Toscana",
     "provenienza": "federale",
     "attivo": true
