@@ -308,6 +308,7 @@
     "className": "coppie-base",
     "stato": "ufficiale",
     "sede": "IN UN COLPO DI STECCA (LU)",
+    "csb_id": "F43B88",
     "premio": "€ 600",
     "iscrizione": "€ 60",
     "entro": "2026-10-28",
@@ -318,7 +319,19 @@
     "separate": "NO",
     "handicap": "SI",
     "arbitri": "1 su 2",
-    "vincitore": "Giuseppe Buttino (1)\nGiuseppe Sifonetti (2)",
+    "vincitore": "Giuseppe Buttino (1)Giuseppe Sifonetti (2)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Giuseppe Buttino (1)Giuseppe Sifonetti (2)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6ad7875691c7f862adf40856/attachments/6ad787947bf101e3dd7db0f6/download/Selezioni_02_coppie.jpg"
   },
   {
