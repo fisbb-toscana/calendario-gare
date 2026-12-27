@@ -1507,6 +1507,7 @@
     "className": "gara-libera",
     "stato": "ufficiale",
     "sede": "L'ACCHITO (LU)",
+    "csb_id": "F28B24",
     "premio": "€ 1.500",
     "iscrizione": "€ 35",
     "entro": "2026-09-12",
@@ -1518,6 +1519,18 @@
     "handicap": "NO",
     "arbitri": "1 su 2",
     "vincitore": "Michael Lunardi (NP)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Michael Lunardi (NP)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6a7d70df466bc2868b27bcc9/attachments/6a7d7109110b21adeb39b76a/download/Pluto_2027.jpg"
   },
   {
