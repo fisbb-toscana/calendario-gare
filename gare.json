@@ -1609,7 +1609,8 @@
     "title": "4° MEMORIAL LOTTI (LO SCURO) - 2° e 3° cat",
     "className": "gara-libera",
     "stato": "ufficiale",
-    "sede": "PALABILIARDO (FI)",
+    "sede": "PALABILIARDO FIRENZE (FI)",
+    "csb_id": "F45B76",
     "premio": "€ 500",
     "iscrizione": "€ 30",
     "entro": "2026-09-27",
@@ -1621,6 +1622,18 @@
     "handicap": "NO",
     "arbitri": "NO",
     "vincitore": "Filippo Morina (2)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Filippo Morina (2)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6ab6a00878ede98cf9cf8532/attachments/6abaeaca1c2d92baef0194fa/download/Lotti_2026_2027.jpg"
   },
   {
