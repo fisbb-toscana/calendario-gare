@@ -2092,7 +2092,8 @@
     "title": "1° MEMORIAL RICCARDO FABBRI",
     "className": "gara-libera",
     "stato": "ufficiale",
-    "sede": "PROGETTO 5",
+    "sede": "PROGETTO 5 (FI)",
+    "csb_id": "F30B27",
     "premio": "€ 1.000",
     "iscrizione": "€ 30",
     "entro": "2026-09-25",
@@ -2104,6 +2105,18 @@
     "handicap": "SI",
     "arbitri": "NO",
     "vincitore": "Marco Bertoloni (M)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Marco Bertoloni (M)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6aa9a39762ba1ef77528e2ba/attachments/6aabee7bb864d229489f1ede/download/Fabbri_2027.jpg"
   },
   {
