@@ -1738,6 +1738,7 @@
     "className": "gara-libera",
     "stato": "ufficiale",
     "sede": "IL BILIARDO (PI)",
+    "csb_id": "F07B91",
     "premio": "€ 900",
     "iscrizione": "€ 30",
     "entro": "2026-10-16",
@@ -1749,6 +1750,18 @@
     "handicap": "NO",
     "arbitri": "NO",
     "vincitore": "Andrea Martinelli (M)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Andrea Martinelli (M)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6abc107d60bbbce316950e42/attachments/6ac0e165ee3aa41937b93715/download/biliardo_2026_27.jpg"
   },
   {
