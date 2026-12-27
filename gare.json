@@ -275,7 +275,8 @@
     "title": "1° PROVA di QUALIFICAZIONE ai CAMPIONATI ITALIANI a COPPIE di BASE",
     "className": "coppie-base",
     "stato": "ufficiale",
-    "sede": "da stabilire",
+    "sede": "NUOVA ACCADEMIA A.S.D. (PO)",
+    "csb_id": "F52B79",
     "premio": "€ 600",
     "iscrizione": "€ 60",
     "entro": "2026-09-28",
@@ -286,7 +287,19 @@
     "separate": "NO",
     "handicap": "SI",
     "arbitri": "1 su 2",
-    "vincitore": "Andrea Lotti (1)\nEmanuele Sorbetti (2)",
+    "vincitore": "Andrea Lotti (1)Emanuele Sorbetti (2)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Andrea Lotti (1)Emanuele Sorbetti (2)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6a9be5e5db18aaf4fa294c88/attachments/6aa0f9eca3e6e0e2e7c325b9/download/Selezioni_01_coppie.jpg"
   },
   {
