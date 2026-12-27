@@ -1629,6 +1629,7 @@
     "className": "gara-libera",
     "stato": "ufficiale",
     "sede": "AMICI DEL BILIARDO (PI)",
+    "csb_id": "F18B59",
     "premio": "€ 900",
     "iscrizione": "€ 60",
     "entro": "2026-10-09",
@@ -1639,7 +1640,19 @@
     "separate": "NO",
     "handicap": "SI",
     "arbitri": "SI",
-    "vincitore": "Roberto Balestri (2)\nPaolo Paffi (3)",
+    "vincitore": "Roberto Balestri (2)Paolo Paffi (3)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Roberto Balestri (2)Paolo Paffi (3)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6aa0078f9ebaef05bb4e274c/attachments/6aad9d9d263ea3df3cdc3ed5/download/amici_biliardo_2027.jpg"
   },
   {
