@@ -1718,7 +1718,8 @@
     "title": "4° MEMORIAL LOTTI (LO SCURO) - Open",
     "className": "gara-libera",
     "stato": "ufficiale",
-    "sede": "PALABILIARDO (FI)",
+    "sede": "PALABILIARDO FIRENZE (FI)",
+    "csb_id": "F45B76",
     "premio": "€",
     "iscrizione": "€ 35",
     "entro": "2026-10-16",
@@ -1730,6 +1731,7 @@
     "handicap": "NO",
     "arbitri": "NO",
     "vincitore": "",
+    "vincitori": [],
     "locandina": "https://trello.com/1/cards/6ab6a00878ede98cf9cf8532/attachments/6abaeaca1c2d92baef0194fa/download/Lotti_2026_2027.jpg"
   },
   {
