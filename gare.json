@@ -350,8 +350,19 @@
     "separate": "NO",
     "handicap": "SI",
     "arbitri": "1 su 2",
-    "vincitore": "",
-    "vincitori": [],
+    "vincitore": "Marco Bellucci (M)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": "FB33A193",
+            "nome": "Marco Bellucci",
+            "categoria": "Master"
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6b1873550de6614b29ed7364/attachments/6b187375b7ca15314d86f8d9/download/Selezioni_01_seniores.jpg"
   },
   {
