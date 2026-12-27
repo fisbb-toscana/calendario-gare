@@ -37,6 +37,7 @@
     "className": "gara-libera",
     "stato": "ufficiale",
     "sede": "IL RISVEGLIO (PI)",
+    "csb_id": "F21B52",
     "premio": "€ 700",
     "iscrizione": "€ 30",
     "entro": "2026-09-13",
@@ -48,6 +49,18 @@
     "handicap": "NO",
     "arbitri": "NO",
     "vincitore": "Alessandro Valentini (1)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Alessandro Valentini (1)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6a7d72d9714facff36e5239e/attachments/6a8dfddb3552108bc49900b3/download/Leone_2026_27.jpg"
   },
   {
