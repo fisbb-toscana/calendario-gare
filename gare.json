@@ -2028,6 +2028,7 @@
     "className": "gara-libera",
     "stato": "ufficiale",
     "sede": "MAXIM LUDO CLUB (SP)",
+    "csb_id": "F18B43",
     "premio": "€ 700",
     "iscrizione": "€ 30",
     "entro": "2026-09-25",
@@ -2039,6 +2040,18 @@
     "handicap": "NO",
     "arbitri": "1 su 2",
     "vincitore": "Nicola Biondi (1)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Nicola Biondi (1)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6aa01c80daa6a3a11dbd239d/attachments/6aa97d2682c890571936475f/download/maxim_2027.jpg"
   },
   {
