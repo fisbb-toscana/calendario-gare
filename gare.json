@@ -1525,7 +1525,8 @@
     "title": "TROFEO ACCADEMIA BILIARDO PONTEDERA",
     "className": "gara-libera",
     "stato": "ufficiale",
-    "sede": "ACCADEMIA BILIARDI PONTEDERA (PI)",
+    "sede": "ACC. BIL. PONTEDERA (PI)",
+    "csb_id": "F23B55",
     "premio": "€ 1.000",
     "iscrizione": "€ 30",
     "entro": "2026-09-10",
@@ -1537,6 +1538,18 @@
     "handicap": "NO",
     "arbitri": "NO",
     "vincitore": "Andrea Martinelli (M)",
+    "vincitori": [
+      {
+        "titolo": "",
+        "giocatori": [
+          {
+            "giocatore_id": null,
+            "nome": "Andrea Martinelli (M)",
+            "categoria": null
+          }
+        ]
+      }
+    ],
     "locandina": "https://trello.com/1/cards/6a82de89626363f06adfc3ef/attachments/6a89bef683a2afd8e0b64d60/download/Pontedera_2027.jpg"
   },
   {
