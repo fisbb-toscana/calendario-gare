@@ -1967,9 +1967,9 @@
     "id": 1787663851841,
     "title": "TROFEO ACCADEMIA BILIARDO PONTEDERA",
     "className": "gara-libera",
-    "stato": "pianificata",
-    "sede": "Accademia Biliardi Pontedera (PI)",
-    "csb_id": null,
+    "stato": "ufficiale",
+    "sede": "ACC. BIL. PONTEDERA (PI)",
+    "csb_id": "F23B55",
     "premio": "€ 1.000",
     "iscrizione": "€ 30",
     "entro": "2027-01-17",
@@ -1982,7 +1982,7 @@
     "arbitri": "NO",
     "vincitore": "",
     "vincitori": [],
-    "locandina": "locandina_non_disponibile.png"
+    "locandina": "https://trello.com/1/cards/6b2ce66f9fac7ffdfa8b17dc/attachments/6b30e0be177029bfaf1f4f24/download/Pontedera_2027bis.jpg"
   },
   {
     "id": 1788338754554,
