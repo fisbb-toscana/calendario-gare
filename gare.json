@@ -2145,5 +2145,26 @@
     "vincitore": "",
     "vincitori": [],
     "locandina": "locandina_non_disponibile.png"
+  },
+  {
+    "id": 1798367757370,
+    "title": "1° MEMORIAL PIERLUIGI DONATI E FRANCO LORENZINI",
+    "className": "gara-libera",
+    "stato": "pianificata",
+    "sede": "IL RISVEGLIO (PI)",
+    "csb_id": "F21B52",
+    "premio": "€",
+    "iscrizione": "€ 30",
+    "entro": "2027-03-01",
+    "start": "2027-03-01",
+    "end_date": "2027-03-13",
+    "specialita": "Italiana a 130, Goriziana a 500, Tutti Doppi a 800 punti",
+    "categorie": "Prima, Seconda, Terza",
+    "separate": "SI",
+    "handicap": "NO",
+    "arbitri": "NO",
+    "vincitore": "",
+    "vincitori": [],
+    "locandina": "locandina_non_disponibile.png"
   }
 ]
