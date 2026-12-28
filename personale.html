@@ -6,7 +6,7 @@
   <meta name="description" content="FISBB Toscana - Vista personale tornei">
   <title>FISBB Toscana - Vista Personale</title>
   <link rel="icon" type="image/jpeg" href="avatar_fisbbtoscana.jpeg">
-  <link rel="stylesheet" href="personale-style.css?v=6">
+  <link rel="stylesheet" href="personale-style.css?v=7">
 </head>
 <body>
   <div class="app-shell">
@@ -29,11 +29,16 @@
       </nav>
 
       <section class="sidebar-section">
-        <h2>Stagione agonistica</h2>
-        <select id="seasonSelector" class="form-control">
-          <option value="">Caricamento...</option>
-        </select>
-      </section>
+			<h2>Stagione agonistica</h2>
+			<div class="personal-season-navigation" aria-label="Navigazione stagione agonistica">
+				<button id="personalSeasonPrev" class="personal-season-button" type="button" aria-label="Stagione precedente" title="Stagione precedente">&#9664;</button>
+				<span id="personalSeasonLabel" class="personal-season-label" aria-live="polite">Caricamento...</span>
+				<button id="personalSeasonNext" class="personal-season-button" type="button" aria-label="Stagione successiva" title="Stagione successiva">&#9654;</button>
+			</div>
+			<select id="seasonSelector" class="personal-season-hidden-select" tabindex="-1" aria-hidden="true">
+				<option value="">Caricamento...</option>
+			</select>
+		</section>
 
       <section id="userCard" class="user-card" hidden>
         <div id="userInitials" class="user-avatar">ET</div>
@@ -574,7 +579,7 @@
 				 id="newClubCode"
 				 class="form-control"
 				 type="text"
-				 placeholder="Es. V12B34"
+				 placeholder="Es. F12B34"
 				 autocomplete="off"
 				 required>
 			</label>
@@ -748,6 +753,6 @@
 	
 	<script src="shared-data.js?v=2"></script>
 	<script src="ranking-calculator.js?v=2"></script>
-	<script src="personale-script.js?v=14"></script>
+	<script src="personale-script.js?v=15"></script>
 </body>
 </html>
