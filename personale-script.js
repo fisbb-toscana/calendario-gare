@@ -810,159 +810,139 @@ function queuePlayerCategoryChange({
 }
 
 function bindEvents() {
+	
 	document.getElementById("loginForm").addEventListener("submit", handleLogin);
-	document
-	  .getElementById("changeUserBtn")
-	  .addEventListener("click", () => {
-		 localStorage.removeItem(
+	
+	document.getElementById("changeUserBtn").addEventListener("click", () => {
+		localStorage.removeItem(
 			"personal_user_id"
-		 );
+		);
 
-		 currentUser = null;
+		currentUser = null;
 
-		 document.getElementById(
+		document.getElementById(
 			"loginUser"
-		 ).value = "";
+		).value = "";
 
-		 document.getElementById(
+		document.getElementById(
 			"loginPin"
-		 ).value = "";
+		).value = "";
 
-		 openLogin();
-	  });
-	document
-	  .getElementById("seasonSelector")
-	  .addEventListener("change", event => {
-		 currentSeason = event.target.value;
+		openLogin();
+	});
+	
+	document.getElementById("seasonSelector").addEventListener("change", event => {
+		currentSeason = event.target.value;
+		updatePersonalSeasonNavigation();
+		populateEventSelect();
+		populatePlayersDataList();
+		renderUserCard();
+		renderAll();
+	});
 
-		 populateEventSelect();
-		 populatePlayersDataList();
-		 renderUserCard();
-		 renderAll();
-	  });
-  document.getElementById("searchInput").addEventListener("input", renderList);
-  document.getElementById("newParticipationBtn").addEventListener("click", () => openEdit());
-  document
-  .querySelectorAll('input[name="eventSource"]')
-  .forEach(radio => {
-	radio.addEventListener(
-	  "change",
-	  updateEventSourceFields
+	document.getElementById("personalSeasonPrev").addEventListener("click", () => navigatePersonalSeason(-1));
+	document.getElementById("personalSeasonNext").addEventListener("click", () => navigatePersonalSeason(1)); 
+	document.getElementById("searchInput").addEventListener("input", renderList);
+	document.getElementById("newParticipationBtn").addEventListener("click", () => openEdit());
+
+	document.querySelectorAll('input[name="eventSource"]').forEach(radio => {
+		radio.addEventListener(
+		"change",
+		updateEventSourceFields
+		);
+	});
+
+	document.getElementById("detailClose").addEventListener("click", () => document.getElementById("detailDialog").close());
+	document.getElementById("editParticipationBtn").addEventListener("click", () => { document.getElementById("detailDialog").close(); openEdit(currentPathId); });
+	document.getElementById("deleteParticipationBtn").addEventListener("click", deleteCurrentPath);
+	document.getElementById("editClose").addEventListener("click", closeEdit);
+	document.getElementById("editCancel").addEventListener("click", closeEdit);
+	document.getElementById("editForm").addEventListener("submit", saveEdit);
+	document.getElementById("addMatchBtn").addEventListener("click", () => addMatchEditorRow());
+	document.getElementById("menuToggle").addEventListener("click", () => toggleMenu(true));
+	document.getElementById("menuClose").addEventListener("click", () => toggleMenu(false));
+	document.getElementById("sidebarOverlay").addEventListener("click", () => toggleMenu(false));
+	document.getElementById("editRankingProfile")?.addEventListener("change", updateAutomaticRanking);
+	document.getElementById("editRankingBonusProfile")?.addEventListener("change", updateAutomaticRanking);
+	document.getElementById("githubSettingsBtn").addEventListener("click", openGitHubSettings);
+	document.getElementById("githubClose").addEventListener("click", () => document.getElementById("githubDialog").close());
+	document.getElementById("githubForm").addEventListener("submit", saveGitHubSettings);
+
+	document.getElementById("githubLogoutBtn").addEventListener(
+		"click",
+		logoutGitHub
 	);
-  });
 
-  document.getElementById("detailClose").addEventListener("click", () => document.getElementById("detailDialog").close());
-  document.getElementById("editParticipationBtn").addEventListener("click", () => { document.getElementById("detailDialog").close(); openEdit(currentPathId); });
-  document.getElementById("deleteParticipationBtn").addEventListener("click", deleteCurrentPath);
-  document.getElementById("editClose").addEventListener("click", closeEdit);
-  document.getElementById("editCancel").addEventListener("click", closeEdit);
-  document.getElementById("editForm").addEventListener("submit", saveEdit);
-  document.getElementById("addMatchBtn").addEventListener("click", () => addMatchEditorRow());
-  document.getElementById("menuToggle").addEventListener("click", () => toggleMenu(true));
-  document.getElementById("menuClose").addEventListener("click", () => toggleMenu(false));
-  document.getElementById("sidebarOverlay").addEventListener("click", () => toggleMenu(false));
-  
-  document.getElementById("editRankingProfile")?.addEventListener("change", updateAutomaticRanking);
-  document.getElementById("editRankingBonusProfile")?.addEventListener("change", updateAutomaticRanking);
-
-  document.getElementById("githubSettingsBtn").addEventListener("click", openGitHubSettings);
-  document.getElementById("githubClose").addEventListener("click", () => document.getElementById("githubDialog").close());
-  document.getElementById("githubForm").addEventListener("submit", saveGitHubSettings);
-	document
-	  .getElementById("githubLogoutBtn")
-	  .addEventListener(
-		 "click",
-		 logoutGitHub
-	  );
-
-	document
-	  .getElementById("showGithubToken")
-	  .addEventListener("change", event => {
-		 document.getElementById(
+	document.getElementById("showGithubToken").addEventListener("change", event => {
+		document.getElementById(
 			"githubToken"
-		 ).type = event.target.checked
-			? "text"
-			: "password";
-	  });  
+		).type = event.target.checked	? "text"	: "password";
+	});  
 
-	const newPlayerButton =
-	  document.getElementById("newPlayerBtn");
-
-	const newPlayerCloseButton =
-	  document.getElementById("newPlayerClose");
-
-	const newPlayerCancelButton =
-	  document.getElementById("newPlayerCancel");
-
-	const newPlayerForm =
-	  document.getElementById("newPlayerForm");
+	const newPlayerButton =	document.getElementById("newPlayerBtn");
+	const newPlayerCloseButton = document.getElementById("newPlayerClose");
+	const newPlayerCancelButton =	document.getElementById("newPlayerCancel");
+	const newPlayerForm = document.getElementById("newPlayerForm");
 
 	if (newPlayerButton) {
-	  newPlayerButton.addEventListener(
-		 "click",
-		 openNewPlayerDialog
-	  );
+		newPlayerButton.addEventListener(
+			"click",
+			openNewPlayerDialog
+		);
 	}
 
 	if (newPlayerCloseButton) {
-	  newPlayerCloseButton.addEventListener(
-		 "click",
-		 closeNewPlayerDialog
-	  );
+		newPlayerCloseButton.addEventListener(
+			"click",
+			closeNewPlayerDialog
+		);
 	}
 
 	if (newPlayerCancelButton) {
-	  newPlayerCancelButton.addEventListener(
-		 "click",
-		 closeNewPlayerDialog
-	  );
+		newPlayerCancelButton.addEventListener(
+			"click",
+			closeNewPlayerDialog
+		);
 	}
 
 	if (newPlayerForm) {
-	  newPlayerForm.addEventListener(
-		 "submit",
-		 saveNewPlayer
-	  );
+		newPlayerForm.addEventListener(
+			"submit",
+			saveNewPlayer
+		);
 	}
 
-	const newClubButton =
-	  document.getElementById("newClubBtn");
-
-	const newClubCloseButton =
-	  document.getElementById("newClubClose");
-
-	const newClubCancelButton =
-	  document.getElementById("newClubCancel");
-
-	const newClubForm =
-	  document.getElementById("newClubForm");
+	const newClubButton = document.getElementById("newClubBtn");
+	const newClubCloseButton = document.getElementById("newClubClose");
+	const newClubCancelButton = document.getElementById("newClubCancel");
+	const newClubForm = document.getElementById("newClubForm");
 
 	if (newClubButton) {
-	  newClubButton.addEventListener(
-		 "click",
-		 openNewClubDialog
-	  );
+		newClubButton.addEventListener(
+			"click",
+			openNewClubDialog
+		);
 	}
 
 	if (newClubCloseButton) {
-	  newClubCloseButton.addEventListener(
-		 "click",
-		 () => closeNewClubDialog(true)
-	  );
+		newClubCloseButton.addEventListener(
+			"click",
+			() => closeNewClubDialog(true)
+		);
 	}
 
 	if (newClubCancelButton) {
-	  newClubCancelButton.addEventListener(
-		 "click",
-		 () => closeNewClubDialog(true)
-	  );
+		newClubCancelButton.addEventListener(
+			"click",
+			() => closeNewClubDialog(true)
+		);
 	}
 
 	if (newClubForm) {
-	  newClubForm.addEventListener(
-		 "submit",
-		 saveNewClub
-	  );
+		newClubForm.addEventListener(
+			"submit",
+			saveNewClub
+		);
 	}
 
 	const categoryChangeClose = document.getElementById("categoryChangeClose");
@@ -981,10 +961,10 @@ function bindEvents() {
 		event.preventDefault();
 		resolveCategoryChangeDialog("cancel");
 	});
-	  
-  ["detailDialog", "editDialog", "githubDialog", "newPlayerDialog", "newClubDialog"].forEach(id => {
-	document.getElementById(id).addEventListener("click", e => { if (e.target.id === id) e.target.close(); });
-  });
+
+	["detailDialog", "editDialog", "githubDialog", "newPlayerDialog", "newClubDialog"].forEach(id => {
+		document.getElementById(id).addEventListener("click", e => { if (e.target.id === id) e.target.close(); });
+	});
 }
 
 function loginUser(user) {
@@ -1102,6 +1082,35 @@ function renderUserCard() {
   document.getElementById("pageTitle").textContent = `Il percorso di ${currentUser.nome || name}`;
 }
 
+function updatePersonalSeasonNavigation() {
+	const select = document.getElementById("seasonSelector");
+	const label = document.getElementById("personalSeasonLabel");
+	const prev = document.getElementById("personalSeasonPrev");
+	const next = document.getElementById("personalSeasonNext");
+	if (!select || !label || !prev || !next) return;
+
+	const values = Array.from(select.options)
+		.map(option => option.value)
+		.filter(Boolean);
+	const index = values.indexOf(select.value);
+	const season = select.value;
+	label.textContent = season ? `Stagione ${season.replace(/\s*-\s*/, " / ")}` : "Nessuna stagione disponibile";
+	prev.disabled = index < 0 || index === values.length - 1;
+	next.disabled = index <= 0;
+}
+
+function navigatePersonalSeason(direction) {
+	const select = document.getElementById("seasonSelector");
+	const values = Array.from(select.options)
+		.map(option => option.value)
+		.filter(Boolean);
+	const index = values.indexOf(select.value);
+	const nextIndex = index - direction; // lista ordinata dalla stagione piu' recente alla piu' vecchia
+	if (index < 0 || nextIndex < 0 || nextIndex >= values.length) return;
+	select.value = values[nextIndex];
+	select.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
 function populateSeasons() {
   const seasons = [
 	...new Set(
@@ -1137,6 +1146,7 @@ function populateSeasons() {
 
 	select.appendChild(option);
 	currentSeason = "";
+	updatePersonalSeasonNavigation();
 	return;
   }
 
@@ -1165,6 +1175,8 @@ function populateSeasons() {
 	currentSeason = seasons[0];
 	select.value = currentSeason;
   }
+  
+  updatePersonalSeasonNavigation();
 }
 
 function openNewClubDialog() {
@@ -1905,6 +1917,7 @@ function openEdit(id = null) {
 	  document.getElementById(
 		"seasonSelector"
 	  ).value = pathSeason;
+	  updatePersonalSeasonNavigation();
 	}
   }
 
@@ -3021,6 +3034,7 @@ async function saveEdit(event) {
 
 	currentSeason = participationSeason || currentSeason;
 	document.getElementById("seasonSelector").value = currentSeason;
+	updatePersonalSeasonNavigation();
 
 	const pathIndex =	paths.findIndex(item =>	String(item.id) === String(participationId));
 
@@ -3045,6 +3059,7 @@ async function saveEdit(event) {
 		populateSeasons();
 
 		document.getElementById("seasonSelector").value = currentSeason;
+		updatePersonalSeasonNavigation();
 
 		populateEventSelect();
 		renderAll();
