@@ -115,13 +115,13 @@
     const rows = [...groups].sort((a,b) => {
       const ia = ordered.indexOf(a[0]), ib = ordered.indexOf(b[0]);
       return (ia < 0 ? 100 : ia) - (ib < 0 ? 100 : ib) || a[0].localeCompare(b[0], 'it');
-    }).map(([cat, g]) => `<div class="match-stat-row"><div class="match-stat-row-head"><strong>${h(cat)}</strong> (${g.wins+g.losses})<span>${g.wins} V · ${g.losses} P · <b>${pct(g.wins,g.wins+g.losses)}</b></span></div>${bar(g.wins,g.losses)}</div>`).join('');
+    }).map(([cat, g]) => `<div class="match-stat-row"><div class="match-stat-row-head"><strong>${h(cat)} (${g.wins+g.losses})</strong><span>${g.wins} V · ${g.losses} P · <b>${pct(g.wins,g.wins+g.losses)}</b></span></div>${bar(g.wins,g.losses)}</div>`).join('');
     html += section('Bilancio per categoria avversario', rows || '<p class="match-stat-empty">Nessun incontro registrato.</p>');
     const c = comparison(currentSeason, new Date());
     if (c) {
       const delta = c.previous.total && c.current.total ? (100 * c.current.wins / c.current.total - 100 * c.previous.wins / c.previous.total) : null;
       html += section('Confronto con la stagione precedente',
-        `<p class="match-stat-note">Stesso periodo agonistico, dal 1° settembre al ${h(c.currentCut.slice(8,10))}/${h(c.currentCut.slice(5,7))} e al ${h(c.previousCut.slice(8,10))}/${h(c.previousCut.slice(5,7))} dell'anno precedente. Contano le gare disputate entro tali date.</p>` +
+        `<p class="match-stat-note">Stesso periodo agonistico, il confronto si riferisce agli incontri disputati tra il 01/09 e il ${h(c.currentCut.slice(8,10))}/${h(c.currentCut.slice(5,7))}</p>` +
         `<div class="match-stat-minis">${card(currentSeason, c.current.rate, `${c.current.wins} V · ${c.current.losses} P (${c.current.total})`)}${card(c.prior, c.previous.rate, `${c.previous.wins} V · ${c.previous.losses} P (${c.previous.total})`)}</div>` +
         `<p class="match-stat-note">${delta === null ? 'Variazione non calcolabile: manca almeno un periodo con partite.' : `Variazione percentuale vittorie: ${delta > 0 ? '+' : ''}${fmt(delta,1)} punti percentuali.`}</p>` +
         (c.unknownCurrent + c.unknownPrevious ? `<p class="match-stat-note">Attenzione: ${c.unknownCurrent} gare attuali e ${c.unknownPrevious} precedenti con incontri ma senza data valida escluse dal confronto.</p>` : ''));
