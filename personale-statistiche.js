@@ -1,4 +1,3 @@
-================ INIZIO personale-statistiche.js ================
 /* Statistiche partite: usa i dati gia' caricati dalla Vista Personale. */
 (function () {
   'use strict';
