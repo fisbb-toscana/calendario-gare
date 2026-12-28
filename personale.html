@@ -79,11 +79,14 @@
           <strong id="summaryTournaments">0</strong>
           <small id="summaryTournamentsDetail">0 disputati · 0 da disputare</small>
         </article>
-        <article class="summary-card">
+        <button id="matchesSummaryCard" class="summary-card matches-summary-trigger" type="button"
+                aria-haspopup="dialog" aria-controls="matchStatsDialog"
+                title="Apri statistiche delle partite">
           <span>Partite</span>
           <strong id="summaryMatches">0</strong>
           <small id="summaryMatchesDetail">0 vinte · 0 perse</small>
-        </article>
+          <span class="matches-summary-hint">Dettagli e statistiche ›</span>
+        </button>
         <article class="summary-card">
           <span>Ranking</span>
           <strong id="summaryRanking">0</strong>
@@ -155,6 +158,18 @@
         <button class="btn btn-primary" type="submit">Accedi</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="matchStatsDialog" class="app-dialog match-stats-dialog" aria-labelledby="matchStatsTitle">
+    <div class="dialog-card">
+      <button id="matchStatsClose" class="dialog-close" type="button" aria-label="Chiudi statistiche">✕</button>
+      <div class="dialog-heading">
+        <p class="eyebrow">VISTA PERSONALE</p>
+        <h2 id="matchStatsTitle">Statistiche delle partite</h2>
+        <p id="matchStatsSubtitle">Stagione agonistica</p>
+      </div>
+      <div id="matchStatsBody" class="match-stats-body"></div>
+    </div>
   </dialog>
 
   <dialog id="detailDialog" class="app-dialog detail-dialog">
@@ -754,5 +769,6 @@
 	<script src="shared-data.js?v=2"></script>
 	<script src="ranking-calculator.js?v=2"></script>
 	<script src="personale-script.js?v=15"></script>
+	<script src="personale-statistiche.js?v=1"></script>
 </body>
 </html>
