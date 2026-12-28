@@ -1205,13 +1205,15 @@
     "data_giocata": "2026-06-01",
     "iscrizione": 35,
     "premio": 0,
-    "risultato": "finale di batteria",
+    "ranking_profile": "territoriale_senza_handicap",
+    "ranking_bonus_profile": null,
     "ranking": -7,
+    "risultato": "Finale di batteria",
     "batteria_superata": false,
     "note": "",
     "incontri": [
       {
-        "id": 1793184022187,
+        "id": 1798469438218,
         "ordine": 1,
         "fase": "1° turno",
         "avversario": "Piero Tosi",
@@ -1222,7 +1224,7 @@
         "csb": "MARAMEO"
       },
       {
-        "id": 1793184022188,
+        "id": 1798469438219,
         "ordine": 2,
         "fase": "2° turno",
         "avversario": "Antonio De Santis",
@@ -1233,9 +1235,9 @@
         "csb": "PASSIONE BILIARDO AGNORELLI"
       },
       {
-        "id": 1793184022189,
+        "id": 1798469438220,
         "ordine": 3,
-        "fase": "finale di batteria",
+        "fase": "Finale di batteria",
         "avversario": "Emanuele Mariotti",
         "categoria": "Seconda",
         "esito": "P",
