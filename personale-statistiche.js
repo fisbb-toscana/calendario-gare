@@ -56,21 +56,43 @@
     return `<div class="match-stat-bar" aria-label="${wins} vinte, ${losses} perse"><span class="match-stat-won" style="width:${total ? wins * 100 / total : 0}%"></span><span class="match-stat-lost" style="width:${total ? losses * 100 / total : 0}%"></span></div>`;
   };
   const seasonCutoff = (season, now) => {
-    const start = Number(String(season).slice(0,4));
+    const start = Number(String(season).slice(0, 4));
     if (!Number.isInteger(start)) return null;
-    const currentStart = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1;
-    const isBeforeJan = now.getMonth() >= 8;
-    const year = start + (isBeforeJan ? 0 : 1);
-    const month = now.getMonth() + 1;
-    const day = Math.min(now.getDate(), new Date(year, month, 0).getDate());
-    return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+
+    const currentStart = now.getMonth() >= 8
+      ? now.getFullYear()
+      : now.getFullYear() - 1;
+
+    if (start > currentStart) return null; // Stagione futura
+
+    if (start < currentStart) {
+      // Stagione conclusa: ultimo giorno dell'anno agonistico
+      return `${start + 1}-08-31`;
+    }
+
+    // Stagione in corso: oggi, in formato locale YYYY-MM-DD
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
   };
   const comparison = (season, now) => {
     const start = Number(String(season).slice(0,4));
     if (!Number.isInteger(start)) return null;
     const prior = `${start - 1}-${start}`;
     const currentCut = seasonCutoff(season, now);
-    const previousCut = seasonCutoff(prior, now);
+    if (!currentCut) return null;
+
+    // Stesso giorno/mese, ma un anno prima.
+    // Gestisce anche il 29 febbraio negli anni bisestili.
+    const previousYear = Number(currentCut.slice(0, 4)) - 1;
+    const month = Number(currentCut.slice(5, 7));
+    const day = Number(currentCut.slice(8, 10));
+    const previousDay = Math.min(
+      day,
+      new Date(previousYear, month, 0).getDate()
+    );
+    const previousCut = `${previousYear}-${String(month).padStart(2, '0')}-${String(previousDay).padStart(2, '0')}`;
     const current = pathsForSeason(season).filter(p => dateOf(p) && dateOf(p) <= currentCut);
     const previous = pathsForSeason(prior).filter(p => dateOf(p) && dateOf(p) <= previousCut);
     return { current: aggregate(current), previous: aggregate(previous), currentCut, previousCut, prior,
@@ -81,7 +103,7 @@
     if (!currentUser) return;
     const list = pathsForSeason(currentSeason);
     const overall = aggregate(list);
-    $('matchStatsSubtitle').textContent = `Stagione ${currentSeason} · ${overall.total} incontri con esito`;
+    $('matchStatsSubtitle').textContent = `Stagione ${currentSeason} · ${overall.total} incontri disputati`;
     let html = `<div class="match-stat-minis">${card('Partite', overall.total, `${overall.wins} vinte · ${overall.losses} perse`)}${card('Vittorie', overall.rate, 'Percentuale sul totale')}</div>`;
     const groups = new Map();
     list.flatMap(matchesOf).forEach(m => {
@@ -93,7 +115,7 @@
     const rows = [...groups].sort((a,b) => {
       const ia = ordered.indexOf(a[0]), ib = ordered.indexOf(b[0]);
       return (ia < 0 ? 100 : ia) - (ib < 0 ? 100 : ib) || a[0].localeCompare(b[0], 'it');
-    }).map(([cat, g]) => `<div class="match-stat-row"><div class="match-stat-row-head"><strong>${h(cat)}</strong><span>${g.wins} V · ${g.losses} P · <b>${pct(g.wins,g.wins+g.losses)}</b></span></div>${bar(g.wins,g.losses)}</div>`).join('');
+    }).map(([cat, g]) => `<div class="match-stat-row"><div class="match-stat-row-head"><strong>${h(cat)}</strong> (${g.wins+g.losses})<span>${g.wins} V · ${g.losses} P · <b>${pct(g.wins,g.wins+g.losses)}</b></span></div>${bar(g.wins,g.losses)}</div>`).join('');
     html += section('Bilancio per categoria avversario', rows || '<p class="match-stat-empty">Nessun incontro registrato.</p>');
     const c = comparison(currentSeason, new Date());
     if (c) {
