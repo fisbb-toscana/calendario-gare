@@ -6203,6 +6203,20 @@
     "attivo": true
   },
   {
+    "id": "FB18A092",
+    "codice_tessera": "FB18A092",
+    "nome": "Vincenzo",
+    "cognome": "Consagno",
+    "nome_visualizzato": "Vincenzo Consagno",
+    "categorie": {
+      "iniziale": "Nazionale"
+    },
+    "csb_id": "F13B85",
+    "regione": "Lombardia",
+    "provenienza": "manuale",
+    "attivo": true
+  },
+  {
     "id": "FB12A136",
     "codice_tessera": "FB12A136",
     "nome": "Salvatore",
@@ -21061,6 +21075,20 @@
     "attivo": true
   },
   {
+    "id": "FB76A661",
+    "codice_tessera": "FB76A661",
+    "nome": "Maurizio Vittorio",
+    "cognome": "Soldà",
+    "nome_visualizzato": "Maurizio Vittorio Soldà",
+    "categorie": {
+      "iniziale": "Seconda"
+    },
+    "csb_id": "F24B94",
+    "regione": "Veneto",
+    "provenienza": "manuale",
+    "attivo": true
+  },
+  {
     "id": "FB75A576",
     "codice_tessera": "FB75A576",
     "nome": "Massimo",
@@ -23606,20 +23634,6 @@
     "csb_id": "F47B47",
     "regione": "Toscana",
     "provenienza": "federale",
-    "attivo": true
-  },
-  {
-    "id": "FB18A092",
-    "codice_tessera": "FB18A092",
-    "nome": "Vincenzo",
-    "cognome": "Consagno",
-    "nome_visualizzato": "Vincenzo Consagno",
-    "categorie": {
-      "iniziale": "Nazionale"
-    },
-    "csb_id": "F13B85",
-    "regione": "Lombardia",
-    "provenienza": "manuale",
     "attivo": true
   }
 ]
