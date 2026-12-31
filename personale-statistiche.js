@@ -51,10 +51,16 @@
   const h = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const card = (label, value, note) => `<div class="match-stat-mini"><span>${h(label)}</span><strong>${h(value)}</strong><small>${h(note)}</small></div>`;
   const section = (heading, body) => `<section class="match-stat-section"><h3>${h(heading)}</h3>${body}</section>`;
-  const bar = (wins, losses) => {
+
+  const donut = (wins, losses) => {
     const total = wins + losses;
-    return `<div class="match-stat-bar" aria-label="${wins} vinte, ${losses} perse"><span class="match-stat-won" style="width:${total ? wins * 100 / total : 0}%"></span><span class="match-stat-lost" style="width:${total ? losses * 100 / total : 0}%"></span></div>`;
+    const percent = total ? wins * 100 / total : 0;
+    const label = total ? pct(wins, total) : 'n.d.';
+    return `<div class="match-stat-donut" role="img" aria-label="${wins} vittorie e ${losses} sconfitte, ${label} vittorie" style="--win-percent:${percent.toFixed(3)}%">
+      <div class="match-stat-donut-hole"><strong>${h(label)}</strong><small>vittorie</small></div>
+    </div>`;
   };
+
   const seasonCutoff = (season, now) => {
     const start = Number(String(season).slice(0, 4));
     if (!Number.isInteger(start)) return null;
@@ -112,11 +118,22 @@
       groups.get(k)[result(m) === 'V' ? 'wins' : 'losses']++;
     });
     const ordered = ['Nazionale Pro','Nazionale','Master','Prima','Seconda','Terza','Junior','Senior','Coppia','Non indicata'];
-    const rows = [...groups].sort((a,b) => {
-      const ia = ordered.indexOf(a[0]), ib = ordered.indexOf(b[0]);
-      return (ia < 0 ? 100 : ia) - (ib < 0 ? 100 : ib) || a[0].localeCompare(b[0], 'it');
-    }).map(([cat, g]) => `<div class="match-stat-row"><div class="match-stat-row-head"><strong>${h(cat)} (${g.wins+g.losses})</strong><span>${g.wins} V · ${g.losses} P · <b>${pct(g.wins,g.wins+g.losses)}</b></span></div>${bar(g.wins,g.losses)}</div>`).join('');
-    html += section('Bilancio per categoria avversario', rows || '<p class="match-stat-empty">Nessun incontro registrato.</p>');
+
+	const rows = [...groups].sort((a,b) => {
+	  const ia = ordered.indexOf(a[0]), ib = ordered.indexOf(b[0]);
+	  return (ia < 0 ? 100 : ia) - (ib < 0 ? 100 : ib) || a[0].localeCompare(b[0], 'it');
+	}).map(([cat, g]) => `
+	  <article class="match-stat-donut-card">
+		 <h4>${h(cat)}</h4>
+		 ${donut(g.wins, g.losses)}
+		 <p class="match-stat-donut-count">${g.wins + g.losses} incontri</p>
+		 <p class="match-stat-donut-record"><span class="match-stat-dot match-stat-dot-win"></span>${g.wins} vinte <span class="match-stat-dot match-stat-dot-loss"></span>${g.losses} perse</p>
+	  </article>`).join('');
+
+	html += section('Bilancio per categoria avversario', rows
+	  ? `<div class="match-stat-donut-grid">${rows}</div>`
+	  : '<p class="match-stat-empty">Nessun incontro registrato.</p>');
+
     const c = comparison(currentSeason, new Date());
     if (c) {
       const delta = c.previous.total && c.current.total ? (100 * c.current.wins / c.current.total - 100 * c.previous.wins / c.previous.total) : null;
