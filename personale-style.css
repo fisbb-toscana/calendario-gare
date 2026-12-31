@@ -1106,7 +1106,16 @@ box-sizing: border-box;
 	height: 112px;
 	margin: 0 auto;
 	border-radius: 50%;
-	background: conic-gradient(#16a34a 0 var(--win-percent), #dc2626 var(--win-percent) 100%);
+	background: conic-gradient(
+		from -90deg,
+		#5FA98F 0%,
+		#91C9B5 var(--win-percent),
+		#E5B1B5 var(--win-percent),
+		#CB858E 100%
+	);
+   box-shadow:
+		0 3px 12px rgba(35, 55, 85, 0.08),
+		inset 0 0 2px rgba(255, 255, 255, 0.4);
 	display: grid;
 	place-items: center;
 }
@@ -1134,8 +1143,8 @@ box-sizing: border-box;
 	gap: 5px;
 }
 .match-stat-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.match-stat-dot-win { background: #16a34a; }
-.match-stat-dot-loss { background: #dc2626; margin-left: 7px; }
+.match-stat-dot-win { background: #79B8A1; }
+.match-stat-dot-loss { background: #D9949A; margin-left: 7px; }
 @media (max-width: 420px) {
 	.match-stat-donut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 	.match-stat-donut-card { padding: 12px 6px; }
