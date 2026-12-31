@@ -1073,13 +1073,21 @@ function handleLogin(e) {
 }
 
 function renderUserCard() {
-  const name = displayName(currentUser);
-  document.getElementById("userDisplayName").textContent = name;
-  document.getElementById("userCategory").textContent = getCurrentUserCategoryForSeason(currentSeason) || "Categoria non indicata";
-  document.getElementById("userCsb").textContent = currentUser.csb || "CSB non indicato";
-  document.getElementById("userInitials").textContent = name.split(/\s+/).slice(0,2).map(x => x[0]).join("").toUpperCase();
-  document.getElementById("userCard").hidden = false;
-  document.getElementById("pageTitle").textContent = `Il percorso di ${currentUser.nome || name}`;
+	const name = displayName(currentUser);
+	document.getElementById("userDisplayName").textContent = name;
+	document.getElementById("userCategory").textContent = getCurrentUserCategoryForSeason(currentSeason) || "Categoria non indicata";
+	const userClubId = String(currentUser?.csb || "").trim();
+	const userClub = userClubId ? getClubById(userClubId) : null;
+	const userClubName = userClub?.denominazione || "";
+	const userClubProvince = String(userClub?.provincia || "").trim();
+	document.getElementById("userCsb").textContent = userClubName
+		? `${userClubName}${userClubProvince ? ` (${userClubProvince})` : ""}`
+		: userClubId
+			? `CSB non trovato (${userClubId})`
+			: "CSB non indicato";
+	document.getElementById("userInitials").textContent = name.split(/\s+/).slice(0,2).map(x => x[0]).join("").toUpperCase();
+	document.getElementById("userCard").hidden = false;
+	document.getElementById("pageTitle").textContent = `Il percorso di ${currentUser.nome || name}`;
 }
 
 function updatePersonalSeasonNavigation() {
