@@ -528,15 +528,32 @@ function getCurrentUserCategoryForSeason(
   return currentUser?.categoria || "";
 }
 
+let githubSetupOnStartup = false;
+
 function initializeApp() {
 	populateLoginUsers();
 	populatePlayersDataList();
 	populateNewPlayerClubSelect();
 	bindEvents();
 	updateGitHubButton();
+
+	const token = localStorage.getItem("personal_github_token");
+
+	if (!token) {
+		githubSetupOnStartup = true;
+		openGitHubSettings();
+		return;
+	}
+
 	const savedUserId = localStorage.getItem("personal_user_id");
+
 	const savedUser = users.find(u => String(u.id) === savedUserId && u.attivo !== false);
-	if (savedUser && configuredUser(savedUser)) loginUser(savedUser); else openLogin();
+
+	if (savedUser && configuredUser(savedUser)) {
+		loginUser(savedUser);
+	} else {
+		openLogin();
+	}
 }
 
 function openNewPlayerDialog() {
@@ -977,7 +994,15 @@ function bindEvents() {
 	document.getElementById("editRankingProfile")?.addEventListener("change", updateAutomaticRanking);
 	document.getElementById("editRankingBonusProfile")?.addEventListener("change", updateAutomaticRanking);
 	document.getElementById("githubSettingsBtn").addEventListener("click", openGitHubSettings);
-	document.getElementById("githubClose").addEventListener("click", () => document.getElementById("githubDialog").close());
+
+	document.getElementById("githubClose").addEventListener("click", () => {
+		githubSetupOnStartup = false;
+		document.getElementById("githubDialog").close();
+	});
+	document.getElementById("githubDialog").addEventListener("close", () => {
+		githubSetupOnStartup = false;
+	});
+
 	document.getElementById("githubForm").addEventListener("submit", saveGitHubSettings);
 
 	document.getElementById("githubLogoutBtn").addEventListener(
@@ -3199,6 +3224,10 @@ function saveGitHubSettings(event) {
 		"Le modifiche saranno sincronizzate " +
 		"direttamente con percorsi.json."
 	);
+	if (githubSetupOnStartup) {
+		githubSetupOnStartup = false;
+		openLogin();
+	}
 }
 
 function logoutGitHub() {
