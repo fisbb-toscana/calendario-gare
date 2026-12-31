@@ -1015,3 +1015,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 	.match-stat-minis, .match-stat-best-grid { grid-template-columns: 1fr; }
 	.match-stat-row-head { flex-wrap: wrap; }
 }
+
+.settings-identity {padding:14px; border:1px solid #dbe4f1; border-radius:12px; background:#f5f8fd; color:#34445d; line-height:1.7; margin:12px 0 16px;}
+#profileSettingsForm {max-width:520px; width:min(92vw,520px);}
+#profileSettingsForm .dialog-actions, #loginForm .dialog-actions {flex-wrap:wrap;}
+#loginSubmit:disabled {opacity:.45; cursor:not-allowed;}
