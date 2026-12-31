@@ -107,10 +107,10 @@ let pendingSettingsUser = null;
 
 function normalizedCategory(value) {
 	const v = String(value || '').trim().toLowerCase();
-	if (v.includes('master')) return 'master';
-	if (v.includes('prima') || v.includes('1')) return 'prima';
-	if (v.includes('seconda') || v.includes('2')) return 'seconda';
-	if (v.includes('terza') || v.includes('3')) return 'terza';
+	if (v.includes('master')) return 'Master';
+	if (v.includes('prima') || v.includes('1')) return 'Prima';
+	if (v.includes('seconda') || v.includes('2')) return 'Seconda';
+	if (v.includes('terza') || v.includes('3')) return 'Terza';
 	return '';
 }
 function configuredRanking(user, season) {
