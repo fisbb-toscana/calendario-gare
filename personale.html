@@ -6,7 +6,7 @@
   <meta name="description" content="FISBB Toscana - Vista personale tornei">
   <title>FISBB Toscana - Vista Personale</title>
   <link rel="icon" type="image/jpeg" href="avatar_fisbbtoscana.jpeg">
-  <link rel="stylesheet" href="personale-style.css?v=7">
+  <link rel="stylesheet" href="personale-style.css?v=8">
 </head>
 <body>
   <div class="app-shell">
@@ -152,10 +152,22 @@
         <input id="loginPin" class="form-control" type="password" inputmode="numeric" autocomplete="off" required>
       </label>
       <p id="loginError" class="error-message" hidden></p>
-      <div class="dialog-actions">
-        <a href="index.html" class="btn btn-secondary button-link">Calendario</a>
-        <button class="btn btn-primary" type="submit">Accedi</button>
-      </div>
+		<div class="dialog-actions">
+		  <button id="loginCancel" class="btn btn-secondary" type="button">Annulla</button>
+		  <button id="loginSettings" class="btn btn-secondary" type="button">Impostazioni</button>
+		  <button id="loginSubmit" class="btn btn-primary" type="submit" disabled>Accedi</button>
+		</div>
+		<dialog id="profileSettingsDialog" class="app-dialog login-dialog" aria-labelledby="profileSettingsTitle">
+			<form id="profileSettingsForm" class="dialog-card">
+				<div class="dialog-heading"><p class="eyebrow">VISTA PERSONALE</p><h2 id="profileSettingsTitle">Impostazioni personali</h2><p>Conferma il ranking di partenza della stagione.</p></div>
+				<div id="profileSettingsIdentity" class="settings-identity"></div>
+				<label>Ranking iniziale<select id="profileStartRanking" class="form-control" required></select></label>
+				<label>Nuovo PIN (facoltativo)<input id="profileNewPin" class="form-control" type="password" autocomplete="new-password"></label>
+				<label>Conferma nuovo PIN<input id="profileConfirmPin" class="form-control" type="password" autocomplete="new-password"></label>
+				<p id="profileSettingsError" class="error-message" role="alert" hidden></p>
+				<div class="dialog-actions"><button id="profileSettingsCancel" type="button" class="btn btn-secondary">Annulla</button><button id="profileSettingsSave" type="submit" class="btn btn-primary">Salva</button></div>
+			</form>
+		</dialog>
     </form>
   </dialog>
 
@@ -767,7 +779,7 @@
 	
 	<script src="shared-data.js?v=2"></script>
 	<script src="ranking-calculator.js?v=2"></script>
-	<script src="personale-script.js?v=15"></script>
+	<script src="personale-script.js?v=16"></script>
 	<script src="personale-statistiche.js?v=1"></script>
 </body>
 </html>
