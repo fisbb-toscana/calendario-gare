@@ -1016,7 +1016,64 @@ button, a { -webkit-tap-highlight-color: transparent; }
 	.match-stat-row-head { flex-wrap: wrap; }
 }
 
-.settings-identity {padding:14px; border:1px solid #dbe4f1; border-radius:12px; background:#f5f8fd; color:#34445d; line-height:1.7; margin:12px 0 16px;}
-#profileSettingsForm {max-width:520px; width:min(92vw,520px);}
-#profileSettingsForm .dialog-actions, #loginForm .dialog-actions {flex-wrap:wrap;}
+.settings-identity {
+	padding: 14px 16px;
+	border: 1px solid #dbe4f1;
+	border-radius: 12px;
+	background: #f5f8fd;
+
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.8;
+	color: #34445d;
+
+	margin: 12px 0 16px;
+}
+
+.settings-identity > div {
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+#profileSettingsDialog {
+	width: min(520px, calc(100vw - 32px));
+	max-width: 520px;
+	box-sizing: border-box;
+	overflow-x: hidden;
+}
+
+#profileSettingsForm {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
+#profileSettingsForm .form-control {
+width: 100%;
+max-width: 100%;
+box-sizing: border-box;
+}
+
+#profileSettingsIdentity {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+#profileSettingsForm .dialog-actions {
+	display: flex;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+#profileSettingsDialog,
+#profileSettingsDialog .dialog-card,
+#profileSettingsDialog input,
+#profileSettingsDialog select,
+#profileSettingsDialog button {
+    font-family: inherit;
+}
+#loginForm .dialog-actions {flex-wrap:wrap;}
 #loginSubmit:disabled {opacity:.45; cursor:not-allowed;}
