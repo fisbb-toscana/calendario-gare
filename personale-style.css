@@ -1152,3 +1152,28 @@ box-sizing: border-box;
 	.match-stat-donut-hole { width: 64px; height: 64px; }
 	.match-stat-donut-hole strong { font-size: 17px; }
 }
+#userCard {
+	cursor: pointer;
+	transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+#userCard:hover {
+	background-color: #edf4ff;
+	box-shadow: 0 2px 8px rgba(37, 99, 235, 0.10);
+}
+
+/* Riquadro utente cliccabile */
+
+#userCard {
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+#userCard:hover {
+		background-color: #edf4ff;
+		border-color: #bfd4ff;
+		box-shadow: 0 3px 12px rgba(37, 99, 235, 0.08);
+}
