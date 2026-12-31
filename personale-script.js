@@ -104,6 +104,7 @@ let currentMatchEditorRow = null;
 let pendingCategoryChanges = new Map();
 let categoryChangeDialogResolver = null;
 let pendingSettingsUser = null;
+let settingsOpenedFromCard = false;
 
 function normalizedCategory(value) {
 	const v = String(value || '').trim().toLowerCase();
@@ -134,9 +135,9 @@ function showSettingsError(message) {
 	const e = document.getElementById('profileSettingsError'); e.textContent = message; e.hidden = !message;
 }
 function openProfileSettings() {
-	const user = selectedLoginUser();
+	const user = currentUser || selectedLoginUser();
 	if (!user) { const e=document.getElementById('loginError');e.textContent='Seleziona prima un utente.';e.hidden=false;return; }
-	if (String(user.pin) !== document.getElementById('loginPin').value) {
+	if (!currentUser && String(user.pin) !== document.getElementById('loginPin').value) {
 		const e=document.getElementById('loginError');e.textContent='Inserisci il PIN attuale prima di aprire le impostazioni.';e.hidden=false;return;
 	}
 	pendingSettingsUser = user;
@@ -156,7 +157,10 @@ function openProfileSettings() {
 	document.getElementById('profileNewPin').value='';
 	document.getElementById('profileConfirmPin').value='';
 	showSettingsError('');
-	document.getElementById('loginDialog').close();
+	const loginDialog = document.getElementById('loginDialog');
+	if (loginDialog.open) {
+		loginDialog.close();
+	}
 	document.getElementById('profileSettingsDialog').showModal();
 }
 async function saveProfileSettings(event) {
@@ -183,12 +187,35 @@ async function saveProfileSettings(event) {
 		target.impostazioni={...(target.impostazioni||{}),ranking_iniziali:{...(target.impostazioni?.ranking_iniziali||{}),[season]:ranking},configurazione_completata:true};
 		if (pin) target.pin=pin;
 		await pushJsonToGitHub('utenti.json',latest,'Configurazione profilo '+user.id);
-		users=latest;
-		pendingSettingsUser=null;
+
+		users = latest;
+
+		const updatedUser = users.find(
+			u => String(u.id) === String(user.id)
+		);
+
+		pendingSettingsUser = null;
+
 		document.getElementById('profileSettingsDialog').close();
-		document.getElementById('loginDialog').showModal();
-		document.getElementById('loginPin').value=pin || String(user.pin);
-		updateLoginButtons();
+
+		if (settingsOpenedFromCard) {
+
+			currentUser = updatedUser;
+
+			renderSummary();
+
+		} else {
+
+			document.getElementById('loginDialog').showModal();
+
+			document.getElementById('loginPin').value =
+				pin || String(user.pin);
+
+			updateLoginButtons();
+		}
+
+		settingsOpenedFromCard = false;
+
 	} catch(e) {
 		console.error(e);showSettingsError('Salvataggio non riuscito: '+e.message);
 	}
@@ -939,8 +966,23 @@ function bindEvents() {
 	document.getElementById('loginUser').addEventListener('change',updateLoginButtons);
 	document.getElementById('loginCancel').addEventListener('click',()=>document.getElementById('loginDialog').close());
 	document.getElementById('loginSettings').addEventListener('click',openProfileSettings);
-	document.getElementById('profileSettingsCancel').addEventListener('click',()=>{document.getElementById('profileSettingsDialog').close();openLogin();});
+
+	document.getElementById('profileSettingsCancel').addEventListener('click', () => {
+		document.getElementById('profileSettingsDialog').close();
+		if (!settingsOpenedFromCard) {
+			openLogin();
+		}
+		settingsOpenedFromCard = false;
+	});
+
 	document.getElementById('profileSettingsForm').addEventListener('submit',saveProfileSettings);
+
+	document.getElementById('userCard').addEventListener('click', () => {
+		 if (!currentUser) return;
+
+		 settingsOpenedFromCard = true;
+		 openProfileSettings();
+	});
 
 	document.getElementById("changeUserBtn").addEventListener("click", () => {
 		localStorage.removeItem(
