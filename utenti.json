@@ -6,7 +6,17 @@
 	"cognome": "Terzuoli",
 	"nome_visualizzato": "Emanuele Terzuoli",
 	"pin": "1234",
-	"csb": "Bassa Marea",
+	"csb": "F19B36",
+	"attivo": true
+	},
+	{
+	"id": "ghebbe",
+	"giocatore_id" : "FB76A604",
+	"nome": "Dario",
+	"cognome": "Del Gobbo",
+	"nome_visualizzato": "Dario Del Gobbo",
+	"pin": "1101",
+	"csb": "F07B55",
 	"attivo": true
 	}
 ]
