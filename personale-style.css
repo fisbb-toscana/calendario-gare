@@ -1077,3 +1077,69 @@ box-sizing: border-box;
 }
 #loginForm .dialog-actions {flex-wrap:wrap;}
 #loginSubmit:disabled {opacity:.45; cursor:not-allowed;}
+
+/* Bilancio per categoria: ciambelle verde/rosso */
+.match-stat-donut-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+	gap: 14px;
+}
+.match-stat-donut-card {
+	min-width: 0;
+	padding: 16px 12px;
+	border: 1px solid #dbe4f1;
+	border-radius: 14px;
+	background: #f8faff;
+	text-align: center;
+	font-family: inherit;
+	color: #263b5a;
+}
+.match-stat-donut-card h4 {
+	margin: 0 0 12px;
+	font-size: 14px;
+	font-weight: 700;
+	color: inherit;
+}
+.match-stat-donut {
+	--win-percent: 0%;
+	width: 112px;
+	height: 112px;
+	margin: 0 auto;
+	border-radius: 50%;
+	background: conic-gradient(#16a34a 0 var(--win-percent), #dc2626 var(--win-percent) 100%);
+	display: grid;
+	place-items: center;
+}
+.match-stat-donut-hole {
+	width: 78px;
+	height: 78px;
+	border-radius: 50%;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	line-height: 1.25;
+}
+.match-stat-donut-hole strong { font-size: 20px; font-weight: 800; color: #183153; }
+.match-stat-donut-hole small { font-size: 10px; color: #64748b; }
+.match-stat-donut-count { margin: 12px 0 6px; font-size: 12px; color: #64748b; }
+.match-stat-donut-record {
+	margin: 0;
+	font-size: 12px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+.match-stat-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.match-stat-dot-win { background: #16a34a; }
+.match-stat-dot-loss { background: #dc2626; margin-left: 7px; }
+@media (max-width: 420px) {
+	.match-stat-donut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+	.match-stat-donut-card { padding: 12px 6px; }
+	.match-stat-donut { width: 94px; height: 94px; }
+	.match-stat-donut-hole { width: 64px; height: 64px; }
+	.match-stat-donut-hole strong { font-size: 17px; }
+}
