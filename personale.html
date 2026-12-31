@@ -157,8 +157,11 @@
 		  <button id="loginSettings" class="btn btn-secondary" type="button">Impostazioni</button>
 		  <button id="loginSubmit" class="btn btn-primary" type="submit" disabled>Accedi</button>
 		</div>
-		<dialog id="profileSettingsDialog" class="app-dialog login-dialog" aria-labelledby="profileSettingsTitle">
-			<form id="profileSettingsForm" class="dialog-card">
+		</form>
+	</dialog>
+
+	<dialog id="profileSettingsDialog" class="app-dialog login-dialog" aria-labelledby="profileSettingsTitle">
+		<form id="profileSettingsForm" class="dialog-card">
 				<div class="dialog-heading"><p class="eyebrow">VISTA PERSONALE</p><h2 id="profileSettingsTitle">Impostazioni personali</h2><p>Conferma il ranking di partenza della stagione.</p></div>
 				<div id="profileSettingsIdentity" class="settings-identity"></div>
 				<label>Ranking iniziale<select id="profileStartRanking" class="form-control" required></select></label>
@@ -166,10 +169,8 @@
 				<label>Conferma nuovo PIN<input id="profileConfirmPin" class="form-control" type="password" autocomplete="new-password"></label>
 				<p id="profileSettingsError" class="error-message" role="alert" hidden></p>
 				<div class="dialog-actions"><button id="profileSettingsCancel" type="button" class="btn btn-secondary">Annulla</button><button id="profileSettingsSave" type="submit" class="btn btn-primary">Salva</button></div>
-			</form>
-		</dialog>
-    </form>
-  </dialog>
+		</form>
+	</dialog>
 
   <dialog id="matchStatsDialog" class="app-dialog match-stats-dialog" aria-labelledby="matchStatsTitle">
     <div class="dialog-card">
