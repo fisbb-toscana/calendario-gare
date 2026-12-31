@@ -23,6 +23,12 @@
     "nome_visualizzato": "Dario Del Gobbo",
     "pin": "1101",
     "csb": "F07B55",
-    "attivo": true
+    "attivo": true,
+    "impostazioni": {
+      "ranking_iniziali": {
+        "2026-2027": 1800
+      },
+      "configurazione_completata": true
+    }
   }
 ]
