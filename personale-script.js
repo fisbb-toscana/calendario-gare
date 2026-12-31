@@ -107,10 +107,10 @@ let pendingSettingsUser = null;
 
 function normalizedCategory(value) {
 	const v = String(value || '').trim().toLowerCase();
-	if (v.includes('master')) return 'Master';
-	if (v.includes('prima') || v.includes('1')) return 'Prima';
-	if (v.includes('seconda') || v.includes('2')) return 'Seconda';
-	if (v.includes('terza') || v.includes('3')) return 'Terza';
+	if (v.includes('master')) return 'master';
+	if (v.includes('prima') || v.includes('1')) return 'prima';
+	if (v.includes('seconda') || v.includes('2')) return 'seconda';
+	if (v.includes('terza') || v.includes('3')) return 'terza';
 	return '';
 }
 function configuredRanking(user, season) {
@@ -148,7 +148,7 @@ function openProfileSettings() {
 	const club = getClubById(user.csb);
 	const box = document.getElementById('profileSettingsIdentity');
 	box.replaceChildren();
-	[user.nome+' '+user.cognome, 'Tessera: '+user.giocatore_id, 'CSB: '+(club?.denominazione || user.csb), 'Categoria: '+category, 'Stagione: '+season].forEach(t=>{const row=document.createElement('div');row.textContent=t;box.append(row);});
+	[user.nome+' '+user.cognome, 'Tessera: '+user.giocatore_id, 'CSB: '+(club?.denominazione || user.csb), 'Categoria: '+category.charAt(0).toUpperCase()+category.slice(1), 'Stagione: '+season].forEach(t=>{const row=document.createElement('div');row.textContent=t;box.append(row);});
 	const select = document.getElementById('profileStartRanking'); select.replaceChildren();
 	values.forEach(value=>{const option=new Option(String(value)+' punti',String(value));select.add(option);});
 	const saved = configuredRanking(user,season);
